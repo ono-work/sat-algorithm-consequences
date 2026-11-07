@@ -1,5 +1,23 @@
 # Changelog / 更新履歴
 
+## 2026-11-07 — SH lower bounds and counting attribution / SHによる下界と計数手法の出典
+
+- Added matched English and Japanese Section 8 of the complexity companion, based on MIT Hardness Group's *ETH is Dead, Long Live SH*, arXiv:2611.02650v1. Defined SH/#SH separately from the pinned SAT-algorithm premises and distinguished the paper's combinatorial size from encoded bit length.
+- Recorded the SH/Weak-ETH and counting equivalences, quantitative sparsification, and the exponent-transfer theorem with reduction time and output bit length included. Compared the existing Vertex Cover upper bound with fixed power savings excluded under SH; documented the loss of logarithmic-factor distinctions and the limits of class-separation conclusions.
+- Added a catalog deduction for variable-mini-3SAT: the specified SAT algorithms make it FPT, whereas SH excludes every 2^{O(κ^c)}L^{O(1)} bound for fixed c. The proof includes unary-padding construction and its cost; it is not attributed as a theorem of the new paper and does not assert a double-exponential lower bound.
+- Included the #2SAT lower bound, Max-3SAT gap example, and the separate randomized hypotheses. Attributed the marker/parity inclusion-exclusion ingredient in METHODS Section 9 to Bannach–Demaine–Gomez–Hecher's SOSA 2026 paper; retained the catalog's explicit width-three implementation and all quantitative upper bounds. Added the source to five existing parity-based entries.
+- Added two primary-source records. Updated both READMEs, the assumption-register navigation, and maintenance guidance. Renumbered the companion bibliography/reviews to Sections 9/10 and preserved the October 29 Section 7 review and hashes against its exact historical Git commit.
+- Recorded an independent, scoped AI review of the new bilingual Section 8, its sources and navigation, the METHODS attribution additions, and the five entry references, with exact section and payload hashes. Applied a minor source-locator clarification. The overall note remains draft; this is not human review or verification of the SAT theorem.
+- The catalog still contains 35 algorithm entries (16 FPT, 19 exact) and 10 candidates. SAT assumptions, source pins, existing mathematical entry content, and candidates are unchanged; this update adds companion consequences and source attribution.
+
+- MIT Hardness Groupの *ETH is Dead, Long Live SH*（arXiv:2611.02650v1）に基づく第8節を英日の計算量解説に追加。SH・#SHを固定されたSATアルゴリズムの前提とは別に定義し、論文の組合せ的なサイズと符号化のビット長を区別しました。
+- SHとWeak ETH、対応する計数仮説の同値、定量的な疎化、帰着時間と出力符号長を含む指数の移送定理を記録。既存のVertex Coverの上界とSHが排除する固定べきの改善を比較し、対数因子の区別が失われる点と、クラス分離の結論としては扱えない範囲を明記しました。
+- variable-mini-3SATについて、指定したSATアルゴリズムからFPTになる一方、SHの下では固定cによる2^{O(κ^c)}L^{O(1)}時間が得られないというカタログ側の帰結を追加。単項パディングの構成とその時間を含む証明を示し、新論文の定理として帰属させず、二重指数の下界も主張しません。
+- #2SATの下界、Max-3SATのギャップの例、別途必要な乱択仮説を記載。METHODS第9節の印・偶奇による包含排除の技法に、Bannach–Demaine–Gomez–HecherのSOSA 2026論文への帰属を明記しました。幅3の明示的実装と定量的上界は維持し、既存の偶奇に基づく5項目に出典を補いました。
+- 一次資料2件、英日README、仮定一覧への導線、更新手順を追加・更新。解説の出典一覧と確認記録を第9・10節へ移し、10月29日の第7節の確認とhashは、対象のGitコミットを明記した履歴として残しました。
+- 新しい英日第8節・出典・導線、METHODSの帰属の追記、5項目の参照について、独立したAIによる範囲限定の確認と正確な対象のhashを記録。参照箇所の小さな明確化も反映しました。解説全体はdraftのままで、人間の確認やSAT定理の検証ではありません。
+- 個別アルゴリズム35項目（FPT 16・厳密19）、候補10項目のままです。SAT仮定と固定版、既存項目の数学的な本文、候補は維持し、解説の帰結と出典の補強を行っています。
+
 ## 2026-10-29 — XP, XNLP, and time–space obstacles / XP・XNLPと時間・領域に関する障害
 
 - Expanded the bilingual complexity companion with Section 7. Distinguished the unconditional strongly uniform separation FPT ⊊ XP, conditional algorithms from fixed-width SAT encodings with O(h(k) log L) total variables, and existing conjectures. Explained why L^{o(k)} alone does not imply FPT.

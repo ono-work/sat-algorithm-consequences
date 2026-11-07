@@ -219,6 +219,10 @@ This section records a catalog deduction from the exact-counting assumptions. Gr
 
 この節は、正確な計数を行う仮定からのカタログ側の導出です。包含排除の項を偶数側と奇数側にまとめ、高々2回の#SAT呼出しで計算します。各呼出しでは正確な整数値を求めます。その値の偶奇だけ、あるいは式が充足可能かどうかだけでは不十分です。
 
+**Provenance.** The optional false-clause markers and the even-minus-odd identity are established ingredients in Bannach–Demaine–Gomez–Hecher, [*A Novel Reduction from #SAT to #2SAT Based on Symmetry: Simply Drop the Large Clauses*](https://dbai.tuwien.ac.at/staff/hecher/easy_sharp2sat.pdf), SOSA 2026, §2.1, Proposition 2.1 and §3, Equation (3.1) (PDF p.4). Section 9.2 applies that mechanism. The generalized base condition R, the applications below, and their quantitative substitutions are presented as catalog derivations, without a novelty claim.
+
+**出典。** 偽になる節を任意に選ぶ印と、偶数側から奇数側を引く恒等式は、Bannach–Demaine–Gomez–Hecherの[*A Novel Reduction from #SAT to #2SAT Based on Symmetry: Simply Drop the Large Clauses*](https://dbai.tuwien.ac.at/staff/hecher/easy_sharp2sat.pdf)（SOSA 2026、§2.1のProposition 2.1および§3の式(3.1)、PDF p.4）にある既知の構成です。第9.2節はこの仕組みを適用しています。基本条件Rを含む一般形、以下の各問題への適用、および具体的な計算量への代入は、カタログ側の導出として記録し、新規性は主張しません。
+
 ### 9.1 Avoiding explicitly described bad events / 明示された禁止事象を避ける
 
 Let x comprise p Boolean variables, and let R(x) be a base CNF of fixed width w₀. We want to count assignments satisfying R while avoiding t bad events E₁(x),…,Eₜ(x). Suppose every E_i is explicitly represented as a CNF of fixed width w over the same base variables. Introduce a selector y_i for each event and form
@@ -292,6 +296,10 @@ $$
 where occ(F) is the total number of literal occurrences. Their difference is exactly #F, including the contribution of unused declared variables. Hence the general-density assumption gives A(p+q)L^{O(1)}; in particular, q=O(p) gives A(p)L^{O(1)} even when clauses are long. This does not assert an A(p) bound with arbitrarily many clauses. Already fixed-width clauses may instead stay in R and need no selectors; the resulting width is the maximum of their width and three.
 
 ここでocc(F)はリテラルの総出現数です。2つの個数の差は、使われない宣言変数の寄与も含めて正確に#Fです。一般密度の仮定からA(p+q)L^{O(1)}を得て、特にq=O(p)なら、長い節を許してもA(p)L^{O(1)}です。節数を無制限に増やした場合のA(p)を主張するものではありません。最初から固定幅の節はRに残せば選択変数が不要で、その場合の最終的な幅は元の固定幅と3の大きい方です。
+
+The same source reaches width two through a different parity encoding and additional cancellation ([§§3.1–3.3, Theorem 3.8, PDF pp.5–7](https://dbai.tuwien.ac.at/staff/hecher/easy_sharp2sat.pdf)). We retain the explicit width-three, unique-extension XOR gates above. In Section 9.3, independence clauses stay in R; there is no marker per edge. This local accounting is what preserves O(n) variables on dense graphs. The citation does not replace that proof or change the stated upper bounds.
+
+同じ出典は、別の偶奇符号化と追加の相殺により節幅2を実現します（[§§3.1–3.3、Theorem 3.8、PDF pp.5–7](https://dbai.tuwien.ac.at/staff/hecher/easy_sharp2sat.pdf)）。ここでは、上記の拡張が一意な幅3のXORゲートを引き続き使います。第9.3節の独立性の節はRに残し、辺ごとの印は置きません。この個別の評価によって、密なグラフでも変数をO(n)個に保ちます。出典の追加は、この証明を置き換えたり、記載済みの上界を変更したりするものではありません。
 
 ### 9.3 Dominating sets and maximal independent sets / 支配集合と極大独立集合
 

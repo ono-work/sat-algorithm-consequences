@@ -2,13 +2,15 @@
 
 # 仮定と出典の版
 
-データ更新日：2026-10-29
+データ更新日：2026-11-07
 
 > **条件付きカタログ。確認状態は各項目に明記しています。** 未確認の項目は草稿であり、AIによる監査と人による確認は区別して記録します。計算量は指定したSATの仮定に依存します。スキーマ検証と生成物の一致確認は機械的なチェックであり、数学的な証明検証や元の結果の正しさの認定ではありません。
 
 [一覧](CATALOG.ja.md)
 
 各仮定は導出に用いる別個の前提です。特に、原稿の強い上界を、より弱い上界が報告されている形式化にそのまま帰属させてはいけません。以下の版・参照箇所は出典の記録であり、独立の正確性監査ではありません。
+
+下界に用いる別の仮説SH・#SHは、[計算量理論への影響・第8節](COMPLEXITY.ja.md#sh-lower-bounds)で定義しています。これらはSATアルゴリズムのプロファイルではなく、記載したSATの高速化から導く仮説でもありません。個別アルゴリズム項目の上界の前提には加えません。
 
 ## sat26-general
 
@@ -65,6 +67,13 @@ $$
 - **`sat26-scope`** — [OpenAI, scope of the Lean formalization, lean/docs/378.md](https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/lean/docs/378.md). 版：Git commit 42907c9e999cc00d6abe7a50bfc1023250edd1b9. 参照箇所：Scope section.
 
 # 出典一覧
+
+## bannach-demaine-gomez-hecher2026
+
+[Max Bannach, Erik D. Demaine, Timothy Gomez, and Markus Hecher, A Novel Reduction from #SAT to #2SAT Based on Symmetry: Simply Drop the Large Clauses](https://dbai.tuwien.ac.at/staff/hecher/easy_sharp2sat.pdf)
+
+- 版：2026 SIAM Symposium on Simplicity in Algorithms (SOSA), pp. 254–265; DOI 10.1137/1.9781611978964.19; author-hosted 12-page proceedings PDF accessed 7 November 2026
+- 参照箇所：Section 2.1, Proposition 2.1 and Section 3, Equation (3.1) (author-hosted PDF p.4): prior optional-marker / even-minus-odd inclusion-exclusion mechanism. Sections 3.1–3.3, Theorem 3.8 (PDF pp.5–7): a different width-two strengthening. The catalog retains its explicit width-three gates, base-condition formulation, problem-specific size accounting, and conditional SAT substitutions; these combined upper bounds are not attributed to this source.
 
 ## chen-flum2008
 
@@ -149,6 +158,14 @@ $$
 
 - 版：Theory of Computing 6 (2010), pages 85–112
 - 参照箇所：Theorem 1.5, page 89: an f(k)n^{o(k)} algorithm for k-Clique would refute ETH
+
+## mhg2026
+
+[MIT Hardness Group, Josh Brunner, Erik D. Demaine, Fabian Frei, Timothy Gomez, Markus Hecher, Jeffery Li, and Jayson Lynch, ETH is Dead, Long Live SH](https://arxiv.org/pdf/2611.02650v1)
+
+- 版：arXiv:2611.02650v1, 2 November 2026; 13-page version; SHA-256 identifies the supplied v1 PDF reviewed for this update
+- 参照箇所：Definitions and size conventions, footnotes 1–2 on pp. 1–2 and Section 2 on p. 5 (the footnotes distinguish words and bit length); Table 1, p. 4; Lemmas 2.1–2.2 and Corollary 2.3, pp. 5–6; Theorem 2.4, Corollary 2.5, and Theorem 3.1, p. 7; logarithmic-factor limitation, pp. 7–8; Corollary 4.1, p. 8; Corollary 5.1, p. 9; Theorem 6.1 and proof, pp. 9–10. The miniaturization parameter-dependence consequence in COMPLEXITY Section 8.4 is a catalog deduction, not a theorem attributed to this paper.
+- SHA-256: `e51499b82a0e3b81b9deadd6b08c467d1c015587688098a84ebd4ee1245bb6d1`
 
 ## mueller2008
 

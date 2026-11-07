@@ -2,13 +2,15 @@
 
 # Assumptions and source versions
 
-Data date: 2026-10-29
+Data date: 2026-11-07
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 
 [Catalog](CATALOG.md)
 
 The assumptions are separate inputs to the derivations. In particular, a stronger paper bound must not be silently attributed to a separately reported formalization with a weaker bound. Source versions and locators below record provenance, not an independent correctness audit.
+
+The separate lower-bound hypotheses SH and #SH are defined in [Complexity-Theoretic Consequences, Section 8](COMPLEXITY.md#sh-lower-bounds). They are not SAT-algorithm profiles, are not inferred from the stated SAT speedups, and are not premises of the algorithm-entry upper bounds.
 
 ## sat26-general
 
@@ -65,6 +67,13 @@ $$
 - **`sat26-scope`** — [OpenAI, scope of the Lean formalization, lean/docs/378.md](https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/lean/docs/378.md). Version: Git commit 42907c9e999cc00d6abe7a50bfc1023250edd1b9. Locator: Scope section.
 
 # Source register
+
+## bannach-demaine-gomez-hecher2026
+
+[Max Bannach, Erik D. Demaine, Timothy Gomez, and Markus Hecher, A Novel Reduction from #SAT to #2SAT Based on Symmetry: Simply Drop the Large Clauses](https://dbai.tuwien.ac.at/staff/hecher/easy_sharp2sat.pdf)
+
+- Version: 2026 SIAM Symposium on Simplicity in Algorithms (SOSA), pp. 254–265; DOI 10.1137/1.9781611978964.19; author-hosted 12-page proceedings PDF accessed 7 November 2026
+- Locator: Section 2.1, Proposition 2.1 and Section 3, Equation (3.1) (author-hosted PDF p.4): prior optional-marker / even-minus-odd inclusion-exclusion mechanism. Sections 3.1–3.3, Theorem 3.8 (PDF pp.5–7): a different width-two strengthening. The catalog retains its explicit width-three gates, base-condition formulation, problem-specific size accounting, and conditional SAT substitutions; these combined upper bounds are not attributed to this source.
 
 ## chen-flum2008
 
@@ -149,6 +158,14 @@ $$
 
 - Version: Theory of Computing 6 (2010), pages 85–112
 - Locator: Theorem 1.5, page 89: an f(k)n^{o(k)} algorithm for k-Clique would refute ETH
+
+## mhg2026
+
+[MIT Hardness Group, Josh Brunner, Erik D. Demaine, Fabian Frei, Timothy Gomez, Markus Hecher, Jeffery Li, and Jayson Lynch, ETH is Dead, Long Live SH](https://arxiv.org/pdf/2611.02650v1)
+
+- Version: arXiv:2611.02650v1, 2 November 2026; 13-page version; SHA-256 identifies the supplied v1 PDF reviewed for this update
+- Locator: Definitions and size conventions, footnotes 1–2 on pp. 1–2 and Section 2 on p. 5 (the footnotes distinguish words and bit length); Table 1, p. 4; Lemmas 2.1–2.2 and Corollary 2.3, pp. 5–6; Theorem 2.4, Corollary 2.5, and Theorem 3.1, p. 7; logarithmic-factor limitation, pp. 7–8; Corollary 4.1, p. 8; Corollary 5.1, p. 9; Theorem 6.1 and proof, pp. 9–10. The miniaturization parameter-dependence consequence in COMPLEXITY Section 8.4 is a catalog deduction, not a theorem attributed to this paper.
+- SHA-256: `e51499b82a0e3b81b9deadd6b08c467d1c015587688098a84ebd4ee1245bb6d1`
 
 ## mueller2008
 

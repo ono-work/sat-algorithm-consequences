@@ -552,6 +552,9 @@ def render_assumptions(data: dict[str, Any], lang: str) -> str:
               choose(lang,
                      "The assumptions are separate inputs to the derivations. In particular, a stronger paper bound must not be silently attributed to a separately reported formalization with a weaker bound. Source versions and locators below record provenance, not an independent correctness audit.",
                      "各仮定は導出に用いる別個の前提です。特に、原稿の強い上界を、より弱い上界が報告されている形式化にそのまま帰属させてはいけません。以下の版・参照箇所は出典の記録であり、独立の正確性監査ではありません。"), ""]
+    lines += [choose(lang,
+                     "The separate lower-bound hypotheses SH and #SH are defined in [Complexity-Theoretic Consequences, Section 8](COMPLEXITY.md#sh-lower-bounds). They are not SAT-algorithm profiles, are not inferred from the stated SAT speedups, and are not premises of the algorithm-entry upper bounds.",
+                     "下界に用いる別の仮説SH・#SHは、[計算量理論への影響・第8節](COMPLEXITY.ja.md#sh-lower-bounds)で定義しています。これらはSATアルゴリズムのプロファイルではなく、記載したSATの高速化から導く仮説でもありません。個別アルゴリズム項目の上界の前提には加えません。"), ""]
     for assumption in data["assumptions"]:
         lines += [f"## {assumption['id']}", "", assumption["description"][lang], "",
                   choose(lang, "**Assumed time bound**", "**仮定する時間上界**"), "",

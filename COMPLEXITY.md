@@ -2,13 +2,15 @@
 
 [日本語](COMPLEXITY.ja.md) · [Home](README.md) · [FPT](FPT.md) · [Exact algorithms](EXACT.md) · [Assumptions and sources](ASSUMPTIONS.md)
 
-Updated: 2026-10-29. **Overall status: draft.** Codex carried out most research, derivation, and writing. Section-specific reviews are recorded in Section 9; no human verification is recorded. Algorithmic consequences depend on the specified SAT assumptions. Unconditional class facts, conditional deductions, and existing conjectures are distinguished explicitly. Source attribution and mechanical checks do not certify the underlying theorem or these deductions. Inclusion is not a novelty claim.
+Updated: 2026-11-07. **Overall status: draft.** Codex carried out most research, derivation, and writing. Section-specific reviews are recorded in Section 10; no human verification is recorded. Algorithmic upper bounds and conjectural lower bounds use separately stated premises. Unconditional class facts, conditional deductions, and existing conjectures are distinguished explicitly. Source attribution and mechanical checks do not certify the underlying theorem or these deductions. Inclusion is not a novelty claim.
 
 ## 1. Scope and main consequences
 
 Either [sat26-general](ASSUMPTIONS.md#sat26-general) or [sat26-reported-formal](ASSUMPTIONS.md#sat26-reported-formal) supplies an explicit deterministic fixed-width SAT algorithm with time $2^{o_{\mathrm{eff}}(N)}L_{\mathrm{CNF}}^{O(1)}$. The effective little-oh means a computable rate of convergence. Positivity of the exact count decides satisfiability. These are alternative sufficient premises for the qualitative consequences, not assumptions that must be combined. The quantitative circuit statement in Section 6.2 specifically uses [sat26-sparse](ASSUMPTIONS.md#sat26-sparse).
 
-| Topic | What the assumed result supports | Scope |
+Section 8 introduces SH and #SH as separate lower-bound hypotheses. They are not inferred from the SAT speedups and are not prerequisites for the upper bounds. The equivalences and transfer theorems cited there do not require the claimed ETH refutation to be correct.
+
+| Topic | Statement recorded here | Scope |
 | --- | --- | --- |
 | Exponential-time hypotheses | ETH, SETH, Gap-ETH, and NSETH fail; exact counting also refutes #ETH | Source-stated consequences: [SAT26, Sections 1.1.1–1.1.2][sat26] |
 | Parameterized classes | $\mathrm{FPT}=\mathrm{M}[1]$ | Apply the established M-hierarchy correspondence; Section 2 |
@@ -19,6 +21,8 @@ Either [sat26-general](ASSUMPTIONS.md#sat26-general) or [sat26-reported-formal](
 | XP | $\mathrm{FPT}\subsetneq\mathrm{XP}$ is unconditional; some individual XP bounds can improve | Section 7 separates class-wide claims from small-encoding transfers |
 | Logarithmic pathwidth | Clique becomes FPT for the normalized width of a supplied decomposition | A catalog deduction; Section 7 contrasts XNLP-complete Independent Set and Dominating Set |
 | XNLP and space | No class-wide FPT simulation or SPSC refutation is established by the transfers checked here | Section 7 states the additional time–space bounds that would suffice |
+| SH and #SH | Fixed power savings in the exponent are excluded under the separately stated hypotheses | Section 8 applies [MHG26][mhg26]; not every former ETH bound is recovered |
+| Miniaturization parameter dependence | FPT under the SAT premises; no $2^{O(\kappa^c)}L^{O(1)}$ time for any fixed $c$ under SH | Catalog deduction in Section 8.4; the unary padding is included in the running time |
 
 These class consequences are companion material, outside the catalog's 35 algorithm-entry and 10 candidate counts. Here logarithms are base two; small inputs are handled separately. A different fixed logarithm base changes parameters only by bounded factors.
 
@@ -167,7 +171,7 @@ $C_A(n)$ is the minimum number of **noninput gates**, allowing arbitrary Boolean
 
 ## 7. XP, XNLP, and simultaneous time–space bounds
 
-The SAT assumptions give substantial improvements for some problems, while leaving other algorithmic questions unresolved by the transfers checked here. This section separates unconditional class structure, conditional algorithms, and the additional progress that would suffice for broader consequences. Its scoped review record is in Section 9.
+The SAT assumptions give substantial improvements for some problems, while leaving other algorithmic questions unresolved by the transfers checked here. This section separates unconditional class structure, conditional algorithms, and the additional progress that would suffice for broader consequences. Its scoped review record is in Section 10.
 
 As in the algorithm catalog, write
 
@@ -343,7 +347,165 @@ Polynomial space for an explicit SAT formula also does not give a logarithmic-sp
 
 The remaining obstacles are therefore substantial: some concern finding algorithms, and others concern preserving a specified resource bound through a reduction. This discussion does not prove logical independence between the SAT assumptions and any of the unresolved class or space questions.
 
-## 8. Primary sources and locations
+<a id="sh-lower-bounds"></a>
+
+## 8. Lower bounds under SH and #SH
+
+This section compares lower bounds under explicitly stated hypotheses with the catalog's conditional upper bounds. The source results are from [MHG26][mhg26]; Section 8.4 gives a separately identified catalog deduction about parameter dependence.
+
+### 8.1. SH and #SH are separate lower-bound hypotheses
+
+**Source results, pinned to arXiv:2611.02650v1, November 2, 2026.** The MIT Hardness Group paper [MHG26, Section 2, pp.5–7][mhg26] relates the Satisfiability Hypothesis (SH) to a variable-based hypothesis called Weak ETH in that paper. Algorithms are deterministic unless explicitly stated otherwise. These are additional lower-bound hypotheses, not consequences of the SAT upper-bound assumptions in this catalog. We neither assume SH for the algorithm entries nor treat the paper as verification of the assumed SAT algorithms.
+
+For a CNF with $n$ declared variables, $m$ clauses, and $\operatorname{occ}$ literal occurrences, the paper uses the combinatorial length $\ell=n+m+\operatorname{occ}$. This includes unused declared variables. Our $L$ denotes encoded bit length. In a standard explicit representation, relabeling variables by integers in $\{1,\ldots,n\}$ bounds the naming overhead by $O(\ell\log(\ell+2))$ bits. We keep the two measures distinct; standard logarithmic encoding overhead can be absorbed by decreasing a fixed power saving. A succinctly specified variable universe is not the representation used for this comparison.
+
+SH says that, for every fixed $\varepsilon>0$, arbitrary-width CNF-SAT has no $O(2^{\ell^{1-\varepsilon}})$ algorithm. Weak ETH says that, for every fixed $\varepsilon>0$, 3SAT has no $O(2^{n^{1-\varepsilon}})(n+m)^{O(1)}$ algorithm. The counting hypotheses #SH and Weak #ETH replace decision by exact satisfying-assignment counting. Quantification over all positive constants $\varepsilon$ makes the corresponding formulations with $2^{O(\ell^{1-\varepsilon})}$ or $2^{O(n^{1-\varepsilon})}$ equivalent: constants and polynomial factors are absorbed by reducing $\varepsilon$. It suffices to consider $0<\varepsilon<1$.
+
+[MHG26, Theorem 2.4][mhg26] proves
+
+$$
+\mathrm{SH}\iff\text{Weak ETH},\qquad
+\#\mathrm{SH}\iff\text{Weak \#ETH}.
+$$
+
+SH implies #SH because a positive exact count decides satisfiability; we do not assert the converse. Lemma 2.1 gives the size formulation: for every fixed clause width $d\ge3$, SH is equivalent to excluding $2^{O((n+m)^{1-\varepsilon})}$ time for $d$-SAT for every fixed $\varepsilon>0$, with the analogous statement for #SH and #$d$-SAT. Corollary 2.5 also equates SH with the variable-based Weak $d$-ETH for each fixed $d\ge3$. These statements do not allow $d$ to grow with the input.
+
+The sparsification step needs its quantitative form. For fixed $d\ge3$ and fixed $0<\delta<1$, Lemma 2.2 chooses $\eta=n^{-\delta}$ and produces
+
+$$
+t=2^{O(n^{1-\delta})},\qquad
+m_i=O(n^{1+C_d\delta})
+$$
+
+for a constant $C_d\ge1$. Each output has the same original variables; their satisfying-assignment sets are disjoint, and their union is the original set. Generation takes $2^{O(n^{1-\delta})}(n+m)^{O(1)}$ time, so the counts may be added. Choosing $\delta$ sufficiently small makes both $1-\delta<1$ and $(1+C_d\delta)(1-\varepsilon)<1$, yielding the equivalence. Keeping $\eta$ fixed would supply only a $2^{O(n)}$ branching guarantee, insufficient for this fixed power saving. Here $\eta$ decreases with $n$, while $C_d$ depends only on the fixed width. **This does not guarantee constant clause density.** It therefore does not justify applying the catalog's fixed-density $B(n)$ profile to these outputs.
+
+### 8.2. Transferring a power lower bound: the reduction and the measure
+
+**Source theorem and source-listed examples.** [MHG26, Theorem 3.1, p.7][mhg26] allows a many-one reduction from 3SAT of source size $s=n+m$ to a problem $\Pi$ with target parameter $K$. Suppose that, for fixed constants $0<\alpha<1$ and $b>0$,
+
+$$
+T_{\rm red}(s)=2^{O(s^\alpha)},\qquad K\le s^{b+o(1)}.
+$$
+
+Then SH rules out a $2^{O(K^{1/b-\varepsilon})}L^{O(1)}$ algorithm for $\Pi$, for every fixed $\varepsilon>0$. Here $L$ is the full target bit length, not $K$. Polynomial-time reductions satisfy the time requirement for any fixed positive $\alpha<1$; the theorem also permits the stated slower reductions. Polylogarithmic factors in the parameter blowup fit the $o(1)$ term.
+
+The proof accounts for the polynomial factor in $L$. The reduction can output only $L\le2^{O(s^\alpha)}$ bits. After restricting to $0<\varepsilon<1/b$, substituting the parameter bound into a hypothetical algorithm and adding construction time gives
+
+$$
+\begin{aligned}
+T(s)&\le 2^{O(s^\alpha)}+
+2^{O(s^{1-b\varepsilon+o(1)})}\,2^{O(s^\alpha)}\\
+&=2^{O(s^{\max\{\alpha,1-b\varepsilon\}+o(1)})}.
+\end{aligned}
+$$
+
+The maximum is strictly below one. The result contradicts the size formulation of SH in Lemma 2.1, after decreasing the fixed power saving if needed. Ignoring the output length would miss a required part of this argument.
+
+The following are selected **decision-problem** rows of [MHG26, Table 1, p.4][mhg26]. Every prohibited time has a factor $L^{O(1)}$, and each exclusion holds for every fixed $\varepsilon>0$ under SH. These are source-reported applications; this update has not independently re-audited every cited original reduction.
+
+| Problem | Target measure | Blowup exponent $b$ used | Time excluded under SH |
+| --- | --- | --- | --- |
+| Vertex Cover | Solution budget $k$ | $1$ | $2^{O(k^{1-\varepsilon})}L^{O(1)}$ |
+| Planar Vertex Cover | Solution budget $k$ | $2$ | $2^{O(k^{1/2-\varepsilon})}L^{O(1)}$ |
+| Vertex Cover; Independent Set; 3-Coloring | Number of vertices $n$ | $1$ | $2^{O(n^{1-\varepsilon})}L^{O(1)}$ |
+| Independent Set | Rank-width $k$ | $1/2$ | $2^{O(k^{2-\varepsilon})}L^{O(1)}$ |
+| $k\times k$ Clique | Number of rows $k$ in a graph on $k^2$ vertices | $1$ | $2^{O(k^{1-\varepsilon})}L^{O(1)}$ |
+
+The rank-width row uses a reduction with $\alpha=b=1/2$, including the removal of weights discussed in Table 1's footnote; the subexponential reduction-time allowance matters. The $k\times k$ Clique row has the stronger relation $k\log k=O(s)$, which still fits $b=1$ here. These measures cannot be interchanged: the rank-width statement is not a vertex-count statement, and the solution budget for Vertex Cover is not its logarithmically normalized parameter. The table is not a counting lower-bound table.
+
+The reduction direction also matters. These lower bounds use $\text{3SAT}\to\Pi$. The catalog's upper bounds use $\Pi\to\text{fixed-width SAT}$. A size bound for one direction does not supply a size bound for the other.
+
+### 8.3. Comparison with the catalog: sublinear exponents and class questions
+
+The SH bounds above do not exclude the catalog's displayed profiles
+
+$$
+A(k)=2^{O(k\log\log k/\sqrt{\log k})},\qquad
+B(k)=2^{O(k/\sqrt{\log k})}.
+$$
+
+Both displayed exponent functions are $o(k)$ but $k^{1-o(1)}$. For every fixed $\varepsilon>0$,
+
+$$
+\frac{k/\sqrt{\log k}}{k^{1-\varepsilon}}
+=\frac{k^\varepsilon}{\sqrt{\log k}}\longrightarrow\infty.
+$$
+
+Thus neither guarantee establishes the fixed power saving prohibited by a $2^{O(k^{1-\varepsilon})}$ lower bound. The reported-formal profile, with another $\log\log k$ factor, has the same property. This compares upper-bound guarantees; it does not infer an actual running-time lower bound from a displayed upper bound.
+
+For ordinary Vertex Cover with solution budget $k$, the catalog's conditional $A(k)L^{O(1)}$ algorithm remains an upper-bound consequence of its named SAT premise. Separately, SH excludes $2^{O(k^{1-\varepsilon})}L^{O(1)}$ for every fixed $\varepsilon>0$. These bounds do not conflict. The current Vertex Cover encoding has $O(k)$ variables but $O(k^2)$ clauses, so this comparison does not upgrade it to the sparse $B(k)$ profile. The planar lower bound has a different exponent and must retain the planar restriction.
+
+Some historical precision is lost. [MHG26, Section 3, pp.7–8][mhg26] contrasts the old ETH exclusion of $2^{o(k\log k)}L^{O(1)}$ for $k\times k$ Clique with the SH exclusion of $2^{O(k^{1-\varepsilon})}L^{O(1)}$. A hypothetical $2^{O(k)}L^{O(1)}$ algorithm, through the cited $k\log k=O(s)$ reduction, would give only $2^{O(s/\log s)}$ time for SAT, which is not a fixed power saving. The stated SH transfer does not recover the former exclusion; the paper discusses a separate $k\times k$ Clique Hypothesis. The row parameter here already permits enumeration of $k^k$ choices, hence an unconditional FPT algorithm. It is not ordinary Clique parameterized by its requested size on unrestricted-size graphs.
+
+A power lower bound also does not exclude every FPT dependence. FPT permits $f(k)L^c$ for any computable $f$ and fixed $c$; for example, $f(k)=2^{2^k}$ is allowed. Excluding the particular functions in Table 1 therefore does not establish $\mathrm{FPT}\ne\mathrm{W}[1]$, $\mathrm{FPT}\ne\mathrm{W}[2]$, or $\mathrm{XNLP}\not\subseteq\mathrm{FPT}$. The catalog's conditional $\mathrm{FPT}=\mathrm{M}[1]$ in Section 2 and the unconditional $\mathrm{FPT}\subsetneq\mathrm{XP}$ in Section 7.1 retain their stated premises. W-hardness and XNLP-hardness reductions likewise remain valid. This describes what the cited bounds establish; it is not a proof of logical independence between SH and any class equality.
+
+### 8.4. A catalog deduction: mini-3SAT is FPT, but SH excludes a bounded-power exponential dependence
+
+**Catalog deduction, not a theorem stated in MHG26.** Consider exactly the variable-mini-3SAT problem from Section 2 and [CG06, Definition 13 and Theorem 14][cg06]. Its input, parameter, and full bit length are
+
+$$
+(F,1^B),\qquad B\ge\max\{2,|F|_{\rm bits}\},\qquad
+\kappa=\left\lceil\frac{n}{\log_2 B}\right\rceil,\qquad
+L'=\Theta(|F|_{\rm bits}+B),
+$$
+
+where $F$ is a 3-CNF on $n$ variables. The question is whether $F$ is satisfiable. The padding is **unary**, and generating or reading it costs time. Either of the catalog's general or reported-formal SAT assumptions makes this decision problem FPT, by Section 2's effective-threshold argument. For clarity, write the assumed exponential factor as $2^{n\rho(n)}$, where $\rho(n)\to0$ effectively; the other costs are polynomial in the padded input. For $\kappa\ge1$, choose a computable $T(\kappa)$ such that $\rho(n)\le1/\kappa$ for $n\ge T(\kappa)$. In that range $2^{n\rho(n)}\le2^{n/\kappa}\le B$. Below the threshold, the exponential factor is bounded by a computable function of $\kappa$ alone. The zero-variable case is direct. Including the padding read cost gives a single FPT algorithm with a polynomial exponent independent of $\kappa$; this argument supplies no small bound on that parameter-only function.
+
+Under the separate hypothesis SH, however, for **every fixed constant $c>0$** this problem has no algorithm with time
+
+$$
+2^{O(\kappa^c)}(L')^{O(1)}.
+$$
+
+This specifically excludes a bounded polynomial power of the parameter in the exponential, while allowing the possibility of other computable FPT dependences under the SAT assumptions. The proof below uses the size formulation of SH in [MHG26, Lemma 2.1][mhg26]. It does not use a counting-class collapse or assert novelty.
+
+Suppose such an algorithm exists for some fixed $c>0$. Its hidden constants and the polynomial degree in $L'$ are fixed independently of $\kappa$ and the input length; they may depend on the chosen algorithm and $c$. Take an arbitrary 3SAT instance $F$ and put $s=n+m$. Normalize variable names to $1,\ldots,n$ in a standard explicit encoding, so $|F|_{\rm bits}=O(s\log(s+2))$. This renaming preserves satisfiability, the declared variable count, and the clause count. Zero-variable formulas and bounded values of $s$ can be decided directly. Choose a fixed integer $d\ge\max\{1,c\}$ and set
+
+$$
+a=\frac{d}{d+1},\qquad
+q=\left\lceil s^{d/(d+1)}\right\rceil,\qquad
+B=2^q.
+$$
+
+The use of an integer $d$ avoids any need to compute an arbitrary real exponent $c$: $q$ is the least integer with $q^{d+1}\ge s^d$ and is computable by integer arithmetic. For all sufficiently large $s$, $B\ge\max\{2,|F|_{\rm bits}\}$, so $(F,1^B)$ is a valid instance of the same padded problem. The exceptional range is bounded by a constant depending only on $d$ and the encoding and is handled directly, rather than changing the parameter definition.
+
+Actually writing the unary padding takes
+
+$$
+2^{O(s^a)}\text{ time},\qquad L'=\Theta(B)=2^{O(s^a)}.
+$$
+
+The output parameter obeys
+
+$$
+\kappa=\left\lceil\frac{n}{q}\right\rceil
+\le 1+s^{1/(d+1)},\qquad
+\kappa^c=O(s^{c/(d+1)})=O(s^a).
+$$
+
+The assumed mini-3SAT algorithm, including its fixed polynomial factor in $L'$, and the padding construction therefore give a 3SAT algorithm with total time
+
+$$
+2^{O(s^a)}+
+2^{O(s^{c/(d+1)})}(L')^{O(1)}
+=2^{O(s^{d/(d+1)})}.
+$$
+
+Since $d/(d+1)<1$, this contradicts SH's size formulation. The reasoning applies to each fixed $c$, proving the claim. The padding construction is itself subexponential, not polynomial in the source length; Theorem 3.1 explicitly permits such reductions, and the displayed calculation accounts for their cost.
+
+Thus “some computable $f(\kappa)$ yields FPT” and “$2^{O(\kappa^c)}$ suffices for a fixed $c$” are different claims. This deduction does **not** establish a double-exponential lower bound or a pointwise lower bound on every possible parameter function. It concerns the specified variable measure and unary-padded problem; dropping padding changes the problem, and transferring the quantitative claim to other complete problems requires control of their parameter blowup, not merely an arbitrary FPT reduction.
+
+### 8.5. Counting, approximation, and randomized variants
+
+**Counting requires its own hypothesis and reduction.** SH implies #SH: an exact count decides satisfiability by testing whether it is positive. No converse is asserted. Under #SH, [MHG26, Corollary 5.1, p.9][mhg26] excludes, for every fixed $\varepsilon>0$, an $O(2^{(n+m)^{1-\varepsilon}})$ algorithm for #2SAT with $n$ variables and $m$ clauses, even on constant-degree formulas. The proof uses a linear-size reduction from #3SAT to two #2SAT instances whose **exact counts are subtracted**. The counts have polynomially many bits. Testing either auxiliary formula for satisfiability does not replace this subtraction.
+
+This also clarifies attribution in the catalog. Optional markers for falsified clauses and the even-minus-odd identity already appear in [BDGH26, Proposition 2.1 and Equation (3.1), PDF p.4][bdgh26]. Its Theorem 3.8 (PDF p.7) further reaches width two using additional cancellation. [METHODS, Section 9](METHODS.md) retains the explicit width-three gate construction and its problem-specific variable accounting. The added citation records prior art; it changes neither those encodings nor their conditional upper bounds.
+
+**Approximation needs a gap reduction.** Under SH, [MHG26, Corollary 4.1, p.8][mhg26] gives a fixed $0<\rho<1$ such that, for every fixed $\varepsilon>0$, no $O(2^{m^{1-\varepsilon}})$ algorithm distinguishes a satisfiable 3CNF from one in which at most $(1-\rho)m$ clauses can be satisfied. Here $m$ is the **number of clauses**. Consequently, the same time bound is excluded for every fixed approximation ratio $1\le r<1/(1-\rho)$ for Max-3SAT. This uses an existing nearly linear PCP gap reduction; the paper credits the earlier Weak-ETH formulation to Manurangsi. It does not exclude every $2^{o(m)}$ algorithm.
+
+**Randomized bounds use randomized hypotheses.** [MHG26, Section 6, Theorem 6.1(b)–(c), pp.9–10][mhg26] gives the corresponding bounded-error results under **rSH** for the decision/gap statements and **r#SH** for the counting statement. Success means probability at least $2/3$ on each input. In r#SH, success is outputting the **exact integer count**, not an approximation to it. For the two-query reduction, constant amplification and a union bound make both counts, hence their difference, correct with probability at least $2/3$. The deterministic SH/#SH statements alone are not asserted to exclude these randomized algorithms.
+
+## 9. Primary sources and locations
 
 Full bibliographic metadata also appears in the [shared source register](ASSUMPTIONS.md#source-register). The locators below identify the statements used in this note.
 
@@ -363,20 +525,42 @@ Full bibliographic metadata also appears in the [shared source register](ASSUMPT
 | [BGNS24: Bodlaender–Groenland–Nederlof–Swennenhuis, Parameterized problems complete for nondeterministic FPT time and logarithmic space][bgns24] | Information and Computation 300 (2024), 105195; Sections 2.2–2.3 (printed p.4), Section 2.4, Lemmas 1–3 (p.5); Section 4.2, Theorems 17–18 (pp.17–18), Clique discussion before Proposition 19 (p.20). Section 5.1, Conjectures 30–31 (p.31). Journal numbering; the repository PDF adds one cover page. |
 | [Linear-XNLP25: Bodlaender–Groenland–Jacob–Jaffke–Lima, XNLP-Completeness for Parameterized Problems on Graphs with a Linear Structure][linear-xnlp25] | Algorithmica 87 (2025), 465–506; first online November 4, 2024. Introduction, Conjecture 1 and Footnote 2; Theorem 6; Sections 3.1–3.2. |
 | [PW16: Pilipczuk–Wrochna, On Space Efficiency of Algorithms Working on Structural Decompositions of Graphs][pw16] | STACS 2016, LIPIcs 47, Article 57. Conjecture 2 (printed p.57:3); Section 3, Theorem 12, Corollary 13, Theorems 14–15 (pp.57:8–57:9). Numbering follows the STACS version. |
+| [MHG26: MIT Hardness Group et al., ETH is Dead, Long Live SH][mhg26] | arXiv:2611.02650v1, November 2, 2026, 13 pages. Size conventions, footnotes 1–2 on pp.1–2 and Section 2 on p.5; Table 1, p.4; Lemmas 2.1–2.2, pp.5–6; Theorem 2.4, Corollary 2.5, Theorem 3.1, p.7; logarithmic-factor limitation, pp.7–8; Corollary 4.1, p.8; Corollary 5.1, p.9; Theorem 6.1, pp.9–10. Section 8.4's padding argument is a catalog deduction, not a theorem attributed to this source. |
+| [BDGH26: Bannach–Demaine–Gomez–Hecher, A Novel Reduction from #SAT to #2SAT Based on Symmetry: Simply Drop the Large Clauses][bdgh26] | SOSA 2026, pp.254–265; DOI 10.1137/1.9781611978964.19. Author-hosted 12-page proceedings PDF: Section 2.1, Proposition 2.1 and Section 3, Equation (3.1), p.4; Sections 3.1–3.3 and Theorem 3.8, pp.5–7. Prior marker/parity mechanism; its width-two strengthening is distinguished from the catalog's retained width-three implementation. |
 
-## 9. Scoped review record
+## 10. Scoped review records
+
+### 10.1. October 29 review of Section 7
+
+This historical record identifies the version in commit [e67c6c0](https://github.com/ono-work/sat-algorithm-consequences/commit/e67c6c041749c12c60777cb7bd9d821b2e651aa3). In that version, the bibliography was Section 8 and reviews were Section 9. The November 7 edition changes Section 7's review-section reference from 9 to 10; its mathematical text is unchanged.
 
 - **Date:** 2026-10-29 (JST).
 - **Status and reviewer:** `ai-audited` for Section 7 only; reviewer type AI, independent Codex agent `transfer_audit`.
 - **Scope:** the English and Japanese Section 7, including class definitions and reduction conventions, the effective-threshold transfer, all-variable encoding counts and the supplied-width Clique algorithm, optimization and witness calls, normalized-parameter equivalence, the simultaneous time–space implications, and their primary-source locators in Section 8 and the shared source register. No substantive mathematical or translation errors were identified in this review.
 - **Limits:** this does not record human verification, verification of the assumed SAT theorem, or a renewed audit of Sections 2–6. The note's overall status remains `draft`. Mechanical generation and preservation checks are separate from this mathematical review.
 
-The exact reviewed Section 7 in each file is the UTF-8 substring beginning with `<a id="xp-xnlp"></a>` and ending immediately before the following `## 8` heading, including the intervening final blank lines. Its fingerprints are:
+The exact reviewed Section 7 in each file **at that commit** is the UTF-8 substring beginning with `<a id="xp-xnlp"></a>` and ending immediately before the following `## 8` heading, including the intervening final blank lines. Its fingerprints are:
 
 | File and scope | Bytes | SHA-256 |
 | --- | ---: | --- |
 | `COMPLEXITY.md`, Section 7 | 19,225 | `4cd67cb0739e917ecd7468590813ca7a6090a69383d5cda2dc068041c5697551` |
 | `COMPLEXITY.ja.md`, Section 7 | 23,308 | `9b99786939cb217b50c3c5fb700f19ccc6cfa3fa80fa52c07dd004da8003ce63` |
+
+### 10.2. November 7 review of Section 8 and counting attribution
+
+- **Date:** 2026-11-07 (JST).
+- **Status and reviewer:** `ai-audited` for the scope below; reviewer type AI, independent Codex agent `transfer_audit`.
+- **Scope:** both language versions of Section 8, the SH/#SH quantifiers and size conventions, quantitative sparsification, reduction time and output length in the lower-bound transfer, comparison with the Vertex Cover upper bound, the logarithmic-factor limitation, the mini-3SAT padding proof for every fixed $c>0$, and the counting, gap, and randomized qualifications. The reviewer checked the corresponding primary-source locators, the two new source records, and the README/protocol/assumption-register navigation. No substantive mathematical or translation errors were identified. A clarification of the location of MHG26 footnotes 1–2 was applied in the bibliography and source register.
+- **Counting attribution:** the four added English/Japanese paragraphs in METHODS Section 9 and the BDGH26 references appended to five entries were checked against Proposition 2.1 and Equation (3.1), PDF p.4, and the distinct width-two strengthening in Theorem 3.8, PDF p.7. Comparison with commit [e67c6c0](https://github.com/ono-work/sat-algorithm-consequences/commit/e67c6c041749c12c60777cb7bd9d821b2e651aa3) confirmed that the existing entry mathematics, variants, assumptions, encodings, and bounds are unchanged. The existing METHODS construction is unchanged apart from these attribution paragraphs. The five entry review histories record their exact updated payload fingerprints.
+- **Limits:** this is not human verification, verification of the assumed SAT theorem, a renewed audit of Sections 2–6 or the existing algorithm derivations, or independent verification of every original reduction cited in MHG26 Table 1. The note's overall status remains `draft`. Mechanical checks are recorded separately from this mathematical/source-scope review.
+
+The exact reviewed Section 8 is the UTF-8 substring beginning with `<a id="sh-lower-bounds"></a>` and ending immediately before the following `## 9` heading, including the final blank lines. The METHODS fingerprint identifies the full reference version, while this review covers only its attribution additions and preservation of its existing mathematical text.
+
+| File and scope | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `COMPLEXITY.md`, Section 8 | 16,142 | `a15a24e8270f69125097452d1cb1e9144517096a8ca4ff8a37e58383b6f1b3a6` |
+| `COMPLEXITY.ja.md`, Section 8 | 19,038 | `604d8c231efa673e42fd896611df99ee0a36647f885b9283b2cb9105294dc348` |
+| `METHODS.md`, full reference version | 43,150 | `9545317379469119c22dada170445fc34f13633efa7f3573392045d54a2eda6a` |
 
 [sat26]: https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf
 [fg04]: https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui.inst.190/Mitarbeiter/toran/beatcs/column84.pdf
@@ -392,3 +576,5 @@ The exact reviewed Section 7 in each file is the UTF-8 substring beginning with 
 [bgns24]: https://research-portal.uu.nl/ws/portalfiles/portal/236951425/1-s2.0-S0890540124000609-main.pdf
 [linear-xnlp25]: https://link.springer.com/article/10.1007/s00453-024-01274-9
 [pw16]: https://drops.dagstuhl.de/storage/00lipics/lipics-vol047-stacs2016/LIPIcs.STACS.2016.57/LIPIcs.STACS.2016.57.pdf
+[mhg26]: https://arxiv.org/pdf/2611.02650v1
+[bdgh26]: https://dbai.tuwien.ac.at/staff/hecher/easy_sharp2sat.pdf

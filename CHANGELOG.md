@@ -1,5 +1,23 @@
 # Changelog / 更新履歴
 
+## 2026-11-27 — Euclidean TSP, computation models, and approximation / Euclidean TSP・計算モデル・近似
+
+- Added matched companion Sections 8.6–8.8. Recorded the existing exact Euclidean-TSP real-RAM upper bound and the SH finite-bit lower bound with their respective models, fixed dimension, point count, coordinate length, and reduction blowup. Distinguished the 2023 exact-algorithm paper from the 2020 geometric lower-bound paper.
+- Added a separate coordinate-input squared-distance example with a model-matched power-index infimum of 1−1/d under SH. This changes the objective; neither arbitrary rounding nor squaring is asserted to preserve the optimum Euclidean tour.
+- Corrected the proposed SAT encoding target: O(n^{1−1/d}) total fixed-width Boolean variables already suffice for a logarithmic improvement under the stated SAT profiles, provided every encoding, numerical, query, and reconstruction cost fits the budget. No such TSP encoding is supplied. Added one not-obtained-by-this-route candidate next to the binary-weight TSP obstacle.
+- Derived a precision lower bound from SH by combining the MHG26 constant-gap consequence, Papadimitriou's deterministic linear amplifier construction, and the KNW25 Euclidean-TSP gap reduction. Included perfect completeness, bounded occurrences, an explicit accuracy choice, polynomial input length, and integer-arithmetic tour decoding. The claim excludes fixed power savings in (1/epsilon)^{d−1}; bounded-error algorithms require rSH, and the former Gap-ETH little-o exclusion is not recovered. Included KNW25 and MZ25 upper-bound context with model labels.
+- Added five primary-source records and precise publication/version locators. Kept MHG26 v1 pinned; a limited comparison with v2 (November 16) found no change to the Euclidean transfer or the gap/randomized ingredients used here. No general migration to v2 is claimed.
+- Recorded separate AI reviews of the new exact/SAT-route material and the new approximation deduction, with final section and candidate payload fingerprints. Preserved the November 7 review and hashes as history at commit 52ad4cf. The overall companion remains draft; no human review or verification of the underlying SAT theorem is recorded.
+- Updated both READMEs, the companion navigation, research protocol, and generated pages. There are still 35 algorithm entries (16 FPT, 19 exact), now with 11 candidates. The 35 entry objects, 10 prior candidate objects, 27 prior source records, SAT assumptions, METHODS, and previous companion mathematical sections are preserved. Mechanical generation and preservation checks are separate from the scoped mathematical reviews.
+
+- 英日解説に第8.6–8.8節を追加しました．既存の厳密Euclidean TSPのreal-RAM上界とSHによる有限ビット下界について，計算モデル，固定次元，点数，座標の長さ，帰着のサイズ増大を明記しました．2023年の上界論文と2020年の幾何的下界論文を区別しています．
+- 座標入力の平方距離版を別の例として追加し，モデルをそろえたpower indexの下限値がSHの下で1−1/dになることを記録しました．目的関数は異なり，距離の丸めや平方がEuclidean TSPの最適巡回路を保存するとはしていません．
+- 提案されたSAT符号化の目標を修正し，全ての補助変数を含む固定幅CNFの変数数がO(n^{1−1/d})であれば，構成・数値処理・呼出し・復元の予算が収まる限り，指定したSATプロファイルによる対数因子の改善に十分としました．TSPについてその符号化は未導出であり，二進重みTSPの隣にnot-obtained-by-this-routeの候補を1件追加しました．
+- MHG26の定数ギャップの帰結，Papadimitriouの決定的・線形な増幅器の構成，KNW25のEuclidean TSPへのギャップ帰着を組み合わせ，SHから近似精度の下界を導きました．完全性，出現回数制限，明示的な精度の選択，多項式の符号長，整数演算による巡回路の復号を含めています．排除するのは(1/epsilon)^{d−1}の固定べきの改善であり，有界誤り乱択にはrSHを用います．従来のGap-ETHによる全てのlittle-o改善の排除は回復していません．KNW25・MZ25の既存上界にも計算モデルを明記しました．
+- 一次資料5件と，雑誌版・原稿版の正確な参照箇所を追加しました．MHG26はv1を固定したままです．v2（11月16日）との限定比較では，今回使うEuclideanの移送，ギャップ・乱択の部分に変更は見つかりませんでした．v2全般への移行や再監査はしていません．
+- 新しい厳密・SAT経路の部分と近似の導出を，それぞれ別担当のAIが確認し，最終節と候補データの指紋を記録しました．11月7日の確認とhashはコミット52ad4cfの履歴として保持しています．解説全体はdraftで，人間の確認や元のSAT定理の検証を記録したものではありません．
+- 英日README，解説の導線，調査手順，生成ページを更新しました．個別アルゴリズムは35項目（FPT 16・厳密19）のまま，候補は11項目です．既存の35項目，候補10件，出典27件，SAT仮定，METHODS，解説の既存の数学的な節は維持しています．生成・維持の機械的チェックと，範囲を限定した数学的確認は区別します．
+
 ## 2026-11-07 — SH lower bounds and counting attribution / SHによる下界と計数手法の出典
 
 - Added matched English and Japanese Section 8 of the complexity companion, based on MIT Hardness Group's *ETH is Dead, Long Live SH*, arXiv:2611.02650v1. Defined SH/#SH separately from the pinned SAT-algorithm premises and distinguished the paper's combinatorial size from encoded bit length.

@@ -2,7 +2,7 @@
 
 # 仮定と出典の版
 
-データ更新日：2026-11-07
+データ更新日：2026-11-27
 
 > **条件付きカタログ。確認状態は各項目に明記しています。** 未確認の項目は草稿であり、AIによる監査と人による確認は区別して記録します。計算量は指定したSATの仮定に依存します。スキーマ検証と生成物の一致確認は機械的なチェックであり、数学的な証明検証や元の結果の正しさの認定ではありません。
 
@@ -117,6 +117,20 @@ $$
 - 版：IPEC 2016, LIPIcs 63, Article 20, published 2017
 - 参照箇所：Abstract and main result in Section 1: at most 2ℓk vertices, time n^{O(ℓ)}
 
+## deberg-bodlaender-kisfaludibak-kolay2023
+
+[Mark de Berg, Hans L. Bodlaender, Sándor Kisfaludi-Bak, and Sudeshna Kolay, An ETH-Tight Exact Algorithm for Euclidean TSP](https://pure.tue.nl/ws/portalfiles/portal/313460337/22m1469122.pdf)
+
+- 版：Publisher’s version of record, SIAM Journal on Computing 52(3) (2023), pp. 740–760; published electronically 5 June 2023; DOI 10.1137/22M1469122. The hosted PDF has one repository cover followed by 21 journal pages (22 PDF pages total).
+- 参照箇所：Section 1, “A word on the model of computation”, printed p. 742 (real-RAM with square roots and unit-cost exact distance addition); Lemma 3.3 and proof, pp. 755–757 (2^{O(n^{1−1/d})} running time); Section 4 and Theorem 4.1, p. 757 (Word-RAM input P and D, exact preservation of pairwise distance ordering); Corollary 4.2 and preceding paragraph, p. 759 (monotone distance costs, explicitly including squared Euclidean distances). Printed p. 740 is PDF page 2. The coordinate-input squared-cost power-index statement is a catalog deduction, not a direct source claim.
+
+## deberg-bodlaender-kisfaludibak-marx-vanderzanden2020
+
+[Mark de Berg, Hans L. Bodlaender, Sándor Kisfaludi-Bak, Dániel Marx, and Tom C. van der Zanden, A Framework for Exponential-Time-Hypothesis–Tight Algorithms and Lower Bounds in Geometric Intersection Graphs](https://pure.tue.nl/ws/portalfiles/portal/197811844/20m1320870.pdf)
+
+- 版：Publisher’s version of record, SIAM Journal on Computing 49(6) (2020), pp. 1291–1331; published electronically 15 December 2020; DOI 10.1137/20M1320870. The hosted PDF has one repository cover followed by 41 journal pages (42 PDF pages total).
+- 参照箇所：Section 3.1, Proposition 3.1, printed p. 1310 (bounded-occurrence transformation using a directed cycle of binary implication clauses); Section 3.2, Theorem 3.3, p. 1313 (constructive cube wiring); Section 4.6, Theorem 4.7 and proof, pp. 1326–1328 (Hamiltonian Cycle/Path on induced d-dimensional grids, grid-size accounting); Corollary 4.8, p. 1328 (grid points give an exact Euclidean TSP instance with threshold equal to the number of points). Printed p. 1291 is PDF page 2. The SH transfer is attributed separately to MHG26 v1; this source states the historical ETH bounds.
+
 ## downey-fellows1995
 
 [Rodney G. Downey and Michael R. Fellows, Fixed-Parameter Tractability and Completeness II: On Completeness for W[1]](https://homepages.ecs.vuw.ac.nz/~downey/publications/2.pdf)
@@ -145,6 +159,14 @@ $$
 - 版：Journal of Computer and System Sciences 63(4) (2001), pages 512–530
 - 参照箇所：Sections 1.1.1–1.1.4 (size measures and reductions preserving subexponential complexity)
 
+## kisfaludi-bak-nederlof-wegrzycki2025
+
+[Sándor Kisfaludi-Bak, Jesper Nederlof, and Karol Węgrzycki, A Gap-ETH-Tight Approximation Scheme for Euclidean TSP](https://doi.org/10.1145/3766548)
+
+- 版：Journal of the ACM 72(6), Article 42, pp. 42:1–42:48, November 2025; DOI 10.1145/3766548. SHA-256 identifies the 48-page published PDF retrieved from the Max Planck repository.
+- 参照箇所：Theorem 1.1 and fixed-d / derandomization discussion, pp. 42:2–3; Section 2, problem and distance conventions, pp. 42:6–7; Section 6, Gap-ETH definition and Corollary 6.1, p. 42:29; Section 6.1, Theorem 6.2 and integer-grid construction, pp. 42:29–31; Observation 6.3, p. 42:30; assignment decoding and the bound of 90 epsilon |P| violated clauses, p. 42:31. The SH/rSH precision lower bound is a catalog deduction combining this reduction with MHG26 and Papadimitriou1994, not a theorem attributed to this source.
+- SHA-256: `9ea41ef55b8bd860ad1e082c12cd20a70385bcc293c82d01664621acbf6f58da`
+
 ## linear-xnlp2025
 
 [Hans L. Bodlaender, Carla Groenland, Hugo Jacob, Lars Jaffke, and Paloma T. Lima, XNLP-Completeness for Parameterized Problems on Graphs with a Linear Structure](https://link.springer.com/article/10.1007/s00453-024-01274-9)
@@ -167,12 +189,27 @@ $$
 - 参照箇所：Definitions and size conventions, footnotes 1–2 on pp. 1–2 and Section 2 on p. 5 (the footnotes distinguish words and bit length); Table 1, p. 4; Lemmas 2.1–2.2 and Corollary 2.3, pp. 5–6; Theorem 2.4, Corollary 2.5, and Theorem 3.1, p. 7; logarithmic-factor limitation, pp. 7–8; Corollary 4.1, p. 8; Corollary 5.1, p. 9; Theorem 6.1 and proof, pp. 9–10. The miniaturization parameter-dependence consequence in COMPLEXITY Section 8.4 is a catalog deduction, not a theorem attributed to this paper.
 - SHA-256: `e51499b82a0e3b81b9deadd6b08c467d1c015587688098a84ebd4ee1245bb6d1`
 
+## momke-zhou2025
+
+[Tobias Mömke and Hang Zhou, A Linear Time Gap-ETH-Tight Approximation Scheme for Euclidean TSP](https://arxiv.org/abs/2411.02585v2)
+
+- 版：arXiv:2411.02585v2, 3 April 2025. This version covers every fixed dimension d >= 2; the v1 title and scope were restricted to the Euclidean plane. SHA-256 identifies the v2 PDF.
+- 参照箇所：Theorem 1 and the following computational-model remark, printed p. 1 (PDF p. 2): randomized time 2^{O((1/epsilon)^{d-1})} n in real-RAM with atomic floor or mod operations. Section 1.2.1 explicitly fixes the dimension. The source algorithm is not a consequence of the catalog SAT assumptions.
+- SHA-256: `2e198f9fbe18f2c7caac99b83b13097cb35f7e09b958fbde2bc46b394d19de61`
+
 ## mueller2008
 
 [Moritz Müller, Parameterized Randomization](https://d-nb.info/993356915/34)
 
 - 版：Dissertation dated November 2008; defended 2 March 2009
 - 参照箇所：Example 3.2.17, printed pages 125–126 (log-inverse Vertex Cover; the example does not specify the completeness reduction type); Appendix A.2, printed page 195 (structure size)
+
+## papadimitriou1994
+
+[Christos H. Papadimitriou, Computational Complexity](https://books.google.com/books/about/Computational_Complexity.html?id=JogZAQAAIAAJ)
+
+- 版：Addison-Wesley, 1994; ISBN 978-0-201-53082-7. The inspected scan states that it was reprinted with corrections in August 1995.
+- 参照箇所：Section 13.2, pp. 315–318: Definition 13.6 (amplifiers), occurrence copies and implication clauses, majority-rounding argument, deterministic construction in Lemma 13.2′, and Theorem 13.10 (3-occurrence MAX3SAT). The concrete construction preserves satisfiability, has linear size, and bounds violated source clauses after rounding by violated output clauses; these properties are stronger than merely being an L-reduction. The public URL is the bibliographic record; the construction is on the specified book pages.
 
 ## pilipczuk-wrochna2016
 

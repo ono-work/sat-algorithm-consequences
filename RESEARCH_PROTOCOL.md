@@ -8,13 +8,15 @@
 
 一回の作業では一つの問題族、または三つまでの具体的な候補を調べます。単位は **問題 × パラメータまたはサイズ尺度 × 入力クラス**。さらに判定・計数・最適化・探索を区別します。発見した件数を目標にして、導出が不完全な項目を主表へ移さないでください。
 
-2026-11-07時点では、FPT 16項目、厳密アルゴリズム19項目、候補10項目を収録しています。10月28日の包含排除の更新で追加・更新した12項目と先のVC・EDSの3項目、さらに一般EDSの候補に範囲限定のAI監査を記録しています。11月7日には既存の5項目に出典の帰属に限定した確認を追加しました。残る20項目と候補9項目はdraftです。解説の各節の確認は個別に記録します。人間による確認の記録はなく、新規性を主張する論文の結果一覧でもありません。
+2026-11-27時点では、FPT 16項目、厳密アルゴリズム19項目、候補11項目を収録しています。10月28日の包含排除の更新で追加・更新した12項目と先のVC・EDSの3項目、さらに一般EDSの候補に範囲限定のAI監査を記録しています。11月7日には既存の5項目に出典の帰属に限定した確認を追加しました。11月27日にはEuclidean TSPの候補と解説第8.6–8.8節を追加し，範囲限定のAI確認を記録しました。残る20項目と候補9項目はdraftです。解説の各節の確認は個別に記録します。人間による確認の記録はなく、新規性を主張する論文の結果一覧でもありません。
 
 [計算量理論への影響](COMPLEXITY.ja.md)は、個別アルゴリズムの項目数とは別の解説です。クラスの一致、パラメータを明示した完全問題、仮説に基づく下界、回路下界を扱います。帰着の種類、サイズの定義、導けることの範囲を保ち、英日両版と共通の出典一覧を更新してください。ある議論から分離を導けないことを、論理的独立性の証明として扱わないでください。
 
 XP・XNLPと時間・領域の議論では、無条件の分離、仮定に基づく導出、既存の予想、まだ成立を確認していない帰着を区別します。節幅と全補助変数数、分解が入力として与えられるか、正規化前後のパラメータ、時間・領域を同一アルゴリズムが同時に満たすかを確認します。符号化長に関する多項式領域を、元の入力に関するFPT領域や対数領域へ読み替えないでください。一般のF(κ)L^{O(1)}上界は、現在のA(k)・B(k)だけを扱う個別項目の欄へ押し込めず、解説内に記録するかスキーマを明示的に拡張します。
 
 SH・#SHによる下界は、SATアルゴリズムの上界とは別の仮説として[解説第8節](COMPLEXITY.ja.md#sh-lower-bounds)に記録します。元の3SATのサイズs=n+m、対象の尺度・パラメータK、出力の符号長L、帰着のサイズ増大指数bと構成時間を区別し、固定したεの量化、判定・正確な計数、決定性・乱択のどれを扱うかを明記します。仮説の同値性や出典の定理を適用した結果と、ミニ化のパディングなどから導くカタログ側の帰結を区別してください。上界のSATへの帰着と、下界の3SATからの帰着は別に確認し、SHの下界を既存のSAT上界の前提や最新最良の比較結果として扱わないでください。既存の確認対象が節の移動や引用の追加で変わる場合は、過去のhashを対象コミット付きの履歴として保ち、新しい確認の範囲を記録します。
+
+幾何的な問題では，点数，座標・閾値・近似精度のビット長，real-RAMと通常のビットモデルを区別します．距離の丸めや二乗が目的値の順序を保存するとは仮定せず，平方距離版などは別問題として扱います．近似下界には，完全性と定数ギャップを保つ出現制限の前処理，精度を入力サイズに応じて選ぶ一様性，巡回路の復号のビットコストを含めます．固定べきの排除を全てのlittle-o改善の排除へ強めないでください．[第8.6–8.8節](COMPLEXITY.ja.md#euclidean-tsp)を参照してください．
 
 ### 調査の系統
 
@@ -66,18 +68,20 @@ schema version 2では、`track` は `fpt` または `exact`、`measure_tex` は
 - FPT 16項目と厳密19項目について、同じ尺度での既存上界の調査と追加出典の補完。
 - finite-obstruction deletionの他の線形カーネル。
 - 固定q彩色のmodulator先の拡張と、計数版の拡張数。
-- 候補10項目の未完了部分。一般EDSの辺選択・マッチング条件を含め、FPTのカーネル・符号化の障害と、厳密アルゴリズムの密な入力・連結性・重みの障害を区別する。
+- 候補11項目の未完了部分。一般EDSの辺選択・マッチング条件を含め、FPTのカーネル・符号化の障害と、厳密アルゴリズムの密な入力・連結性・重みの障害を区別する。
 - 重み付き版、above-guarantee版、探索版をそれぞれ別項目として検討。
 
 ## English
 
-**Parameterized and Exact Algorithms from Faster SAT** is a living bilingual reference; its selected publication target is `ono-work/sat-algorithm-consequences`, and its archive slug is `sat-algorithm-consequences`. As of 2026-11-07 it contains 16 FPT entries, 19 exact-algorithm entries, and 10 candidates. The twelve entries added or revised in the October 28 parity-counting update, the three previously reviewed VC/EDS entries, and the general-EDS candidate have scoped AI audit records. The November 7 update adds a source-attribution-only review to five existing entries. The remaining 20 entries and nine candidates are draft; companion-section reviews are recorded separately, with no human review recorded. Inclusion is not a novelty claim.
+**Parameterized and Exact Algorithms from Faster SAT** is a living bilingual reference; its selected publication target is `ono-work/sat-algorithm-consequences`, and its archive slug is `sat-algorithm-consequences`. As of 2026-11-27 it contains 16 FPT entries, 19 exact-algorithm entries, and 11 candidates. The twelve entries added or revised in the October 28 parity-counting update, the three previously reviewed VC/EDS entries, and the general-EDS candidate have scoped AI audit records. The November 7 update adds a source-attribution-only review to five existing entries. The November 27 update adds the Euclidean-TSP candidate and companion Sections 8.6–8.8, with scoped AI reviews. The remaining 20 entries and nine candidates are draft; companion-section reviews are recorded separately, with no human review recorded. Inclusion is not a novelty claim.
 
 [Complexity-Theoretic Consequences](COMPLEXITY.md) is a companion note outside the algorithm-entry counts. It covers class equalities, complete problems with explicit parameters, hypothesis-based lower bounds, and circuit lower bounds. Preserve reduction types, size definitions, and the scope of each inference; update both languages and the shared source register. Failure of one separation argument is not a proof of logical independence.
 
 For XP/XNLP and time–space discussions, distinguish unconditional separations, deductions under stated assumptions, existing conjectures, and reductions not yet established. Check clause width and every auxiliary variable, whether a decomposition is supplied, the parameter before and after normalization, and whether one algorithm satisfies both resource bounds simultaneously. Polynomial space in the encoded formula length need not be FPT space or logarithmic space in the original input. Keep a general F(κ)L^{O(1)} bound in the companion note unless the schema is explicitly extended; do not force it into an A(k) or B(k) entry field.
 
 Record SH/#SH lower bounds as separate hypotheses in [companion Section 8](COMPLEXITY.md#sh-lower-bounds). Distinguish source 3SAT size s=n+m, target measure/parameter K, output bit length L, the blowup exponent b, and reduction time. State the fixed-epsilon quantifiers, decision versus exact counting, and deterministic versus randomized models. Separate source-stated transfers from catalog deductions such as the miniaturization padding argument. Check the upper-bound reduction to SAT separately from the lower-bound reduction from 3SAT; do not make SH a premise of existing SAT upper bounds or label these lower bounds as a latest-best algorithm comparison. When section movement or added attribution changes a reviewed version, retain previous hashes with the reviewed Git commit and record the new review scope.
+
+For geometric problems, distinguish point count, the bit lengths of coordinates/thresholds/precision, and real-RAM versus bit complexity. Do not assume rounding or squaring preserves the ordering of objective values; treat squared distances as a different problem. Approximation lower bounds must account for perfect-completeness and constant-gap preservation in occurrence reduction, a uniform algorithm when accuracy varies with source size, and the bit cost of tour decoding. A fixed-power exclusion is not an exclusion of every little-o improvement. See [Sections 8.6–8.8](COMPLEXITY.md#euclidean-tsp).
 
 Investigate one family or at most three precise candidates per task. Keep the unit **problem × parameter-or-size-measure × input class**, with distinct decision, counting, optimization, or search variants. Do not turn a discovery quota into incomplete positive entries.
 

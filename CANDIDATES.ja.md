@@ -2,7 +2,7 @@
 
 # 候補と未導出の項目
 
-データ更新日：2026-11-07
+データ更新日：2026-11-27
 
 > **条件付きカタログ。確認状態は各項目に明記しています。** 未確認の項目は草稿であり、AIによる監査と人による確認は区別して記録します。計算量は指定したSATの仮定に依存します。スキーマ検証と生成物の一致確認は機械的なチェックであり、数学的な証明検証や元の結果の正しさの認定ではありません。
 
@@ -174,6 +174,26 @@ ID: `exact-binary-weight-tsp`
 **出典。**
 
 この候補については、一次資料をまだ確認していません。
+
+## ユークリッドTSP：SATによる厳密上界の改善
+
+ID: `exact-euclidean-tsp-sat-transfer`
+
+区分：`exact`
+
+主張の状態：`not-obtained-by-this-route`; 確認：`ai-audited`
+
+**サイズ尺度。** 固定次元d ≥ 2での点数n，α=1−1/d．Booleanアルゴリズムを適用する前に，距離・目的値の表現と入力全体のビット長Lを定める．
+
+**この方法での障害。** 完全グラフの辺選択の直接表現には，連結性や算術を加える前からbinomial(n,2)個のBoolean選択が必要．次数2の条件は2-factorを表し，巡回路が一つになるとは限らない．既存の幾何的な2^{O(n^α)}の厳密上界は，平方根を扱うreal-RAM上の結果である．真のユークリッド距離について，ここでは小さい正確な有限Booleanの閾値符号化を与えていない．丸めや二乗距離への変更は最適解を変え得る．この直接的な経路による改善は未導出であり，他の符号化の不可能性は主張しない．
+
+**次に確認すること。** 全変数N=O(n^α)，節M≤L^{O(1)}の正確な固定幅符号化を目指し，構成時間・呼出し回数・出力の復元を多項式に収める．これだけで一般密度版SATから2^{O(n^α log log n/√log n)}L^{O(1)}を得られるため，N=o(n^α)は必要条件ではない．連結性・数値処理・境界状態からの完成を表す変数も全て数える．完全な条件付き代入はCOMPLEXITY第8.7節に記録し，そのようなTSP符号化が得られたとはしていない．
+
+**出典。**
+
+- **`deberg-bodlaender-kisfaludibak-kolay2023`** — [Mark de Berg, Hans L. Bodlaender, Sándor Kisfaludi-Bak, and Sudeshna Kolay, An ETH-Tight Exact Algorithm for Euclidean TSP](https://pure.tue.nl/ws/portalfiles/portal/313460337/22m1469122.pdf). 版：Publisher’s version of record, SIAM Journal on Computing 52(3) (2023), pp. 740–760; published electronically 5 June 2023; DOI 10.1137/22M1469122. The hosted PDF has one repository cover followed by 21 journal pages (22 PDF pages total).. 参照箇所：Introduction p.742 (sqrt-real-RAM model); Algorithm 3.1 p.754 and Lemma 3.3 pp.755–757 (existing geometric upper bound); Section 4 and Corollary 4.2 pp.757–759 (a separate finite-weight, almost-Euclidean objective). The SAT encoding target is a catalog deduction, not a construction from this source..
+
+- 2026-11-27 — Codex agent transfer_audit (`ai`): 2026-11-27 Euclidean-TSP update; reviewed payload SHA-256 0bf6f15b17a7169b6727df99a5c781230c7d93e5f35f133b1dc8bfdcec598528 (3,227 bytes; canonical UTF-8 JSON without review_status/review_history). Read both languages and companion Section 8.7; checked the direct edge-selection count, connectivity obstacle, exact cost representation and real-RAM/bit-model distinction, all-variable fixed-width encoding target, general/sparse/reported-formal substitutions, polynomial input/output/call budgets, and restriction to an unresolved route. Checked DBBKK23 model and monotone-cost locators. No substantive mathematical or translation error was found within this scope. No such TSP encoding is constructed, and this audit does not certify the SAT theorem, all source proofs, or human verification. / 英日と解説第8.7節を読み，直接的な辺選択の変数数，連結性，正確な費用表現と計算モデル，全変数を含む固定幅符号化の目標，3種のSAT代入，多項式の入力・出力・呼出しコスト，未完成の経路という範囲を確認しました．DBBKK23の参照箇所も照合し，この範囲では実質的な数学的誤り・日英の不一致は見つかりませんでした．TSP符号化の構成，SAT定理や全出典の証明の認定，人間による確認を意味しません．
 
 ## 二進入力のSubset Sum
 

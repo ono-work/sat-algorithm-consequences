@@ -2,7 +2,7 @@
 
 [日本語](COMPLEXITY.ja.md) · [Home](README.md) · [FPT](FPT.md) · [Exact algorithms](EXACT.md) · [Assumptions and sources](ASSUMPTIONS.md)
 
-Updated: 2026-11-07. **Overall status: draft.** Codex carried out most research, derivation, and writing. Section-specific reviews are recorded in Section 10; no human verification is recorded. Algorithmic upper bounds and conjectural lower bounds use separately stated premises. Unconditional class facts, conditional deductions, and existing conjectures are distinguished explicitly. Source attribution and mechanical checks do not certify the underlying theorem or these deductions. Inclusion is not a novelty claim.
+Updated: 2026-11-27. **Overall status: draft.** Codex carried out most research, derivation, and writing. Section-specific reviews are recorded in Section 10; no human verification is recorded. Algorithmic upper bounds and conjectural lower bounds use separately stated premises. Unconditional class facts, conditional deductions, and existing conjectures are distinguished explicitly. Source attribution and mechanical checks do not certify the underlying theorem or these deductions. Inclusion is not a novelty claim.
 
 ## 1. Scope and main consequences
 
@@ -23,8 +23,9 @@ Section 8 introduces SH and #SH as separate lower-bound hypotheses. They are not
 | XNLP and space | No class-wide FPT simulation or SPSC refutation is established by the transfers checked here | Section 7 states the additional time–space bounds that would suffice |
 | SH and #SH | Fixed power savings in the exponent are excluded under the separately stated hypotheses | Section 8 applies [MHG26][mhg26]; not every former ETH bound is recovered |
 | Miniaturization parameter dependence | FPT under the SAT premises; no $2^{O(\kappa^c)}L^{O(1)}$ time for any fixed $c$ under SH | Catalog deduction in Section 8.4; the unary padding is included in the running time |
+| Euclidean TSP | Existing geometric upper bounds, SH lower bounds, and the limits of a SAT transfer | Sections [8.6](#euclidean-tsp)–[8.8](#euclidean-tsp-approximation) distinguish computation models, fixed power savings, and precision dependence |
 
-These class consequences are companion material, outside the catalog's 35 algorithm-entry and 10 candidate counts. Here logarithms are base two; small inputs are handled separately. A different fixed logarithm base changes parameters only by bounded factors.
+These class consequences are companion material, outside the catalog's 35 algorithm-entry and 11 candidate counts. Here logarithms are base two; small inputs are handled separately. A different fixed logarithm base changes parameters only by bounded factors.
 
 ## 2. The conditional equality FPT = M[1]
 
@@ -505,6 +506,123 @@ This also clarifies attribution in the catalog. Optional markers for falsified c
 
 **Randomized bounds use randomized hypotheses.** [MHG26, Section 6, Theorem 6.1(b)–(c), pp.9–10][mhg26] gives the corresponding bounded-error results under **rSH** for the decision/gap statements and **r#SH** for the counting statement. Success means probability at least $2/3$ on each input. In r#SH, success is outputting the **exact integer count**, not an approximation to it. For the two-query reduction, constant amplification and a union bound make both counts, hence their difference, correct with probability at least $2/3$. The deterministic SH/#SH statements alone are not asserted to exclude these randomized algorithms.
 
+<a id="euclidean-tsp"></a>
+
+### 8.6. Exact Euclidean TSP: the computation model and a squared-distance example
+
+Fix an integer $d\ge2$ and put $\alpha=1-1/d$. Let $n$ be the number of distinct points; $L$ denotes the full bit length when coordinates and a decision threshold are encoded. Small instances are handled directly. The existing exact Euclidean TSP algorithm takes $2^{O(n^\alpha)}$ time in a **real-RAM with square roots and unit-cost exact distance addition and comparison**; see [DBBKK23, the model discussion on p.742 and Lemma 3.3, pp.755–757][dbbkk23]. This is a source upper bound, independent of this catalog's SAT assumptions.
+
+**SH lower bound.** [MHG26 v1, Table 1, p.4, and Theorem 3.1, p.7][mhg26] excludes deterministic $2^{O(n^{\alpha-\varepsilon})}L^{O(1)}$ time for every fixed $0<\varepsilon<\alpha$ under SH. The reduction explains both the measure and the finite encoding. Start from 3SAT of size $s=n_0+m_0$. Splitting occurrences and imposing binary implication clauses in a directed cycle gives a bounded-occurrence formula of size $O(s)$. This uses the linear construction in [DBBKMZ20, Proposition 3.1, p.1310][dbbkmz20], without importing its ETH sparsification step. Clauses of size two are allowed.
+
+The induced-grid construction and its TSP conversion [DBBKMZ20, Theorem 4.7 and Corollary 4.8, pp.1326–1328][dbbkmz20] produce
+
+$$
+n=O(s^b),\qquad b=\frac{d}{d-1},\qquad b\alpha=1.
+$$
+
+The integer coordinates have polynomial magnitude in $s$, hence $O(\log(s+2))$ bits each, and $L=O(n\log(s+2))$. For $d=2$ the construction fits an $O(s)\times O(s)$ grid; higher dimensions use cube wiring with side $O(s^{1/(d-1)})$. Every distance between distinct points is at least one, with equality precisely on grid edges. Therefore the grid graph is Hamiltonian exactly when the points admit a tour of length at most the integer threshold $n$. An optimal-tour algorithm also decides this by checking whether all returned edges have squared length one; comparing general sums of square roots is unnecessary for this reduction.
+
+A hypothetical algorithm in the prohibited time would solve 3SAT in
+
+$$
+2^{O(s^{b(\alpha-\varepsilon)})}s^{O(1)}
+=2^{O(s^{1-b\varepsilon})}s^{O(1)},
+$$
+
+contradicting SH's size formulation. These are deterministic reductions. Excluding bounded-error randomized algorithms instead requires rSH [MHG26 v1, Theorem 6.1(b)][mhg26].
+
+The ordinary bit-model lower bound and the real-RAM upper bound must retain their model labels. Short integer hard instances do not supply a general efficient bit simulation of exact real arithmetic. Accordingly, we do not combine them into an unqualified bit-model power-index equality for true Euclidean lengths.
+
+**A separate finite-bit example.** Consider instead minimizing the sum of **squared** distances on integer points with coordinates bounded by $n^C$, for a fixed sufficiently large constant $C$. Compute $D_{ij}=\|p_i-p_j\|_2^2$ internally in polynomial time. [DBBKK23, Section 4 and Theorem 4.1, p.757; Corollary 4.2, p.759][dbbkk23] supplies the $2^{O(n^\alpha)}$ Word-RAM algorithm for this case. Costs and tour sums have $O(\log n)$ bits, giving only polynomial bit overhead. The same grid reduction and threshold $n$ work for squared costs. Its coordinates fit this restricted input class: each active variable of the split formula has its own gadget, so the polynomial coordinate bound also holds in $n$. Thus SH gives the same exclusion for this different optimization problem. Squaring distances need not preserve the optimum Euclidean tour.
+
+For this coordinate-input squared-distance problem, define the point-count power index as the infimum of $\beta>0$ admitting deterministic $2^{O(n^\beta)}L^{O(1)}$ time. The upper bound and SH lower bound give this infimum **exactly $\alpha$**. The usual bit-length infimum agrees because the explicit coordinate encoding satisfies $L=n^{1+o(1)}$; the dense matrix $D$ is computed, not part of that input. This identifies an infimum of powers, not a tight constant in the exponent: a hypothetical $2^{O(n^\alpha/\log n)}$ algorithm would still have the same power index.
+
+<a id="euclidean-tsp-sat-transfer"></a>
+
+### 8.7. What a SAT transfer would have to improve
+
+**An unresolved route, with a sufficient encoding target.** Let $\alpha=1-1/d$ for a fixed $d\ge2$, and keep the point count $n$ separate from the input bit length $L$. The conditional SAT profiles are algorithms on finite Boolean encodings. Before comparing their bit complexity with the geometric upper bound, an application must specify its exact cost representation and computational model. In particular, rounding Euclidean edge lengths does not automatically preserve the order of tour-length sums, and optimizing squared distances is a different objective.
+
+The requirement for a logarithmic improvement is less restrictive than $N=o(n^\alpha)$. Suppose a chosen finite-input problem has an exact reduction to fixed-width CNF, with all auxiliary variables included, such that
+
+$$
+N=O(n^\alpha),\qquad M\le L^{O(1)},
+$$
+
+and constructing the queries and reconstructing the requested output take $L^{O(1)}$ time, with at most $L^{O(1)}$ calls and $L^{O(1)}$ bits in each encoded query. Then the general-density SAT profile gives
+
+$$
+A(N)L^{O(1)}
+=2^{O(n^\alpha\log\log n/\sqrt{\log n})}L^{O(1)}
+=2^{o(n^\alpha)}L^{O(1)}.
+$$
+
+The reported-formal profile also gives a sub-$n^\alpha$ exponent, with $(\log\log n)^2$ in the numerator. The sparse profile would give $2^{O(n^\alpha/\sqrt{\log n})}L^{O(1)}$ if the additional condition $N+M=O(n^\alpha)$ were established. These are sufficient substitutions, not completed Euclidean-TSP algorithms. If $L$ is polynomial in $n$, its polynomial factor can also be absorbed into $2^{o(n^\alpha)}$; with unrestricted coordinate bit lengths it must remain explicit. For optimization, numerical thresholds and the number and bit cost of search/reconstruction calls must satisfy the same budget.
+
+A direct representation with one Boolean choice per edge of the complete graph already has $\binom{n}{2}$ such variables before connectivity and arithmetic are encoded. Local degree-two conditions alone specify a 2-factor, which can have several cycles. Those observations identify why this direct approach has not produced the desired transfer; they are not lower bounds on all possible encodings. A small geometric separator or a compact dynamic-programming boundary state also does not by itself give a small CNF for the whole optimization problem. The next target is to control connectivity, boundary completion costs, and every arithmetic variable together. The [candidate record](CANDIDATES.md#euclidean-tsp-improving-the-exact-exponent-via-sat) keeps this route separate from the established geometric upper bound.
+
+The SH exclusion in Section 8.6 leaves these logarithmic savings open. It excludes every fixed power $n^{\alpha-\eta}$ in the exponent, whereas $n^\alpha/\sqrt{\log n}$ and $n^\alpha\log\log n/\sqrt{\log n}$ are $n^{\alpha-o(1)}$. This is precisely the distinction between determining a power index and determining the exponent up to constant factors.
+
+<a id="euclidean-tsp-approximation"></a>
+
+### 8.8. Euclidean TSP approximation: a power lower bound under SH
+
+**Published bounds and a separate catalog deduction.** For each fixed integer $d\ge2$, [KNW25, Theorem 1.1, pp.42:2–3][knw25] gives a randomized $(1+\varepsilon)$-approximation scheme for Euclidean TSP on $N$ points in $\mathbb R^d$ with time
+
+$$
+2^{O_d((1/\varepsilon)^{d-1})}N+
+\operatorname{poly}_d(1/\varepsilon)N\log N.
+$$
+
+[MZ25, Theorem 1, arXiv v2][mz25] improves this to $2^{O_d((1/\varepsilon)^{d-1})}N$ in a **real-RAM model with atomic floor or mod operations**. Both statements fix $d$; their constants need not remain bounded when $d$ grows. These geometric operation bounds must retain their computational models when compared with bit complexity.
+
+KNW25 also excludes $2^{o((1/\varepsilon)^{d-1})}N^{O(1)}$ time under Gap-ETH. Its Section 6 states Gap-ETH using constants $\rho,\gamma>0$ and exclusion of $2^{\gamma q}$ time for distinguishing satisfiable 3CNFs with $q$ clauses from those with at least $\rho q$ unsatisfied clauses under every assignment. Under the catalog's subexponential fixed-width SAT premise, removing unused variables and normalizing their names gives at most $3q$ variables and polynomial encoding length, so exact SAT distinguishes these cases in $2^{o(q)}$ time; the former Gap-ETH premise is then unavailable, while SH remains a separate hypothesis. The following weaker exclusion follows from **SH** by combining existing reductions; it is a catalog deduction, not a theorem attributed to KNW25 or MHG26.
+
+**Claim.** For every fixed $d\ge2$ and $0<\eta<d-1$, SH rules out a deterministic, uniformly applicable, **tour-returning** $(1+\varepsilon)$-approximation algorithm with bit-operation time
+
+$$
+2^{O((1/\varepsilon)^{d-1-\eta})}L^{O(1)},
+$$
+
+where $0<\varepsilon<1$ is supplied as a rational number and $L$ is the full encoded input length. The exclusion already holds on the integer-coordinate instances below. The same bounded-error exclusion uses **rSH**. A geometric-model algorithm inherits this conclusion when its computation on this family admits a fixed polynomial overhead in bit operations.
+
+**Preserving the gap before the geometric reduction.** By [MHG26, Corollary 4.1, p.8][mhg26], SH excludes every fixed power saving $2^{O(q^{1-\zeta})}$, $0<\zeta<1$, for a suitable constant-gap 3SAT problem. Use the occurrence-copy and implication-amplifier construction in [Pap94, pp.315–318][pap94], also cited by KNW25's Corollary 6.1. It deterministically produces a formula $F$ with $u$ variables and $m=O(q)$ clauses, each variable occurring at most three times and each clause containing at most three literals. Remove unused variables; then $m=\Theta(u)$.
+
+The specific construction preserves perfect completeness: a satisfying source assignment extends by assigning every copy and amplifier variable its source value. Conversely, majority rounding of each variable's copies gains at least as many satisfied implication clauses as it loses original clauses. Thus the number of violated source clauses after rounding is at most the number violated in the output. Linear size therefore preserves a constant unsatisfied fraction, say a fixed rational $\delta>0$. These properties concern the actual construction; an arbitrary L-reduction need not preserve perfect completeness. Ordinary SAT sparsification is not used here.
+
+**The point set and its decoding.** [KNW25, Section 6.1, Theorem 6.2, pp.42:29–31][knw25] constructs, in polynomial time, an integer point set $P$ such that
+
+$$
+N=|P|=O(u^{d/(d-1)}),\qquad
+F\text{ satisfiable}\Longrightarrow\operatorname{OPT}(P)=N.
+$$
+
+A tour of length at most $(1+\varepsilon)N$ yields an assignment violating at most $90\varepsilon N$ clauses of $F$. Set
+
+$$
+\varepsilon=\min\left\{\frac12,\frac{\delta m}{180N}\right\}.
+$$
+
+In the satisfiable case a successful approximation therefore decodes to at most $\delta m/2$ violated clauses; in the gap case every assignment violates at least $\delta m$. The decoder and this integer clause-count comparison decide the promise problem.
+
+This procedure does not need an exact comparison of sums of square roots. Shortcut a returned walk to the visit order of the input points, then test whether each edge has squared Euclidean length one using integer arithmetic. For a short tour, at most $\varepsilon N/(\sqrt2-1)$ edges are nonunit. Mark structures incident to those edges as damaged and use KNW25's unit-edge gadget decoding on the remaining structures. An edge affects at most four structures, a structure at most three variables, and a variable at most three clauses; hence the loss is below $90\varepsilon N$. The decoder extends the remaining partial assignment arbitrarily. No short-tour guarantee is needed in the gap case, because every resulting assignment violates the promised number of clauses.
+
+**Substituting the sizes.** The construction has polynomial encoded length in $q$, and
+
+$$
+\frac1\varepsilon=O(u^{1/(d-1)})=O(q^{1/(d-1)}).
+$$
+
+The hypothetical approximation algorithm, construction, and decoding would consequently solve the gap problem in
+
+$$
+2^{O(q^{1-\eta/(d-1)})}q^{O(1)},
+$$
+
+contradicting Corollary 4.1. The randomized version follows from [MHG26, Theorem 6.1, pp.9–10][mhg26]: deterministic construction and decoding preserve the approximation algorithm's success probability.
+
+This excludes a **fixed power improvement** in the precision exponent. It does not recover the full Gap-ETH exclusion of every little-$o$ improvement; division of $(1/\varepsilon)^{d-1}$ by a logarithmic factor is not excluded by this deduction. For any fixed $\varepsilon>0$, the cited approximation schemes remain polynomial in $N$. The lower bound concerns their uniform dependence as the requested error decreases. It neither supplies a faster approximation scheme from the catalog's SAT assumptions nor claims that SH follows from those assumptions.
+
 ## 9. Primary sources and locations
 
 Full bibliographic metadata also appears in the [shared source register](ASSUMPTIONS.md#source-register). The locators below identify the statements used in this note.
@@ -528,6 +646,12 @@ Full bibliographic metadata also appears in the [shared source register](ASSUMPT
 | [MHG26: MIT Hardness Group et al., ETH is Dead, Long Live SH][mhg26] | arXiv:2611.02650v1, November 2, 2026, 13 pages. Size conventions, footnotes 1–2 on pp.1–2 and Section 2 on p.5; Table 1, p.4; Lemmas 2.1–2.2, pp.5–6; Theorem 2.4, Corollary 2.5, Theorem 3.1, p.7; logarithmic-factor limitation, pp.7–8; Corollary 4.1, p.8; Corollary 5.1, p.9; Theorem 6.1, pp.9–10. Section 8.4's padding argument is a catalog deduction, not a theorem attributed to this source. |
 | [BDGH26: Bannach–Demaine–Gomez–Hecher, A Novel Reduction from #SAT to #2SAT Based on Symmetry: Simply Drop the Large Clauses][bdgh26] | SOSA 2026, pp.254–265; DOI 10.1137/1.9781611978964.19. Author-hosted 12-page proceedings PDF: Section 2.1, Proposition 2.1 and Section 3, Equation (3.1), p.4; Sections 3.1–3.3 and Theorem 3.8, pp.5–7. Prior marker/parity mechanism; its width-two strengthening is distinguished from the catalog's retained width-three implementation. |
 
+| [DBBKMZ20: de Berg–Bodlaender–Kisfaludi-Bak–Marx–van der Zanden, A Framework for Exponential-Time-Hypothesis–Tight Algorithms and Lower Bounds in Geometric Intersection Graphs][dbbkmz20] | SICOMP 49(6) (2020), 1291–1331; DOI 10.1137/20M1320870. Proposition 3.1, p.1310 (linear occurrence splitting); Theorem 3.3, p.1313 (cube wiring); Theorem 4.7 and Corollary 4.8, pp.1326–1328 (induced integer grids and exact TSP). The hosted PDF adds one cover page. This source states the historical ETH lower bound; the SH transfer is separately attributed to MHG26. |
+| [DBBKK23: de Berg–Bodlaender–Kisfaludi-Bak–Kolay, An ETH-Tight Exact Algorithm for Euclidean TSP][dbbkk23] | SICOMP 52(3) (2023), 740–760; DOI 10.1137/22M1469122. Model discussion, p.742; Lemma 3.3, pp.755–757; Section 4 and Theorem 4.1, p.757; Corollary 4.2, p.759. The hosted PDF adds one cover page. Separate real-RAM exact lengths from Word-RAM monotone distance costs. Section 8.6's squared-distance power-index equality is a catalog deduction. |
+| [KNW25: Kisfaludi-Bak–Nederlof–Węgrzycki, A Gap-ETH-Tight Approximation Scheme for Euclidean TSP][knw25] | JACM 72(6), Article 42 (November 2025), 42:1–42:48; DOI 10.1145/3766548. Theorem 1.1, pp.42:2–3; Section 6 and Corollary 6.1, p.42:29; Theorem 6.2, Observation 6.3, and the tour-to-assignment decoding, pp.42:29–31. [Published PDF][knw25-pdf]. Section 8.8's SH/rSH precision lower bound is a separate catalog deduction. |
+| [MZ25: Mömke–Zhou, A Linear Time Gap-ETH-Tight Approximation Scheme for Euclidean TSP][mz25] | arXiv:2411.02585v2, April 3, 2025; Theorem 1 and model remark, printed p.1 (PDF p.2); Section 1.2.1. This version covers every fixed dimension, and uses a real-RAM with atomic floor or mod. |
+| [Pap94: Papadimitriou, Computational Complexity][pap94] | Addison-Wesley, 1994, ISBN 978-0-201-53082-7; inspected reprint with corrections, August 1995. Section 13.2, pp.315–318: Definition 13.6, occurrence-copy/implication construction and majority rounding, Lemma 13.2′, Theorem 13.10. The construction is linear, deterministic, and preserves perfect completeness and a constant gap. The link is a bibliographic record. |
+
 ## 10. Scoped review records
 
 ### 10.1. October 29 review of Section 7
@@ -548,19 +672,39 @@ The exact reviewed Section 7 in each file **at that commit** is the UTF-8 substr
 
 ### 10.2. November 7 review of Section 8 and counting attribution
 
+This historical record identifies commit [52ad4cf](https://github.com/ono-work/sat-algorithm-consequences/commit/52ad4cf7938b01a5cb13c1281d33135fe6075964), before Sections 8.6–8.8 were added. The hashes below describe that version; the mathematical text of its Sections 8.1–8.5 is retained.
+
 - **Date:** 2026-11-07 (JST).
 - **Status and reviewer:** `ai-audited` for the scope below; reviewer type AI, independent Codex agent `transfer_audit`.
 - **Scope:** both language versions of Section 8, the SH/#SH quantifiers and size conventions, quantitative sparsification, reduction time and output length in the lower-bound transfer, comparison with the Vertex Cover upper bound, the logarithmic-factor limitation, the mini-3SAT padding proof for every fixed $c>0$, and the counting, gap, and randomized qualifications. The reviewer checked the corresponding primary-source locators, the two new source records, and the README/protocol/assumption-register navigation. No substantive mathematical or translation errors were identified. A clarification of the location of MHG26 footnotes 1–2 was applied in the bibliography and source register.
 - **Counting attribution:** the four added English/Japanese paragraphs in METHODS Section 9 and the BDGH26 references appended to five entries were checked against Proposition 2.1 and Equation (3.1), PDF p.4, and the distinct width-two strengthening in Theorem 3.8, PDF p.7. Comparison with commit [e67c6c0](https://github.com/ono-work/sat-algorithm-consequences/commit/e67c6c041749c12c60777cb7bd9d821b2e651aa3) confirmed that the existing entry mathematics, variants, assumptions, encodings, and bounds are unchanged. The existing METHODS construction is unchanged apart from these attribution paragraphs. The five entry review histories record their exact updated payload fingerprints.
 - **Limits:** this is not human verification, verification of the assumed SAT theorem, a renewed audit of Sections 2–6 or the existing algorithm derivations, or independent verification of every original reduction cited in MHG26 Table 1. The note's overall status remains `draft`. Mechanical checks are recorded separately from this mathematical/source-scope review.
 
-The exact reviewed Section 8 is the UTF-8 substring beginning with `<a id="sh-lower-bounds"></a>` and ending immediately before the following `## 9` heading, including the final blank lines. The METHODS fingerprint identifies the full reference version, while this review covers only its attribution additions and preservation of its existing mathematical text.
+The exact reviewed Section 8 **at that commit** is the UTF-8 substring beginning with `<a id="sh-lower-bounds"></a>` and ending immediately before the following `## 9` heading, including the final blank lines. The METHODS fingerprint identifies the full reference version, while this review covers only its attribution additions and preservation of its existing mathematical text.
 
 | File and scope | Bytes | SHA-256 |
 | --- | ---: | --- |
 | `COMPLEXITY.md`, Section 8 | 16,142 | `a15a24e8270f69125097452d1cb1e9144517096a8ca4ff8a37e58383b6f1b3a6` |
 | `COMPLEXITY.ja.md`, Section 8 | 19,038 | `604d8c231efa673e42fd896611df99ee0a36647f885b9283b2cb9105294dc348` |
 | `METHODS.md`, full reference version | 43,150 | `9545317379469119c22dada170445fc34f13633efa7f3573392045d54a2eda6a` |
+
+### 10.3. November 27 review of the Euclidean-TSP additions
+
+- **Date:** 2026-11-27 (JST). **Status:** `ai-audited` only for the scopes below; reviewers are AI. The companion's overall status remains `draft`.
+- **Sections 8.6–8.7 and the new candidate:** independent Codex agent `transfer_audit` reviewed both languages against the drafts and primary sources. The scope covers the distinct 2020 lower-bound and 2023 upper-bound papers; occurrence splitting without ETH sparsification; grid size and coordinate lengths; the exact threshold and tour output; deterministic SH versus rSH; the real-RAM/bit-model distinction; the separate squared-distance objective and power-index infimum; and the sufficient fixed-width SAT target, all auxiliary variables, polynomial query/encoding/reconstruction budgets, and failure of this particular direct route. The candidate's review history records the payload below. No substantive mathematical or translation error was identified. The README summary was clarified to retain the polynomial budgets.
+- **Section 8.8:** independent Codex agent `linear_kernel_fpt`, separate from this subsection's author, reviewed both languages and the KNW25, MZ25, Pap94, and MHG26 locators. The scope includes the old Gap-ETH premise under the SAT assumptions; the concrete amplifier's deterministic construction, linear size, perfect completeness and gap preservation; all size/accuracy substitutions; integer-arithmetic tour decoding and the 90εN bound; fixed dimension, uniform precision input and tour output; SH/rSH and bit-model restrictions; and the distinction between a fixed power saving and an arbitrary little-o saving. No substantive mathematical or translation error was identified.
+- **Sources and version check:** the five added source records, both bibliographies, and navigation were checked. Codex agent `fpt_other_routes` also compared only the Euclidean Table 1 row, the transfer theorem, constant-gap consequence, and randomized extension of MHG26 v2 (November 16, 2026) with the pinned v1. No relevant change was found. In v2 the corresponding locations are Table 1 p.4, Theorem 3.1 p.8, Corollary 5.1 p.9, and Theorem 7.1 pp.10–11. The inspected v2 PDF has SHA-256 `279f40ba4af59dce4098afe1003bf7a180e97da0cd87ab9c08c5bfc6d5fbd561`. This is a limited comparison, not a full v2 audit or migration; existing v1 references and assumptions are retained.
+- **Limits:** these reviews check the local derivations, models, cited ingredients, and bilingual consistency. They are not human review, validation of the SAT/SH premises, a full reproof of every source theorem or gadget, a renewed audit of earlier algorithm entries, or a novelty assessment. Generation and preservation checks are recorded separately in the changelog.
+
+For Sections 8.6–8.7, the reviewed UTF-8 substring begins at `<a id="euclidean-tsp"></a>` and ends immediately before `<a id="euclidean-tsp-approximation"></a>`. For Section 8.8 it begins at the latter anchor and ends immediately before `## 9`. Final blank lines are included. The candidate fingerprint uses UTF-8 JSON with `ensure_ascii=False`, sorted keys, separators `(',', ':')`, no final newline, and the `review_status`/`review_history` fields omitted.
+
+| File or payload and scope | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `COMPLEXITY.md`, Sections 8.6–8.7 | 7,133 | `a6a20fad9521624efe21133e48d29b35efab41e0f4b49499345dc74f09e22d49` |
+| `COMPLEXITY.ja.md`, Sections 8.6–8.7 | 8,158 | `daac03db2799ed5784c6a31c31aa72a7a4d45cf9efa31d827ddf243fe811092f` |
+| `COMPLEXITY.md`, Section 8.8 | 5,933 | `6a7a53bf8220f00066d761ff194514e65d9cc961369dffe1c48e5f281262d3de` |
+| `COMPLEXITY.ja.md`, Section 8.8 | 7,251 | `f318b19670b680282a9d3dda25bce215795abee30113c73911e385d08bb97588` |
+| `exact-euclidean-tsp-sat-transfer`, candidate payload | 3,227 | `0bf6f15b17a7169b6727df99a5c781230c7d93e5f35f133b1dc8bfdcec598528` |
 
 [sat26]: https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf
 [fg04]: https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui.inst.190/Mitarbeiter/toran/beatcs/column84.pdf
@@ -578,3 +722,9 @@ The exact reviewed Section 8 is the UTF-8 substring beginning with `<a id="sh-lo
 [pw16]: https://drops.dagstuhl.de/storage/00lipics/lipics-vol047-stacs2016/LIPIcs.STACS.2016.57/LIPIcs.STACS.2016.57.pdf
 [mhg26]: https://arxiv.org/pdf/2611.02650v1
 [bdgh26]: https://dbai.tuwien.ac.at/staff/hecher/easy_sharp2sat.pdf
+[dbbkk23]: https://pure.tue.nl/ws/portalfiles/portal/313460337/22m1469122.pdf
+[dbbkmz20]: https://pure.tue.nl/ws/portalfiles/portal/197811844/20m1320870.pdf
+[knw25]: https://doi.org/10.1145/3766548
+[mz25]: https://arxiv.org/abs/2411.02585v2
+[pap94]: https://books.google.com/books/about/Computational_Complexity.html?id=JogZAQAAIAAJ
+[knw25-pdf]: https://pure.mpg.de/rest/items/item_3681543_2/component/file_3681544/content

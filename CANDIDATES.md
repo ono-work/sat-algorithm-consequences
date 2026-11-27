@@ -2,7 +2,7 @@
 
 # Candidates and unresolved transfers
 
-Data date: 2026-11-07
+Data date: 2026-11-27
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 
@@ -174,6 +174,26 @@ Claim status: `candidate`; review: `draft`
 **Sources.**
 
 No primary source has been confirmed for this candidate yet.
+
+## Euclidean TSP: improving the exact exponent via SAT
+
+ID: `exact-euclidean-tsp-sat-transfer`
+
+Track: `exact`
+
+Claim status: `not-obtained-by-this-route`; review: `ai-audited`
+
+**Size measure.** Point count n in fixed dimension d ≥ 2; α=1−1/d. Specify the distance/objective representation and its full bit length L before applying a Boolean algorithm.
+
+**Obstacle for this route.** A complete-graph edge-selection representation already uses binomial(n,2) Boolean choices before connectivity and arithmetic. Degree-two constraints describe 2-factors, not necessarily one tour. The existing geometric 2^{O(n^α)} exact bound uses a square-root real-RAM. For genuine Euclidean lengths, no small exact finite-Boolean threshold encoding is supplied here; rounding or replacing lengths by squared lengths can change the optimum. This direct route has not established an improvement, and this is not an impossibility claim for other encodings.
+
+**Next step.** Seek an exact fixed-width encoding with N=O(n^α) total variables and M≤L^{O(1)}, polynomial construction, polynomially many calls, and output reconstruction within the same budget. It would already yield 2^{O(n^α log log n/√log n)}L^{O(1)} under the general SAT profile; N=o(n^α) is not necessary. Count all connectivity, numerical and boundary-completion variables. See COMPLEXITY Section 8.7 for the full conditional substitution; no such TSP encoding is claimed.
+
+**Sources.**
+
+- **`deberg-bodlaender-kisfaludibak-kolay2023`** — [Mark de Berg, Hans L. Bodlaender, Sándor Kisfaludi-Bak, and Sudeshna Kolay, An ETH-Tight Exact Algorithm for Euclidean TSP](https://pure.tue.nl/ws/portalfiles/portal/313460337/22m1469122.pdf). Version: Publisher’s version of record, SIAM Journal on Computing 52(3) (2023), pp. 740–760; published electronically 5 June 2023; DOI 10.1137/22M1469122. The hosted PDF has one repository cover followed by 21 journal pages (22 PDF pages total).. Locator: Introduction p.742 (sqrt-real-RAM model); Algorithm 3.1 p.754 and Lemma 3.3 pp.755–757 (existing geometric upper bound); Section 4 and Corollary 4.2 pp.757–759 (a separate finite-weight, almost-Euclidean objective). The SAT encoding target is a catalog deduction, not a construction from this source..
+
+- 2026-11-27 — Codex agent transfer_audit (`ai`): 2026-11-27 Euclidean-TSP update; reviewed payload SHA-256 0bf6f15b17a7169b6727df99a5c781230c7d93e5f35f133b1dc8bfdcec598528 (3,227 bytes; canonical UTF-8 JSON without review_status/review_history). Read both languages and companion Section 8.7; checked the direct edge-selection count, connectivity obstacle, exact cost representation and real-RAM/bit-model distinction, all-variable fixed-width encoding target, general/sparse/reported-formal substitutions, polynomial input/output/call budgets, and restriction to an unresolved route. Checked DBBKK23 model and monotone-cost locators. No substantive mathematical or translation error was found within this scope. No such TSP encoding is constructed, and this audit does not certify the SAT theorem, all source proofs, or human verification. / 英日と解説第8.7節を読み，直接的な辺選択の変数数，連結性，正確な費用表現と計算モデル，全変数を含む固定幅符号化の目標，3種のSAT代入，多項式の入力・出力・呼出しコスト，未完成の経路という範囲を確認しました．DBBKK23の参照箇所も照合し，この範囲では実質的な数学的誤り・日英の不一致は見つかりませんでした．TSP符号化の構成，SAT定理や全出典の証明の認定，人間による確認を意味しません．
 
 ## Binary Subset Sum
 

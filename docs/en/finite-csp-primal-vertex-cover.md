@@ -2,7 +2,7 @@
 
 # Finite-domain bounded-arity CSP
 
-Data date: 2026-11-07
+Data date: 2026-11-27
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 

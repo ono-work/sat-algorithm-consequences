@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated": "2026-11-07",
+  "updated": "2026-11-27",
   "assumptions": [
     {
       "id": "sat26-general",
@@ -201,6 +201,38 @@
       "url": "https://dbai.tuwien.ac.at/staff/hecher/easy_sharp2sat.pdf",
       "version": "2026 SIAM Symposium on Simplicity in Algorithms (SOSA), pp. 254–265; DOI 10.1137/1.9781611978964.19; author-hosted 12-page proceedings PDF accessed 7 November 2026",
       "locator": "Section 2.1, Proposition 2.1 and Section 3, Equation (3.1) (author-hosted PDF p.4): prior optional-marker / even-minus-odd inclusion-exclusion mechanism. Sections 3.1–3.3, Theorem 3.8 (PDF pp.5–7): a different width-two strengthening. The catalog retains its explicit width-three gates, base-condition formulation, problem-specific size accounting, and conditional SAT substitutions; these combined upper bounds are not attributed to this source."
+    },
+    "deberg-bodlaender-kisfaludibak-kolay2023": {
+      "title": "Mark de Berg, Hans L. Bodlaender, Sándor Kisfaludi-Bak, and Sudeshna Kolay, An ETH-Tight Exact Algorithm for Euclidean TSP",
+      "url": "https://pure.tue.nl/ws/portalfiles/portal/313460337/22m1469122.pdf",
+      "version": "Publisher’s version of record, SIAM Journal on Computing 52(3) (2023), pp. 740–760; published electronically 5 June 2023; DOI 10.1137/22M1469122. The hosted PDF has one repository cover followed by 21 journal pages (22 PDF pages total).",
+      "locator": "Section 1, “A word on the model of computation”, printed p. 742 (real-RAM with square roots and unit-cost exact distance addition); Lemma 3.3 and proof, pp. 755–757 (2^{O(n^{1−1/d})} running time); Section 4 and Theorem 4.1, p. 757 (Word-RAM input P and D, exact preservation of pairwise distance ordering); Corollary 4.2 and preceding paragraph, p. 759 (monotone distance costs, explicitly including squared Euclidean distances). Printed p. 740 is PDF page 2. The coordinate-input squared-cost power-index statement is a catalog deduction, not a direct source claim."
+    },
+    "deberg-bodlaender-kisfaludibak-marx-vanderzanden2020": {
+      "title": "Mark de Berg, Hans L. Bodlaender, Sándor Kisfaludi-Bak, Dániel Marx, and Tom C. van der Zanden, A Framework for Exponential-Time-Hypothesis–Tight Algorithms and Lower Bounds in Geometric Intersection Graphs",
+      "url": "https://pure.tue.nl/ws/portalfiles/portal/197811844/20m1320870.pdf",
+      "version": "Publisher’s version of record, SIAM Journal on Computing 49(6) (2020), pp. 1291–1331; published electronically 15 December 2020; DOI 10.1137/20M1320870. The hosted PDF has one repository cover followed by 41 journal pages (42 PDF pages total).",
+      "locator": "Section 3.1, Proposition 3.1, printed p. 1310 (bounded-occurrence transformation using a directed cycle of binary implication clauses); Section 3.2, Theorem 3.3, p. 1313 (constructive cube wiring); Section 4.6, Theorem 4.7 and proof, pp. 1326–1328 (Hamiltonian Cycle/Path on induced d-dimensional grids, grid-size accounting); Corollary 4.8, p. 1328 (grid points give an exact Euclidean TSP instance with threshold equal to the number of points). Printed p. 1291 is PDF page 2. The SH transfer is attributed separately to MHG26 v1; this source states the historical ETH bounds."
+    },
+    "kisfaludi-bak-nederlof-wegrzycki2025": {
+      "title": "Sándor Kisfaludi-Bak, Jesper Nederlof, and Karol Węgrzycki, A Gap-ETH-Tight Approximation Scheme for Euclidean TSP",
+      "url": "https://doi.org/10.1145/3766548",
+      "version": "Journal of the ACM 72(6), Article 42, pp. 42:1–42:48, November 2025; DOI 10.1145/3766548. SHA-256 identifies the 48-page published PDF retrieved from the Max Planck repository.",
+      "locator": "Theorem 1.1 and fixed-d / derandomization discussion, pp. 42:2–3; Section 2, problem and distance conventions, pp. 42:6–7; Section 6, Gap-ETH definition and Corollary 6.1, p. 42:29; Section 6.1, Theorem 6.2 and integer-grid construction, pp. 42:29–31; Observation 6.3, p. 42:30; assignment decoding and the bound of 90 epsilon |P| violated clauses, p. 42:31. The SH/rSH precision lower bound is a catalog deduction combining this reduction with MHG26 and Papadimitriou1994, not a theorem attributed to this source.",
+      "sha256": "9ea41ef55b8bd860ad1e082c12cd20a70385bcc293c82d01664621acbf6f58da"
+    },
+    "momke-zhou2025": {
+      "title": "Tobias Mömke and Hang Zhou, A Linear Time Gap-ETH-Tight Approximation Scheme for Euclidean TSP",
+      "url": "https://arxiv.org/abs/2411.02585v2",
+      "version": "arXiv:2411.02585v2, 3 April 2025. This version covers every fixed dimension d >= 2; the v1 title and scope were restricted to the Euclidean plane. SHA-256 identifies the v2 PDF.",
+      "locator": "Theorem 1 and the following computational-model remark, printed p. 1 (PDF p. 2): randomized time 2^{O((1/epsilon)^{d-1})} n in real-RAM with atomic floor or mod operations. Section 1.2.1 explicitly fixes the dimension. The source algorithm is not a consequence of the catalog SAT assumptions.",
+      "sha256": "2e198f9fbe18f2c7caac99b83b13097cb35f7e09b958fbde2bc46b394d19de61"
+    },
+    "papadimitriou1994": {
+      "title": "Christos H. Papadimitriou, Computational Complexity",
+      "url": "https://books.google.com/books/about/Computational_Complexity.html?id=JogZAQAAIAAJ",
+      "version": "Addison-Wesley, 1994; ISBN 978-0-201-53082-7. The inspected scan states that it was reprinted with corrections in August 1995.",
+      "locator": "Section 13.2, pp. 315–318: Definition 13.6 (amplifiers), occurrence copies and implication clauses, majority-rounding argument, deterministic construction in Lemma 13.2′, and Theorem 13.10 (3-occurrence MAX3SAT). The concrete construction preserves satisfiability, has linear size, and bounds violated source clauses after rounding by violated output clauses; these properties are stronger than merely being an L-reduction. The public URL is the bibliographic record; the construction is on the specified book pages."
     }
   },
   "entries": [
@@ -2788,6 +2820,38 @@
         "parameter": "頂点数n。重みのビット長を別に追う",
         "obstacle": "連結性に加えて、重みの生成多項式の次数がビット長ではなく重みの数値に依存し得る。局所次数制約の計数の項目からは、どちらも解決しない。",
         "next_step": "指数以外の部分が重みのビット長の多項式になる方法を調べ、連結性と厳密最適化をそれぞれ証明する。"
+      }
+    },
+    {
+      "id": "exact-euclidean-tsp-sat-transfer",
+      "track": "exact",
+      "claim_status": "not-obtained-by-this-route",
+      "review_status": "ai-audited",
+      "review_history": [
+        {
+          "date": "2026-11-27",
+          "reviewer_type": "ai",
+          "reviewer": "Codex agent transfer_audit",
+          "scope": "2026-11-27 Euclidean-TSP update; reviewed payload SHA-256 0bf6f15b17a7169b6727df99a5c781230c7d93e5f35f133b1dc8bfdcec598528 (3,227 bytes; canonical UTF-8 JSON without review_status/review_history). Read both languages and companion Section 8.7; checked the direct edge-selection count, connectivity obstacle, exact cost representation and real-RAM/bit-model distinction, all-variable fixed-width encoding target, general/sparse/reported-formal substitutions, polynomial input/output/call budgets, and restriction to an unresolved route. Checked DBBKK23 model and monotone-cost locators. No substantive mathematical or translation error was found within this scope. No such TSP encoding is constructed, and this audit does not certify the SAT theorem, all source proofs, or human verification. / 英日と解説第8.7節を読み，直接的な辺選択の変数数，連結性，正確な費用表現と計算モデル，全変数を含む固定幅符号化の目標，3種のSAT代入，多項式の入力・出力・呼出しコスト，未完成の経路という範囲を確認しました．DBBKK23の参照箇所も照合し，この範囲では実質的な数学的誤り・日英の不一致は見つかりませんでした．TSP符号化の構成，SAT定理や全出典の証明の認定，人間による確認を意味しません．"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "deberg-bodlaender-kisfaludibak-kolay2023",
+          "locator": "Introduction p.742 (sqrt-real-RAM model); Algorithm 3.1 p.754 and Lemma 3.3 pp.755–757 (existing geometric upper bound); Section 4 and Corollary 4.2 pp.757–759 (a separate finite-weight, almost-Euclidean objective). The SAT encoding target is a catalog deduction, not a construction from this source."
+        }
+      ],
+      "en": {
+        "name": "Euclidean TSP: improving the exact exponent via SAT",
+        "parameter": "Point count n in fixed dimension d ≥ 2; α=1−1/d. Specify the distance/objective representation and its full bit length L before applying a Boolean algorithm.",
+        "obstacle": "A complete-graph edge-selection representation already uses binomial(n,2) Boolean choices before connectivity and arithmetic. Degree-two constraints describe 2-factors, not necessarily one tour. The existing geometric 2^{O(n^α)} exact bound uses a square-root real-RAM. For genuine Euclidean lengths, no small exact finite-Boolean threshold encoding is supplied here; rounding or replacing lengths by squared lengths can change the optimum. This direct route has not established an improvement, and this is not an impossibility claim for other encodings.",
+        "next_step": "Seek an exact fixed-width encoding with N=O(n^α) total variables and M≤L^{O(1)}, polynomial construction, polynomially many calls, and output reconstruction within the same budget. It would already yield 2^{O(n^α log log n/√log n)}L^{O(1)} under the general SAT profile; N=o(n^α) is not necessary. Count all connectivity, numerical and boundary-completion variables. See COMPLEXITY Section 8.7 for the full conditional substitution; no such TSP encoding is claimed."
+      },
+      "ja": {
+        "name": "ユークリッドTSP：SATによる厳密上界の改善",
+        "parameter": "固定次元d ≥ 2での点数n，α=1−1/d．Booleanアルゴリズムを適用する前に，距離・目的値の表現と入力全体のビット長Lを定める．",
+        "obstacle": "完全グラフの辺選択の直接表現には，連結性や算術を加える前からbinomial(n,2)個のBoolean選択が必要．次数2の条件は2-factorを表し，巡回路が一つになるとは限らない．既存の幾何的な2^{O(n^α)}の厳密上界は，平方根を扱うreal-RAM上の結果である．真のユークリッド距離について，ここでは小さい正確な有限Booleanの閾値符号化を与えていない．丸めや二乗距離への変更は最適解を変え得る．この直接的な経路による改善は未導出であり，他の符号化の不可能性は主張しない．",
+        "next_step": "全変数N=O(n^α)，節M≤L^{O(1)}の正確な固定幅符号化を目指し，構成時間・呼出し回数・出力の復元を多項式に収める．これだけで一般密度版SATから2^{O(n^α log log n/√log n)}L^{O(1)}を得られるため，N=o(n^α)は必要条件ではない．連結性・数値処理・境界状態からの完成を表す変数も全て数える．完全な条件付き代入はCOMPLEXITY第8.7節に記録し，そのようなTSP符号化が得られたとはしていない．"
       }
     },
     {

@@ -1,5 +1,31 @@
 # Changelog / 更新履歴
 
+## 2026-11-28 — Mazor–Pass elementary proof / Mazor–Passによる初等的な別証明
+
+- Added Mazor–Pass, *Counting from Geographic Information Retrieval: An Elementary Refutation of ETH*, ECCC TR26-347, to both README introductions and the shared source register. Distinguished the November 25 manuscript date from the November 27 publication date.
+- Added matched source notes and a theorem-scope table: bounded-occurrence counting (Theorem 1), clause-based counting (Corollary 11), and variable-based SAT decision (Corollary 12). Identified Remark 9's explicit rate as a bound in the variable count after occurrence splitting, rather than the catalog's general-density quantitative bound in the original variable count. Recorded the unused-variable count factor, the limitation of the Appendix's OR decomposition for counting, and the absence of a stated polynomial-space guarantee matching the existing profiles.
+- Explained GIR's artificial addresses, linear hints, and hint consistency during counting. Recorded the authors' AI Statement without treating an alternative proof or AI-assisted writing as verification of the earlier proof or machine-checked formalization.
+- Preserved all 35 algorithm entries, 11 candidates, three SAT assumptions, 32 previous source records, METHODS, the complexity companion, protocol, and renderer. There are now 33 sources. Regenerated 80 pages; all 70 individual entry pages and eight candidate/index pages differ only in their banner dates. Generation, whitespace, preservation, and new-anchor checks passed.
+
+- Mazor–Passの *Counting from Geographic Information Retrieval: An Elementary Refutation of ETH*（ECCC TR26-347）を，英日READMEの経緯と共通の出典一覧に加えました．原稿日付の11月25日と公開日の11月27日を区別しています．
+- 出現回数を制限した計数（Theorem 1），節数による計数（Corollary 11），変数数によるSAT判定（Corollary 12）を，英日対応表に整理しました．Remark 9の明示的な時間は，出現分割後の変数数に対するものであり，元の変数数で測ったカタログの一般密度版の定量的上界とは区別しています．未使用変数の計数因子，付録のOR分解を計数に使う際の制限，既存のプロファイルと対応する多項式領域保証が明記されていない点も記録しました．
+- GIRの人工アドレス，線形hint，計数時のhintの整合性を説明しました．著者らのAI Statementも記録し，別証明の提示やAI支援の記述を，原証明の検証完了や機械的な形式検証とはしていません．
+- 既存のアルゴリズム35項目，候補11項目，SAT仮定3件，出典32件，METHODS，計算量解説，手順，生成器を維持しました．出典は33件になりました．80ページを再生成し，個別項目70ページと候補・索引8ページは冒頭の更新日だけが変更されています．生成物，空白，既存部分の維持，新しいanchorを確認しました．
+
+### Scoped AI review / 範囲を限定したAI確認
+
+On 2026-11-28 (JST), independent Codex agent `transfer_audit` checked the new bilingual source notes, introduction/snapshot additions, and source record against the primary statements and locators. The recommended clarification that the general-density comparison concerns Remark 9's explicit rate was applied and rechecked. Codex agent `linear_kernel_fpt` separately checked the conceptual GIR explanation, AI Statement, bilingual equivalence, and navigation. These are reviews of the stated scopes and attribution, not full audits of the new or earlier SAT proofs, and not human verification.
+
+2026年11月28日（JST），独立したCodexエージェント `transfer_audit` が，英日の出典注記，経緯・snapshotへの追記，出典レコードを一次資料の主張・参照箇所と照合しました．一般密度版との比較対象をRemark 9の明示的な時間に限定する提案を反映し，再確認しました．`linear_kernel_fpt` は別に，GIRの概念説明，AI Statement，英日等価性，導線を確認しました．主張の範囲と帰属の確認であり，新旧のSAT証明全体の監査や人間による確認ではありません．
+
+The README fingerprints cover the UTF-8 substring from `<a id="mazor-pass-gir"></a>` to immediately before the following `## Current snapshot` / `## 現在の内容`, including final blank lines. The source-record fingerprint uses UTF-8 JSON with `ensure_ascii=False`, sorted keys, separators `(',', ':')`, and no final newline. / READMEの指紋は指定anchorから次の現在の内容の見出し直前まで，末尾空行を含むUTF-8です．出典の指紋は上記の正規化JSONを用います．
+
+| Reviewed scope / 確認対象 | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `README.md`, Mazor–Pass note | 2,157 | `5297b33eb47fcc42dc71013928ec2c433e8f864e7ee634008811f431cd341cbc` |
+| `README.ja.md`, Mazor–Pass注記 | 2,504 | `93c3c7f20d5cc0c7e21f5688b7bc972cc46a9725cae82f4902c9a801a02e1366` |
+| `mazor-pass2026-gir`, source record | 1,033 | `2d7e0c3f0d70590167cbb586f13a955239d058fb1f3916a272e4eb11a8a2b055` |
+
 ## 2026-11-27 — Euclidean TSP, computation models, and approximation / Euclidean TSP・計算モデル・近似
 
 - Added matched companion Sections 8.6–8.8. Recorded the existing exact Euclidean-TSP real-RAM upper bound and the SH finite-bit lower bound with their respective models, fixed dimension, point count, coordinate length, and reduction blowup. Distinguished the 2023 exact-algorithm paper from the 2020 geometric lower-bound paper.

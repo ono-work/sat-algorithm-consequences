@@ -4,7 +4,7 @@
 
 ## How this catalog began
 
-On October 26, 2026, OpenAI [announced](https://openai.com/index/building-scientific-understanding-with-academic-communities/) a claimed refutation of the Exponential Time Hypothesis (ETH), releasing the manuscript [*The Exponential Time Hypothesis is False*](https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf) and an associated Lean formalization. The claim is a deterministic algorithm for exactly counting the satisfying assignments of fixed-width CNF formulas in subexponential time and polynomial space. OpenAI states that an independent group led by Russell Impagliazzo, Ramamohan Paturi, and Ryan Williams will examine and explain the result. Shiva Kintali's simplified exposition, [*A simplified proof of ETH is false*](https://shivakintali.github.io/papers/ETH.pdf), and [an introductory article by John D. Cook](https://www.johndcook.com/blog/2026/10/27/eth-false/) have also appeared. These developments suggest growing interest in the correctness and implications of the claimed result.
+On October 26, 2026, OpenAI [announced](https://openai.com/index/building-scientific-understanding-with-academic-communities/) a claimed refutation of the Exponential Time Hypothesis (ETH), releasing the manuscript [*The Exponential Time Hypothesis is False*](https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf) and an associated Lean formalization. The claim is a deterministic algorithm for exactly counting the satisfying assignments of fixed-width CNF formulas in subexponential time and polynomial space. OpenAI states that an independent group led by Russell Impagliazzo, Ramamohan Paturi, and Ryan Williams will examine and explain the result. Shiva Kintali's simplified exposition, [*A simplified proof of ETH is false*](https://shivakintali.github.io/papers/ETH.pdf), and [an introductory article by John D. Cook](https://www.johndcook.com/blog/2026/10/27/eth-false/) have also appeared. On November 27, 2026, Mazor and Pass also published [an elementary alternative proof](https://eccc.weizmann.ac.il/report/2026/347/), based on geographic information retrieval; its scope is recorded [below](#mazor-pass-gir). These developments suggest growing interest in the correctness and implications of the claimed result.
 
 Checking correctness is, of course, essential, but **understanding the impact if the claim is correct is also important**. At its core, the claim raises the possibility that fixed-width SAT admits faster algorithms than previously expected. The theory of NP-completeness provides reductions from many problems to SAT, suggesting that such a speedup may extend to other problems. However, NP-completeness is based on polynomial-time reductions, which may substantially increase the number of variables or another quantity relative to the size measure of the original problem. A subexponential-time SAT algorithm therefore does not automatically yield subexponential algorithms, or improvements over known bounds, for every NP-complete problem. The speedups that can be derived directly are constrained by the size increase and preprocessing costs of the reductions. This makes it important to first identify the consequences that follow straightforwardly from existing results and standard reductions, and determine which problems benefit and by how much.
 
@@ -22,7 +22,33 @@ Algorithm-entry upper bounds are conditional on the SAT-algorithm assumptions na
 
 The initial focus is the **October 25, 2026 revision** of *The Exponential Time Hypothesis is False*. This manuscript revision date is distinct from the October 26 announcement date. The manuscript and the accompanying formalization-scope description are pinned by Git commit and SHA-256. Their different running-time bounds are recorded as separate assumptions. See [the assumption register](ASSUMPTIONS.md) for the precise statements and sources.
 
+<a id="mazor-pass-gir"></a>
+
+### Related elementary proof: Mazor–Pass
+
+[Mazor–Pass, *Counting from Geographic Information Retrieval: An Elementary Refutation of ETH*](https://eccc.weizmann.ac.il/report/2026/347/) (ECCC TR26-347; manuscript November 25, published November 27, 2026) presents an alternative, self-contained proof. GIR uses artificial addresses and short linear hints to localize decoding; Section 4 enumerates the hints and enforces consistency while counting. This is a simplification of the proof of the SAT result itself.
+
+The following are the source's statements for **each fixed** $\varepsilon>0$; constants and polynomial degrees may depend on it. Here $n,m$ are the original variable and clause counts, and $N$ is the variable count after occurrence splitting.
+
+| Task and input | Stated time | Locator |
+| --- | --- | --- |
+| Count 3CNF assignments, each variable occurring at most three times | $2^{\varepsilon N}\operatorname{poly}(N)$ | Theorem 1, p.1 |
+| Count assignments of an unrestricted 3CNF | $2^{\varepsilon m}\operatorname{poly}(n+m)$ | Corollary 11, p.15 |
+| Decide unrestricted 3SAT | $2^{\varepsilon n}\operatorname{poly}(n+m)$ | Corollary 12, p.15; Appendix A |
+
+Remark 9 (p.15) additionally reports
+
+$$
+2^{O(N(\log\log N)^2/\sqrt{\log N})}
+$$
+
+for the bounded-occurrence instance. Lemma 10 gives $N\le3m$, so this also yields a **clause-based** rate after substitution. For counting, first remove $u$ unused declared variables and restore their $2^u$ multiplicity. The Appendix's OR decomposition is not stated to be disjoint; summing its counts does not establish a variable-based counting bound.
+
+We register this source without migrating the catalog's quantitative dependencies. Remark 9's explicit rate is not the catalog's general-density quantitative bound in the original variable count, and the manuscript does not state the polynomial-space guarantee used by the existing profiles. This source note checks statement scopes and locations, not the complete new proof, the earlier proof, or a machine-checked formalization. The authors' AI Statement (p.15) discloses extensive ChatGPT (Astra) assistance.
+
 ## Current snapshot
+
+The November 28 update adds the [Mazor–Pass elementary proof](#mazor-pass-gir) to the source history and register, distinguishing clause-based exact counting from variable-based SAT decision. The existing 35 algorithm entries, 11 candidates, and their pinned assumptions are unchanged.
 
 The November 27 update adds **Euclidean TSP** to the companion note: [exact upper and SH lower bounds](COMPLEXITY.md#euclidean-tsp), [the target for a SAT-based improvement](COMPLEXITY.md#euclidean-tsp-sat-transfer), and [approximation precision under SH/rSH](COMPLEXITY.md#euclidean-tsp-approximation). The exact upper bound uses a square-root real-RAM; a separate squared-distance problem supplies a model-matched power-index example. An exact fixed-width encoding with $O(n^{1-1/d})$ total Boolean variables would already suffice for a logarithmic improvement under the general SAT profile, provided construction, query bit lengths and counts, and reconstruction satisfy the polynomial budgets in Section 8.7. No such TSP encoding is established here. Combining existing gap-preserving reductions gives a catalog deduction excluding a fixed power improvement in $(1/ε)^{d-1}$ under SH (rSH for bounded-error algorithms), without recovering the stronger little-o exclusion formerly based on Gap-ETH. The candidate list gains the unresolved SAT route. Five primary sources and scoped review records document this update; the 35 algorithm entries and pinned SAT premises are unchanged.
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "assumptions": [
     {
       "id": "sat26-general",
@@ -233,6 +233,12 @@
       "url": "https://books.google.com/books/about/Computational_Complexity.html?id=JogZAQAAIAAJ",
       "version": "Addison-Wesley, 1994; ISBN 978-0-201-53082-7. The inspected scan states that it was reprinted with corrections in August 1995.",
       "locator": "Section 13.2, pp. 315–318: Definition 13.6 (amplifiers), occurrence copies and implication clauses, majority-rounding argument, deterministic construction in Lemma 13.2′, and Theorem 13.10 (3-occurrence MAX3SAT). The concrete construction preserves satisfiability, has linear size, and bounds violated source clauses after rounding by violated output clauses; these properties are stronger than merely being an L-reduction. The public URL is the bibliographic record; the construction is on the specified book pages."
+    },
+    "mazor-pass2026-gir": {
+      "title": "Noam Mazor and Rafael Pass, Counting from Geographic Information Retrieval: An Elementary Refutation of ETH",
+      "url": "https://eccc.weizmann.ac.il/report/2026/347/",
+      "version": "Initial ECCC TR26-347, 18 pages; manuscript dated 25 November 2026; report page lists submission on 25 November and publication on 27 November 2026; accessed 28 November 2026",
+      "locator": "Theorem 1, p.1 (bounded-occurrence #3SAT); Sections 2–5, pp.3–15 (geographic counting, GIR and RIR); Remark 9, p.15 (reported explicit rate in bounded-occurrence variable count N); Lemma 10 and Corollaries 11–12, p.15 (count-preserving occurrence splitting, clause-based counting, variable-based decision); AI Statement, p.15; Appendix A, Lemma 13, pp.16–18 (OR sparsification, without a disjointness statement). For catalog use, restore the factor 2^u for u unused declared variables. This is a related alternative proof, not a replacement for the pinned SAT profiles or a verification of their proofs. See the Mazor–Pass source note in both READMEs."
     }
   },
   "entries": [

@@ -2,7 +2,7 @@
 
 # Assumptions and source versions
 
-Data date: 2026-11-27
+Data date: 2026-11-28
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 
@@ -180,6 +180,13 @@ $$
 
 - Version: Theory of Computing 6 (2010), pages 85–112
 - Locator: Theorem 1.5, page 89: an f(k)n^{o(k)} algorithm for k-Clique would refute ETH
+
+## mazor-pass2026-gir
+
+[Noam Mazor and Rafael Pass, Counting from Geographic Information Retrieval: An Elementary Refutation of ETH](https://eccc.weizmann.ac.il/report/2026/347/)
+
+- Version: Initial ECCC TR26-347, 18 pages; manuscript dated 25 November 2026; report page lists submission on 25 November and publication on 27 November 2026; accessed 28 November 2026
+- Locator: Theorem 1, p.1 (bounded-occurrence #3SAT); Sections 2–5, pp.3–15 (geographic counting, GIR and RIR); Remark 9, p.15 (reported explicit rate in bounded-occurrence variable count N); Lemma 10 and Corollaries 11–12, p.15 (count-preserving occurrence splitting, clause-based counting, variable-based decision); AI Statement, p.15; Appendix A, Lemma 13, pp.16–18 (OR sparsification, without a disjointness statement). For catalog use, restore the factor 2^u for u unused declared variables. This is a related alternative proof, not a replacement for the pinned SAT profiles or a verification of their proofs. See the Mazor–Pass source note in both READMEs.
 
 ## mhg2026
 

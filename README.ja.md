@@ -4,7 +4,7 @@
 
 ## このカタログを作るに至った経緯
 
-2026年10月26日、OpenAIは、指数時間仮説（Exponential Time Hypothesis; ETH）の反証を主張する研究結果を[発表](https://openai.com/index/building-scientific-understanding-with-academic-communities/)し、原稿 [*The Exponential Time Hypothesis is False*](https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf)と関連するLean形式化を公開しました。これは、固定幅CNFの充足割当てを決定的な劣指数時間・多項式領域で厳密に数えられるという主張です。OpenAIは、Russell Impagliazzo、Ramamohan Paturi、Ryan Williamsの3氏が率いる独立した研究者グループが、その検証と理解を進めると説明しています。すでにShiva Kintaliによる簡易版 [*A simplified proof of ETH is false*](https://shivakintali.github.io/papers/ETH.pdf)や、[John D. Cookによる紹介記事](https://www.johndcook.com/blog/2026/10/27/eth-false/)も公開されており、こうした動きからも、この結果の正しさや意味への関心の広がりがうかがえます。
+2026年10月26日、OpenAIは、指数時間仮説（Exponential Time Hypothesis; ETH）の反証を主張する研究結果を[発表](https://openai.com/index/building-scientific-understanding-with-academic-communities/)し、原稿 [*The Exponential Time Hypothesis is False*](https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf)と関連するLean形式化を公開しました。これは、固定幅CNFの充足割当てを決定的な劣指数時間・多項式領域で厳密に数えられるという主張です。OpenAIは、Russell Impagliazzo、Ramamohan Paturi、Ryan Williamsの3氏が率いる独立した研究者グループが、その検証と理解を進めると説明しています。すでにShiva Kintaliによる簡易版 [*A simplified proof of ETH is false*](https://shivakintali.github.io/papers/ETH.pdf)や、[John D. Cookによる紹介記事](https://www.johndcook.com/blog/2026/10/27/eth-false/)も公開されており、2026年11月27日には，Mazor–PassによるGIRを用いた[初等的な別証明](https://eccc.weizmann.ac.il/report/2026/347/)も公開されました．その主張の範囲は[後述](#mazor-pass-gir)します．こうした動きからも、この結果の正しさや意味への関心の広がりがうかがえます。
 
 結果の正しさを確かめることはもちろん重要ですが、**正しいと仮定した場合に、どのような影響があるのかを見極めることも重要**だと考えます。この主張の核心には、固定幅のSATに対して、従来想定されていたより高速なアルゴリズムが存在するかもしれない、という可能性があります。NP完全性の理論から、多くの問題はSATへ帰着できるため、その高速化が他の問題にも及ぶことが期待されます。ただし、NP完全性は多項式時間帰着に基づく概念であり、帰着先の変数数などが、元の問題で測りたいサイズに対して大きく増えることがあります。そのため、SATの劣指数時間アルゴリズムから、すべてのNP完全問題に対する劣指数時間アルゴリズムや既知上界の改善が直ちに導かれるわけではありません。現時点で直接に導ける高速化の範囲には、帰着のサイズや前処理のコストによる制約があります。だからこそ、まず既存の結果や標準的な帰着から素直に導ける帰結を整理し、どの問題に、どの程度の波及効果があるのかを具体的に確かめることが重要です。
 
@@ -22,7 +22,33 @@
 
 初版では *The Exponential Time Hypothesis is False* の**2026年10月25日改訂版**を対象にします。これは10月26日という発表日とは別の日付です。原稿と形式化の範囲説明は、GitのコミットとSHA-256で版を固定しています。両者で異なる計算時間は、別の仮定として管理します。具体的な主張と出典は[仮定一覧](ASSUMPTIONS.ja.md)を参照してください。
 
+<a id="mazor-pass-gir"></a>
+
+### 関連する初等的な別証明：Mazor–Pass
+
+[Mazor–Pass，*Counting from Geographic Information Retrieval: An Elementary Refutation of ETH*](https://eccc.weizmann.ac.il/report/2026/347/)（ECCC TR26-347，原稿日付2026年11月25日，公開11月27日）は，別の自己完結した証明を提示しています．GIRは人工的なアドレスと短い線形hintを使って復号を局所化します．第4節の計数ではhintを列挙し，その整合性も課しています．SATの結果自体の証明を簡略化する文献として位置づけます．
+
+出典の主張は，**固定した各** $\varepsilon>0$ に対する以下の形です．定数や多項式の次数は $\varepsilon$ に依存し得ます．$n,m$ は元の変数数・節数，$N$ は出現分割後の変数数です．
+
+| 対象 | 記載された計算時間 | 参照箇所 |
+| --- | --- | --- |
+| 各変数の出現回数が高々3の3CNFの計数 | $2^{\varepsilon N}\operatorname{poly}(N)$ | Theorem 1，p.1 |
+| 出現回数を制限しない3CNFの計数 | $2^{\varepsilon m}\operatorname{poly}(n+m)$ | Corollary 11，p.15 |
+| 出現回数を制限しない3SATの判定 | $2^{\varepsilon n}\operatorname{poly}(n+m)$ | Corollary 12，p.15，付録A |
+
+さらにRemark 9（p.15）は，出現回数を制限した後のインスタンスについて
+
+$$
+2^{O(N(\log\log N)^2/\sqrt{\log N})}
+$$
+
+という明示的な時間を記載しています．Lemma 10により $N\le3m$ なので，代入すれば**節数に関する**同じ形の上界も得られます．計数では，宣言されている未使用変数が $u$ 個あれば，先に取り除き，最後に $2^u$ 倍を戻します．付録のOR分解には互いに素という条件がなく，その計数値を単純に足しても，元の変数数に関する計数上界にはなりません．
+
+この文献は出典として追加し，カタログの定量的な依存先は移しません．Remark 9の明示的な時間は，元の変数数で測ったカタログの一般密度版の定量的上界ではなく，原稿には既存のプロファイルで使う多項式領域の保証も明記されていません．この出典注記で確認したのは主張の範囲と参照箇所であり，新旧の証明全体の検証や証明支援系による形式化ではありません．著者らはAI Statement（p.15）でChatGPT（Astra）の広範な支援も開示しています．
+
 ## 現在の内容
+
+11月28日の更新では，[Mazor–Passによる初等的な別証明](#mazor-pass-gir)を経緯と出典一覧に加え，節数に関する正確な計数と，変数数に関するSAT判定を区別しました．既存のアルゴリズム35項目，候補11項目，それらが依存する固定版の仮定は維持しています．
 
 11月27日の更新では，解説に **Euclidean TSP** を追加しました．[厳密アルゴリズムの上界とSH下界](COMPLEXITY.ja.md#euclidean-tsp)，[SATによる改善のための目標](COMPLEXITY.ja.md#euclidean-tsp-sat-transfer)，[SH・rSHの下での近似精度の下界](COMPLEXITY.ja.md#euclidean-tsp-approximation)を扱います．厳密上界の計算モデルは平方根を扱うreal-RAMであり，モデルをそろえたpower indexの例として平方距離版を別に示します．全Boolean変数数$O(n^{1-1/d})$の正確な固定幅符号化だけでも，第8.7節の構成・問い合わせのビット長と回数・復元に関する多項式のコスト条件も満たせば，一般密度版SATから対数因子分の改善に十分です．そのようなTSP符号化は未導出です．近似については，既存のギャップ保存帰着を組み合わせ，SHの下で$(1/ε)^{d-1}$の固定べきの改善を排除するカタログ側の帰結を示します．有界誤り乱択にはrSHを用い，従来のGap-ETHによる全てのlittle-o改善の排除までは回復しません．候補一覧にSATへの未完成の経路を加え，一次資料5件と範囲限定の確認を記録しました．個別アルゴリズム35項目と固定されたSAT仮定は維持しています．
 

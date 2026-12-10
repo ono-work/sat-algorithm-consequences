@@ -1,5 +1,25 @@
 # Changelog / 更新履歴
 
+## 2026-12-10 — After ETH parameterized algorithms / After ETH後のパラメータ化アルゴリズム
+
+- Added Kundu–Panolan–Saurabh–Xue–Zehavi, *After ETH: Foundations of Subexponential Parameterized Algorithms* (arXiv:2612.03668v1), as a systematic baseline source for parameterized consequences of faster fixed-width SAT.
+- Added matched bilingual companion notes, [AFTER_ETH_FPT.md](AFTER_ETH_FPT.md) and [AFTER_ETH_FPT.ja.md](AFTER_ETH_FPT.ja.md). They summarize the paper's SAT premises, representative results for Vertex Cover, fixed-rank Hitting Set, Cluster Editing, coloring, Max Leaf Spanning Tree, Feedback Vertex Set, and the Connected Vertex Cover / Min-Weight 3-SAT barriers.
+- Added the preprint to the shared source register and to the Vertex Cover source list. The generated catalog was regenerated with data date 2026-12-10.
+- Reclassified the Cluster Editing, general d-Hitting Set, and Tournament Feedback Vertex Set candidate notes as **route-specific obstacles**: the naive direct encoding / checked kernel-substitution route remains insufficient, while the new preprint obtains subexponential parameterized algorithms by different techniques.
+- Added a complexity-note subsection explaining the concrete W[1] barriers: an effective deterministic \(2^{o(k)}|I|^{O(1)}\) algorithm for Connected Vertex Cover or Min-Weight 3-SAT with their stated solution-size parameters would imply FPT = W[1]. Also recorded the unrestricted-CNF-SAT barrier from Proposition A.1. These are conditional implications, not a proof that FPT differs from W[1].
+- Added a lightweight GitHub Actions renderer for changes to \`data/catalog.json\`, so generated bilingual indexes, assumptions, candidates, and per-entry pages stay synchronized with the shared data.
+- The generated schema still directly supports only the A/B quantitative profiles. Distinct logarithmic exponents from the new preprint are therefore recorded in the companion note rather than forced into inaccurate generated entries. The counts remain 35 algorithm entries (16 FPT, 19 exact) and 11 candidate/obstacle notes.
+- The new source-oriented material remains draft. It records source claims and scoped cross-checking, not a human review or independent verification of the complete preprint or the underlying SAT theorem.
+
+- Kundu–Panolan–Saurabh–Xue–Zehavi の *After ETH: Foundations of Subexponential Parameterized Algorithms*（arXiv:2612.03668v1）を，固定幅SAT高速化から得られるパラメータ化アルゴリズムの体系的な基準文献として追加しました．
+- 英日の専用解説 [AFTER_ETH_FPT.md](AFTER_ETH_FPT.md) / [AFTER_ETH_FPT.ja.md](AFTER_ETH_FPT.ja.md) を追加し，論文のSAT仮定，Vertex Cover，固定ランク Hitting Set，Cluster Editing，coloring，Max Leaf Spanning Tree，Feedback Vertex Setの代表的結果と，Connected Vertex Cover / Min-Weight 3-SAT の障壁を整理しました．
+- 共通の出典一覧とVertex Coverの出典にこのプレプリントを追加し，データ日付2026-12-10で生成カタログを再生成しました．
+- Cluster Editing，一般 d-Hitting Set，Tournament Feedback Vertex Set の候補記録を，問題自体の未解決性ではなく，**確認した単純な直接符号化／カーネル代入経路の障害**として修正しました．新プレプリントは別の技法によって劣指数パラメータ化アルゴリズムを与えています．
+- 計算量解説にW[1]の具体的な壁を追記しました．Connected Vertex Cover または Min-Weight 3-SAT に対し，論文で指定された解サイズパラメータについて決定的な effective \(2^{o(k)}|I|^{O(1)}\) アルゴリズムがあれば FPT = W[1] が従います．unrestricted CNF-SATについての Proposition A.1 も記録しました．これは FPT ≠ W[1] の証明ではなく，指定した改善が大きなクラス崩壊を含意するという条件付きの障壁です．
+- \`data/catalog.json\` の更新時に英日索引・仮定・候補・個別項目を同期する軽量なGitHub Actionsレンダラーを追加しました．
+- 現在の生成スキーマはA/B二種類の定量的プロファイルだけを直接扱うため，新論文固有の対数指数は無理に本表へ入れず，専用解説に記録しています．項目数はFPT 16・厳密19の計35項目，候補・障害11項目のままです．
+- 今回の出典中心の追記もdraftであり，プレプリント全体や元のSAT定理の人間による検証・独立監査を意味しません．
+
 ## 2026-11-28 — Mazor–Pass elementary proof / Mazor–Passによる初等的な別証明
 
 - Added Mazor–Pass, *Counting from Geographic Information Retrieval: An Elementary Refutation of ETH*, ECCC TR26-347, to both README introductions and the shared source register. Distinguished the November 25 manuscript date from the November 27 publication date.

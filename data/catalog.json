@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated": "2026-11-28",
+  "updated": "2026-12-10",
   "assumptions": [
     {
       "id": "sat26-general",
@@ -239,6 +239,12 @@
       "url": "https://eccc.weizmann.ac.il/report/2026/347/",
       "version": "Initial ECCC TR26-347, 18 pages; manuscript dated 25 November 2026; report page lists submission on 25 November and publication on 27 November 2026; accessed 28 November 2026",
       "locator": "Theorem 1, p.1 (bounded-occurrence #3SAT); Sections 2–5, pp.3–15 (geographic counting, GIR and RIR); Remark 9, p.15 (reported explicit rate in bounded-occurrence variable count N); Lemma 10 and Corollaries 11–12, p.15 (count-preserving occurrence splitting, clause-based counting, variable-based decision); AI Statement, p.15; Appendix A, Lemma 13, pp.16–18 (OR sparsification, without a disjointness statement). For catalog use, restore the factor 2^u for u unused declared variables. This is a related alternative proof, not a replacement for the pinned SAT profiles or a verification of their proofs. See the Mazor–Pass source note in both READMEs."
+    },
+    "after-eth-fpt2026": {
+      "title": "Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms",
+      "url": "https://arxiv.org/abs/2612.03668",
+      "version": "arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026",
+      "locator": "Theorem 1.1 and Sections 5–6 (Vertex Cover and d-Hitting Set); Theorem 1.2 and Section 7 (Cluster Editing); Theorems 1.3, 1.7 and Sections 8–9 (coloring and connectivity); Table 1; Theorems 12.1 and 12.4 (barriers)."
     }
   },
   "entries": [
@@ -276,6 +282,10 @@
         {
           "source_id": "sinz2005",
           "locator": "Section 2, Definition 2, and Section 4: auxiliary-variable semantics and a linear-size parallel-counter encoding of a cardinality bound"
+        },
+        {
+          "source_id": "after-eth-fpt2026",
+          "locator": "Theorem 2.1 and Section 5; the preprint independently states the same quantitative Vertex Cover transfer using the 2k kernel and O(k) Boolean variables despite O(k^2) edge clauses."
         }
       ],
       "en": {
@@ -524,6 +534,10 @@
         {
           "source_id": "coloring2013",
           "locator": "Section 3.1, vertex-cover witness argument"
+        },
+        {
+          "source_id": "after-eth-fpt2026",
+          "locator": "Corollary 8.2 and Theorem 1.7; fixed-q (List) Coloring is subexponential parameterized by vertex-cover number, and more generally by deletion distance to fixed treedepth."
         }
       ],
       "en": {
@@ -2655,19 +2669,23 @@
         {
           "source_id": "cluster-editing2010",
           "locator": "Abstract and kernel statement"
+        },
+        {
+          "source_id": "after-eth-fpt2026",
+          "locator": "Theorem 1.2 and Section 7: a different route gives a deterministic subexponential parameterized algorithm under the Quantitative d-SAT Assumption using solution-preserving sparsification and compact encoding."
         }
       ],
       "en": {
-        "name": "Cluster Editing",
+        "name": "Cluster Editing — direct kernel/encoding route",
         "parameter": "Edge-edit budget k",
-        "obstacle": "A linear-vertex kernel still leaves quadratically many potential edge choices in the natural encoding. This route does not establish O(k) Boolean variables.",
-        "next_step": "Investigate whether a representation with sufficiently few variables exists; distinguish weighted and unweighted kernel outputs."
+        "obstacle": "The original direct route remains insufficient: a linear-vertex kernel still leaves quadratically many potential edge edits, so one Boolean variable per candidate pair does not give O(k) variables. This is no longer a claim that the problem lacks a subexponential parameterized algorithm: Kundu et al. (2026) obtain one by a different route using solution-preserving sparsification and compact encodings.",
+        "next_step": "Treat the published/preprint result as a systematic FPT consequence; see AFTER_ETH_FPT.md. Keep this candidate only as a record of why the naive linear-kernel-plus-SAT encoding fails. If the catalog schema is extended beyond the A/B profiles, migrate the source theorem into the main FPT index."
       },
       "ja": {
-        "name": "Cluster Editing",
+        "name": "Cluster Editing — 直接カーネル／符号化経路",
         "parameter": "編集辺数の上限 k",
-        "obstacle": "線形頂点カーネルでも、自然な符号化で選ぶ頂点対は二乗個ある。この方法だけではBoolean変数O(k)を示せない。",
-        "next_step": "十分小さい変数数の表現を調べる。カーネルの出力が重み付きかどうかも区別する。"
+        "obstacle": "元の直接経路は依然として不十分である。線形頂点カーネルでも編集候補となる頂点対は二乗個あり、候補対ごとにBoolean変数を置く素直な符号化ではO(k)変数にならない。ただし、問題自体に劣指数パラメータ化アルゴリズムがないという意味ではない。Kunduら（2026）は、解保存型sparsificationとコンパクト符号化を使う別経路で、Quantitative d-SAT Assumptionの下の決定的劣指数時間アルゴリズムを与えている。",
+        "next_step": "新論文の結果は体系的なFPT帰結として扱い、AFTER_ETH_FPT.ja.mdを参照する。この候補は、単純な「線形カーネル＋SAT」経路が失敗する理由の記録として残す。カタログのスキーマをA/B以外の上界にも拡張した際に、出典の定理をFPT本表へ移す。"
       },
       "track": "fpt"
     },
@@ -2697,20 +2715,25 @@
     },
     {
       "id": "general-d-hitting-set",
-      "claim_status": "candidate",
+      "claim_status": "not-obtained-by-this-route",
       "review_status": "draft",
-      "source_refs": [],
+      "source_refs": [
+        {
+          "source_id": "after-eth-fpt2026",
+          "locator": "Theorem 1.1, Theorem 2.2, and Section 6: for every fixed d >= 2, deterministic and randomized 2^{o(k)} algorithms are obtained; under the quantitative SAT premise the stated rate is 2^{O_d(k (log log k)^2 / sqrt(log k))}|I|^{O(1)}."
+        }
+      ],
       "en": {
-        "name": "General d-Hitting Set",
+        "name": "General d-Hitting Set — direct one-variable-per-element route",
         "parameter": "Solution budget k, fixed d",
-        "obstacle": "Bounded set size alone does not justify the O(k) variables used in the bounded-occurrence entry. No adequate complete route is supplied here.",
-        "next_step": "Locate and read current primary kernelization sources, then count variables and the preprocessing cost explicitly."
+        "obstacle": "Bounded set size alone still does not justify O(k) element variables, so the original direct encoding remains insufficient. Kundu et al. (2026) resolve the problem by a more sophisticated route: solution-preserving sparsification followed by compact bucket-and-address encodings.",
+        "next_step": "See AFTER_ETH_FPT.md for the source result. Retain this record only to distinguish the failed direct route from the successful sparsification-and-hashing route; migrate it to the main FPT index when custom quantitative profiles are supported."
       },
       "ja": {
-        "name": "一般のd-Hitting Set",
+        "name": "一般のd-Hitting Set — 要素ごとに1変数を置く直接経路",
         "parameter": "解サイズの上限 k、dは固定",
-        "obstacle": "集合サイズの制限だけでは、出現回数有界の場合のO(k)変数という評価を使えない。この初版には十分な導出を掲載していない。",
-        "next_step": "現在の一次資料でカーネル結果を調べ、変数数と前処理コストを明示的に追う。"
+        "obstacle": "集合サイズがd以下というだけでは台集合をO(k)要素にできず、元の「各要素に1変数」という直接符号化は依然として不十分である。一方、Kunduら（2026）は、解保存型sparsificationとbucket/addressによるコンパクト符号化を組み合わせ、別経路で一般の固定d-Hitting Setに対する劣指数パラメータ化アルゴリズムを得ている。",
+        "next_step": "出典の結果はAFTER_ETH_FPT.ja.mdを参照する。この記録は失敗した直接経路と成功したsparsification・hashing経路を区別するために残す。A/B以外の定量的プロファイルを本表が扱えるようになった段階でFPT本表へ移す。"
       },
       "track": "fpt"
     },

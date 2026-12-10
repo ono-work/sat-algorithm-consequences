@@ -18,20 +18,20 @@ Beyond direct reverse reductions to SAT, the paper develops and combines:
 - Small-Weight Cut&Count for connectivity;
 - sparse subgraph families for directed connectivity.
 
-Several direct consequences independently assembled in this catalog therefore now have a primary preprint source. Conversely, problems such as Cluster Editing and general (d)-Hitting Set show why a linear kernel or one-variable-per-element encoding is not the whole story.
+Several direct consequences independently assembled in this catalog therefore now have a primary preprint source. Conversely, problems such as Cluster Editing and general \(d\)-Hitting Set show why a linear kernel or one-variable-per-element encoding is not the whole story.
 
 ## 2. SAT premises used in the paper
 
-Let (N) be the number of variables, (M) the number of distinct clauses, and (d) a fixed clause width. Polynomial input-length factors are suppressed.
+Let \(N\) be the number of variables, \(M\) the number of distinct clauses, and \(d\) a fixed clause width. Polynomial input-length factors are suppressed.
 
 | Premise | Exponential factor used in the paper |
 | --- | --- |
-| Subexponential 3-SAT | (2^{o(N)}) |
-| Quantitative (d)-SAT | (2^{O_d(Nloglog N/sqrt{log N})}) |
-| Clause-Based (d)-SAT | (2^{O_d(M/sqrt{log M})}) |
-| Counting (d)-SAT | (2^{O_d(N(loglog N)^2/sqrt{log N})}) |
+| Subexponential 3-SAT | \(2^{o(N)}\) |
+| Quantitative \(d\)-SAT | \(2^{O_d(N\log\log N/\sqrt{\log N})}\) |
+| Clause-Based \(d\)-SAT | \(2^{O_d(M/\sqrt{\log M})}\) |
+| Counting \(d\)-SAT | \(2^{O_d(N(\log\log N)^2/\sqrt{\log N})}\) |
 
-The qualitative premise asks for an effective subexponential algorithm for fixed-width 3-SAT. The Quantitative (d)-SAT profile has the same variable dependence as this catalog's sat26-general profile. Counting (d)-SAT is used for connectivity applications that require exact counting.
+The qualitative premise asks for an effective subexponential algorithm for fixed-width 3-SAT. The Quantitative \(d\)-SAT profile has the same variable dependence as this catalog's \`sat26-general\` profile. Counting \(d\)-SAT is used for connectivity applications that require exact counting.
 
 ## 3. Representative parameterized consequences
 
@@ -39,58 +39,62 @@ The table below records representative preprint claims; each running time also h
 
 | Problem and parameter | Premise | Stated running time | Randomization |
 | --- | --- | --- | --- |
-| Vertex Cover; solution budget (k) | Quantitative (d)-SAT | (2^{O(kloglog k/sqrt{log k})}) | deterministic |
-| fixed-(d) (d)-Hitting Set; solution budget (k) | Quantitative (d)-SAT | (2^{O_d(k(loglog k)^2/sqrt{log k})}) | deterministic; a simpler randomized version also exists |
-| Cluster Editing; edit budget (k) | Quantitative (d)-SAT | (2^{O(k(loglog k)^{1/9}/(log k)^{1/18})}) | deterministic |
-| fixed-(q) (q)-Coloring / List (q)-Coloring; vertex-cover number (k) | Quantitative (d)-SAT | (2^{O_q(kloglog k/sqrt{log k})}) | deterministic |
-| same problems; distance (k) to treedepth (le h), fixed (q,h) | Quantitative (d)-SAT | (2^{O_{q,h}(kloglog k/sqrt{log k})}) | deterministic |
-| Max Leaf Spanning Tree; target (k) leaves | Counting (d)-SAT | (2^{O(k(loglog k)^3/sqrt{log k})}) | one-sided randomized |
-| Feedback Vertex Set; deletion budget (k) | Counting (d)-SAT | (2^{O(k(loglog k)^{3/19}/(log k)^{1/38})}) | one-sided randomized; the full treatment is partly deferred to a companion paper |
+| Vertex Cover; solution budget \(k\) | Quantitative \(d\)-SAT | \(2^{O(k\log\log k/\sqrt{\log k})}|I|^{O(1)}\) | deterministic |
+| fixed-\(d\) \(d\)-Hitting Set; solution budget \(k\) | Quantitative \(d\)-SAT | \(2^{O_d(k(\log\log k)^2/\sqrt{\log k})}|I|^{O(1)}\) | deterministic; a simpler randomized version also exists |
+| Cluster Editing; edit budget \(k\) | Quantitative \(d\)-SAT | \(\displaystyle 2^{O((k\log\log(k+4))^{1/9}/(\log(k+2))^{1/18})}|I|^{O(1)}\) | deterministic |
+| fixed-\(q\) \(q\)-Coloring / List \(q\)-Coloring; vertex-cover number \(k\) | Quantitative \(d\)-SAT | \(2^{O_q(k\log\log k/\sqrt{\log k})}n^{O_q(1)}\) | deterministic |
+| same problems; distance \(k\) to treedepth \(\le h\), fixed \(q,h\) | Quantitative \(d\)-SAT | \(2^{O_{q,h}(k\log\log k/\sqrt{\log k})}n^{O_{q,h}(1)}\) | deterministic |
+| Max Leaf Spanning Tree; target \(k\) leaves | Counting \(d\)-SAT | \(2^{O(k(\log\log k)^3/\sqrt{\log k})}|I|^{O(1)}\) | one-sided randomized |
+| Feedback Vertex Set; deletion budget \(k\) | Counting \(d\)-SAT | \(2^{O(k(\log\log k)^{3/19}/(\log k)^{1/38})}|I|^{O(1)}\) | one-sided randomized; the full treatment is partly deferred to a companion paper |
 
-The paper also treats Split Vertex Deletion, (mathcal H)-Vertex Deletion, MaxSAT Above Half, Directed Steiner Tree, Strongly Connected Steiner Subgraph, Maximum Leaf Out-Branching, and further applications. See Table 1 and Appendix D of the preprint.
+The paper also treats Split Vertex Deletion, \(\mathcal H\)-Vertex Deletion, MaxSAT Above Half, Directed Steiner Tree, Strongly Connected Steiner Subgraph, Maximum Leaf Out-Branching, and further applications. See Table 1 and Appendix D of the preprint.
 
 ### Vertex Cover
 
-Theorem 2.1 applies Nemhauser–Trotter to obtain at most (2k) vertices, then uses one selection variable per remaining vertex plus a cardinality constraint. The kernel may have (O(k^2)) edges, but an edge contributes only the existing-variable clause (x_ulor x_v); the Boolean-variable count remains (O(k)). This is the same basic route as the catalog's [Vertex Cover entry](docs/en/vertex-cover-solution-size.md).
+Theorem 1.1 and Section 5 apply Nemhauser–Trotter to obtain at most \(2k\) vertices, then use one selection variable per remaining vertex plus a cardinality constraint. The kernel may have \(O(k^2)\) edges, but an edge contributes only the existing-variable clause \(x_u\lor x_v\); the Boolean-variable count remains \(O(k)\). This is the same basic route as the catalog's [Vertex Cover entry](docs/en/vertex-cover-solution-size.md).
 
-### (d)-Hitting Set
+### \(d\)-Hitting Set
 
-For general fixed (dge2), known element kernels do not simply give the (O(k))-element universe needed for the direct argument. The paper goes beyond one variable per element by combining solution-preserving sparsification with compact bucket/address encodings. Thus the catalog should no longer treat general (d)-Hitting Set as lacking a subexponential parameterized algorithm; the remaining candidate note records only the failure of the direct route.
+For general fixed \(d\ge2\), known element kernels do not simply give the \(O(k)\)-element universe needed for the direct argument. The paper goes beyond one variable per element by combining solution-preserving sparsification with compact bucket/address encodings. Thus the catalog should no longer treat general \(d\)-Hitting Set as lacking a subexponential parameterized algorithm; the remaining candidate note records only the failure of the direct route.
 
 ### Cluster Editing
 
-A linear-vertex kernel can still leave quadratically many candidate pairs to edit. The paper instead observes that every edit in a minimum solution is the unique edited pair in an induced (P_3) of the original graph, making the edit set an inclusion-minimal hitting set over triples of pairs. Solution-preserving sparsification then reduces the candidate edits before the bounded-width encoding. This is a representative result that is not obtained by the naive "linear kernel + SAT" template.
+A linear-vertex kernel can still leave quadratically many candidate pairs to edit. Theorem 1.2 / Section 7 instead uses the fact that every edit in a minimum solution is the unique edited pair in some induced \(P_3\) of the original graph, making the edit set amenable to the solution-preserving sparsification developed for 3-Hitting Set. This is a representative result that is not obtained by the naive "linear kernel + SAT" template.
 
 ### Connectivity
 
-For Connected Dominating Set and Max Leaf Spanning Tree, neither domination nor connectivity has an obvious few-variable bounded-width encoding. Small-Weight Cut&Count makes invalid or disconnected choices cancel modulo parity. For Max Leaf Spanning Tree, an existing (O(k))-vertex kernel converts the vertex-count algorithm into a subexponential dependence on the leaf target (k).
+Theorem 1.3 / Section 9 uses Small-Weight Cut&Count so that disconnected selections or selections leaving undominated vertices cancel modulo parity. It gives a vertex-count subexponential algorithm for Connected Dominating Set and, together with an existing \(O(k)\)-vertex kernel, a subexponential dependence on the leaf target \(k\) for Max Leaf Spanning Tree.
+
+Theorem 1.6 states a one-sided randomized \(2^{o(k)}|I|^{O(1)}\) algorithm for Feedback Vertex Set, while part of the full treatment is deferred to a companion paper.
 
 ## 4. Barriers to transfer
 
-The preprint also gives concrete evidence that faster fixed-width SAT does not automatically make every FPT dependence subexponential in the solution size.
+The preprint also gives concrete evidence that faster fixed-width SAT does not automatically give a \(2^{o(k)}\) improvement for every natural solution-size parameter.
 
-- **Connected Vertex Cover:** a deterministic effective (2^{o(k)}|I|^{O(1)}) algorithm parameterized by the requested cover size would imply (mathrm{FPT}=mathrm{W[1]}).
-- **Min-Weight 3-SAT:** a deterministic effective (2^{o(k)}|I|^{O(1)}) algorithm parameterized by the allowed number of true variables would imply (mathrm{FPT}=mathrm{W[1]}).
+- **Connected Vertex Cover:** a deterministic effective \(2^{o(k)}|I|^{O(1)}\) algorithm parameterized by the requested cover size would imply \(\mathrm{FPT}=\mathrm{W[1]}\) (Theorem 12.1).
+- **Min-Weight 3-SAT:** a deterministic effective \(2^{o(k)}|I|^{O(1)}\) algorithm parameterized by the allowed number of true variables would imply \(\mathrm{FPT}=\mathrm{W[1]}\) (Theorem 12.4).
 
 Both problems nevertheless admit subexponential algorithms when measured by the total number of vertices or variables under the paper's SAT premises. This cleanly separates **subexponentiality in the ambient input measure** from **subexponential dependence on a small solution parameter**.
 
-The paper also distinguishes fixed-width SAT from unrestricted CNF-SAT. An effective subexponential algorithm for unrestricted CNF-SAT would have stronger parameterized-complexity consequences, including (mathrm{FPT}=mathrm{W[1]}).
+The paper also distinguishes fixed-width SAT from unrestricted CNF-SAT. Proposition A.1 shows that an effective subexponential algorithm for unrestricted CNF-SAT would imply \(\mathrm{FPT}=\mathrm{W[1]}\).
 
 ## 5. Effect on this catalog
 
 This source changes the catalog as follows.
 
 1. The [Vertex Cover entry](docs/en/vertex-cover-solution-size.md) now cites this preprint as a direct systematic source for the same transfer.
-2. The general (d)-Hitting Set and Cluster Editing candidate notes are retained only as records of why the **naive direct encoding route** fails. The preprint provides different successful subexponential parameterized algorithms.
+2. The general \(d\)-Hitting Set, Cluster Editing, and Tournament Feedback Vertex Set candidate notes are retained only as records of why the **naive direct encoding / kernel-substitution route** fails. The preprint provides different successful subexponential parameterized algorithms.
 3. This page serves as the baseline reference for systematic "after ETH" parameterized-algorithm work.
-4. The current generated A/B catalog schema cannot directly express the distinctive logarithmic exponents for (d)-Hitting Set, Cluster Editing, Max Leaf Spanning Tree, and several other source results. Until the schema is generalized, those results are recorded here rather than forced into an incorrect A/B profile.
+4. The current generated catalog uses only the \(A(k)\) / \(B(k)\) quantitative profiles. It cannot directly express the distinctive logarithmic exponents for \(d\)-Hitting Set, Cluster Editing, Max Leaf Spanning Tree, and several other source results. Until the schema is generalized, those results are recorded here rather than forced into an incorrect profile.
 
 ## 6. Source
 
 - Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, [*After ETH: Foundations of Subexponential Parameterized Algorithms*](https://arxiv.org/abs/2612.03668), arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026.
-  - Theorem 1.1 / Theorem 2.1 / Sections 5–6: Vertex Cover and (d)-Hitting Set.
+  - Theorem 1.1 / Sections 5–6: Vertex Cover and \(d\)-Hitting Set.
   - Theorem 1.2 / Section 7: Cluster Editing.
-  - Theorems 1.3–1.7 / Sections 8–10: coloring and connectivity applications.
+  - Theorem 1.3 / Section 9: Connected Dominating Set and Max Leaf Spanning Tree.
+  - Theorem 1.6: Feedback Vertex Set.
+  - Theorem 1.7 / Section 8: \(q\)-Coloring and List \(q\)-Coloring.
   - Table 1 and Appendix D: further applications.
   - Theorems 12.1 and 12.4: Connected Vertex Cover and Min-Weight 3-SAT barriers.
 

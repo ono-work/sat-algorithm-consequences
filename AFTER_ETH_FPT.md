@@ -35,13 +35,13 @@ The qualitative premise asks for an effective subexponential algorithm for fixed
 
 ## 3. Representative parameterized consequences
 
-The table below records representative preprint claims; each running time also has a polynomial factor in the original input length.
+The table below records representative claims from the two *After ETH* preprints; each running time also has a polynomial factor in the original input length.
 
 | Problem and parameter | Premise | Stated running time | Randomization |
 | --- | --- | --- | --- |
 | Vertex Cover; solution budget \(k\) | Quantitative \(d\)-SAT | \(2^{O(k\log\log k/\sqrt{\log k})}|I|^{O(1)}\) | deterministic |
 | fixed-\(d\) \(d\)-Hitting Set; solution budget \(k\) | Quantitative \(d\)-SAT | \(2^{O_d(k(\log\log k)^2/\sqrt{\log k})}|I|^{O(1)}\) | deterministic; a simpler randomized version also exists |
-| Cluster Editing; edit budget \(k\) | Quantitative \(d\)-SAT | \(\displaystyle 2^{O((k\log\log(k+4))^{1/9}/(\log(k+2))^{1/18})}|I|^{O(1)}\) | deterministic |
+| Cluster Editing; edit budget \(k\) | Quantitative \(d\)-SAT | \(\displaystyle 2^{O(k(\log\log(k+4))^{1/9}/(\log(k+2))^{1/18})}|I|^{O(1)}\) | deterministic |
 | fixed-\(q\) \(q\)-Coloring / List \(q\)-Coloring; vertex-cover number \(k\) | Quantitative \(d\)-SAT | \(2^{O_q(k\log\log k/\sqrt{\log k})}n^{O_q(1)}\) | deterministic |
 | same problems; distance \(k\) to treedepth \(\le h\), fixed \(q,h\) | Quantitative \(d\)-SAT | \(2^{O_{q,h}(k\log\log k/\sqrt{\log k})}n^{O_{q,h}(1)}\) | deterministic |
 | Max Leaf Spanning Tree; target \(k\) leaves | Counting \(d\)-SAT | \(2^{O(k(\log\log k)^3/\sqrt{\log k})}|I|^{O(1)}\) | one-sided randomized |
@@ -141,4 +141,7 @@ This source changes the catalog as follows.
   - Table 1 and Appendix D: further applications.
   - Theorems 12.1 and 12.4: Connected Vertex Cover and Min-Weight 3-SAT barriers.
 
-This page records the source's claims and has not independently verified the complete proofs.
+- Madhumita Kundu, Fahad Panolan, Saket Saurabh, and Meirav Zehavi, [*After ETH: Canonical Sparsification for Set Packing and Covering*](https://arxiv.org/abs/2612.10660), arXiv:2612.10660v1 [cs.DS], submitted 7 December 2026.
+  - Theorem 5.4 / Section 5.2: Edge Dominating Set / Minimum Maximal Matching under the Quantitative \(d\)-SAT Assumption.
+
+This page records the sources' claims and has not independently verified the complete proofs.

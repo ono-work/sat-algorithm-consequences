@@ -251,6 +251,12 @@
       "url": "https://arxiv.org/abs/2612.10660",
       "version": "arXiv:2612.10660v1 [cs.DS], submitted 7 December 2026",
       "locator": "Abstract; Theorem 5.4 and Section 5.2 for Edge Dominating Set / Minimum Maximal Matching. Under the Quantitative d-SAT Assumption, the stated deterministic edge-budget-k bound is 2^{O(k (log log k)^4 / sqrt(log k))}|G|^{O(1)}."
+    },
+    "koana-kumabe2026": {
+      "title": "Tomohiro Koana and Soh Kumabe, On Problems Exactly as Hard as FPT = W[1]",
+      "url": "https://arxiv.org/abs/2612.10657",
+      "version": "arXiv:2612.10657v1 [cs.CC], submitted 7 December 2026",
+      "locator": "Theorem 1.1 (equivalence of FPT = W[1] with subexponential Set Cover by universe size, Unweighted Steiner Tree by terminal count, Connected Vertex Cover by solution size, and Directed k-Path by k); Theorem 1.2 (multilinear monomial detection under FPT = W[1]); Section 3 (converse reductions with logarithmic parameter blowup); Section 4 (miniaturization equivalence and further examples)."
     }
   },
   "entries": [

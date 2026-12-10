@@ -181,6 +181,13 @@ $$
 - 参照箇所：Theorem 1.1 and fixed-d / derandomization discussion, pp. 42:2–3; Section 2, problem and distance conventions, pp. 42:6–7; Section 6, Gap-ETH definition and Corollary 6.1, p. 42:29; Section 6.1, Theorem 6.2 and integer-grid construction, pp. 42:29–31; Observation 6.3, p. 42:30; assignment decoding and the bound of 90 epsilon |P| violated clauses, p. 42:31. The SH/rSH precision lower bound is a catalog deduction combining this reduction with MHG26 and Papadimitriou1994, not a theorem attributed to this source.
 - SHA-256: `9ea41ef55b8bd860ad1e082c12cd20a70385bcc293c82d01664621acbf6f58da`
 
+## koana-kumabe2026
+
+[Tomohiro Koana and Soh Kumabe, On Problems Exactly as Hard as FPT = W[1]](https://arxiv.org/abs/2612.10657)
+
+- 版：arXiv:2612.10657v1 [cs.CC], submitted 7 December 2026
+- 参照箇所：Theorem 1.1 (equivalence of FPT = W[1] with subexponential Set Cover by universe size, Unweighted Steiner Tree by terminal count, Connected Vertex Cover by solution size, and Directed k-Path by k); Theorem 1.2 (multilinear monomial detection under FPT = W[1]); Section 3 (converse reductions with logarithmic parameter blowup); Section 4 (miniaturization equivalence and further examples).
+
 ## linear-xnlp2025
 
 [Hans L. Bodlaender, Carla Groenland, Hugo Jacob, Lars Jaffke, and Paloma T. Lima, XNLP-Completeness for Parameterized Problems on Graphs with a Linear Structure](https://link.springer.com/article/10.1007/s00453-024-01274-9)

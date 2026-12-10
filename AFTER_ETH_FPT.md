@@ -110,16 +110,44 @@ Theorem 1.3 / Section 9 uses Small-Weight Cut&Count so that disconnected selecti
 
 Theorem 1.6 states a one-sided randomized \(2^{o(k)}|I|^{O(1)}\) algorithm for Feedback Vertex Set, while part of the full treatment is deferred to a companion paper.
 
-## 4. Barriers to transfer
+## 4. Transfer limits and the exact \(\mathrm{FPT}=\mathrm{W[1]}\) boundary
 
-The preprint also gives concrete evidence that faster fixed-width SAT does not automatically give a \(2^{o(k)}\) improvement for every natural solution-size parameter.
+The first Kundu et al. *After ETH* paper shows that faster fixed-width SAT makes many natural FPT problems subexponential in their parameters, while for Connected Vertex Cover and Min-Weight 3-SAT an effective \(2^{o(k)}\) dependence would imply \(\mathrm{FPT}=\mathrm{W[1]}\).
 
-- **Connected Vertex Cover:** a deterministic effective \(2^{o(k)}|I|^{O(1)}\) algorithm parameterized by the requested cover size would imply \(\mathrm{FPT}=\mathrm{W[1]}\) (Theorem 12.1).
-- **Min-Weight 3-SAT:** a deterministic effective \(2^{o(k)}|I|^{O(1)}\) algorithm parameterized by the allowed number of true variables would imply \(\mathrm{FPT}=\mathrm{W[1]}\) (Theorem 12.4).
+Koana and Kumabe, [*On Problems Exactly as Hard as FPT = W[1]*](https://arxiv.org/abs/2612.10657), subsequently prove the converse for Connected Vertex Cover and add three more problems. Their Theorem 1.1 states that the following are equivalent:
 
-Both problems nevertheless admit subexponential algorithms when measured by the total number of vertices or variables under the paper's SAT premises. This cleanly separates **subexponentiality in the ambient input measure** from **subexponential dependence on a small solution parameter**.
+- \(\mathrm{FPT}=\mathrm{W[1]}\);
+- Set Cover is solvable in \(2^{o(n)}(n+m)^{O(1)}\) time parameterized by universe size \(n\);
+- Unweighted Steiner Tree is solvable in \(2^{o(k)}(n+m)^{O(1)}\) time parameterized by the number of terminals \(k\);
+- Connected Vertex Cover is solvable in \(2^{o(k)}(n+m)^{O(1)}\) time parameterized by solution size \(k\);
+- Directed \(k\)-Path is solvable in \(2^{o(k)}(n+m)^{O(1)}\) time.
 
-The paper also distinguishes fixed-width SAT from unrestricted CNF-SAT. Proposition A.1 shows that an effective subexponential algorithm for unrestricted CNF-SAT would imply \(\mathrm{FPT}=\mathrm{W[1]}\).
+Thus an effective subexponential parameterized algorithm for any one of these four natural problems would yield such algorithms for all four and collapse W[1] to FPT; conversely, \(\mathrm{FPT}=\mathrm{W[1]}\) supplies all four algorithms.
+
+The algorithmic core is Theorem 1.2: under \(\mathrm{FPT}=\mathrm{W[1]}\), degree-\(k\) multilinear-monomial detection in a monotone arithmetic circuit \(C\) runs in
+
+\[
+2^{o(k)}\|C\|^{O(1)}.
+\]
+
+The proof combines color coding, parse-tree splitting, and a compressed Multicolored Clique instance. Section 3 proves the converse direction by reductions from Clique whose target parameter satisfies \(p\le h(r)\log n\).
+
+Section 4 also applies miniaturization. For each of the four problems,
+
+\[
+\operatorname{mini}(\Pi)\in\mathrm{FPT}
+\iff
+\mathrm{FPT}=\mathrm{W[1]}.
+\]
+
+This makes the gap between the \(\mathrm{FPT}=\mathrm{M[1]}\) consequence of the current fixed-width SAT speedups and the stronger \(\mathrm{FPT}=\mathrm{W[1]}\) collapse concrete in terms of natural subexponential parameterized algorithms. See [Complexity, Section 4.1](COMPLEXITY.md) for the detailed connection.
+
+For Min-Weight 3-SAT we retain the one-way Kundu et al. barrier: an effective \(2^{o(k)}\) algorithm would imply \(\mathrm{FPT}=\mathrm{W[1]}\). It is not one of the four equivalences in Koana–Kumabe Theorem 1.1.
+
+Unrestricted CNF-SAT remains different as well. Effective \(2^{o(n)}(n+m)^{O(1)}\) time is known to imply \(\mathrm{FPT}=\mathrm{W[1]}\), but Koana–Kumabe explicitly state that the converse is open.
+
+**Textual note.** In arXiv:2612.10657v1, the restatement of Theorem 1.2 in Section 2.1 displays \(2^{O(k)}\), while the abstract, the theorem in the introduction, the immediately following explanation, and the role of the theorem in Theorem 1.1 use \(2^{o(k)}\). This catalog follows the main theorem and intended use and records \(2^{o(k)}\).
+
 
 ## 5. Effect on this catalog
 
@@ -143,5 +171,11 @@ This source changes the catalog as follows.
 
 - Madhumita Kundu, Fahad Panolan, Saket Saurabh, and Meirav Zehavi, [*After ETH: Canonical Sparsification for Set Packing and Covering*](https://arxiv.org/abs/2612.10660), arXiv:2612.10660v1 [cs.DS], submitted 7 December 2026.
   - Theorem 5.4 / Section 5.2: Edge Dominating Set / Minimum Maximal Matching under the Quantitative \(d\)-SAT Assumption.
+
+- Tomohiro Koana and Soh Kumabe, [*On Problems Exactly as Hard as FPT = W[1]*](https://arxiv.org/abs/2612.10657), arXiv:2612.10657v1 [cs.CC], submitted 7 December 2026.
+  - Theorem 1.1: exact equivalence with subexponential Set Cover, Unweighted Steiner Tree, Connected Vertex Cover, and Directed \(k\)-Path.
+  - Theorem 1.2: multilinear-monomial detection under \(\mathrm{FPT}=\mathrm{W[1]}\).
+  - Section 3: logarithmic-parameter converse reductions.
+  - Section 4: miniaturization consequence and further examples.
 
 This page records the sources' claims and has not independently verified the complete proofs.

@@ -46,6 +46,7 @@
 | 固定 \(q,h\) の同問題；treedepth \(\le h\) への削除距離 \(k\) | Quantitative \(d\)-SAT | \(2^{O_{q,h}(k\log\log k/\sqrt{\log k})}n^{O_{q,h}(1)}\) | 決定的 |
 | Max Leaf Spanning Tree；葉の目標数 \(k\) | Counting \(d\)-SAT | \(2^{O(k(\log\log k)^3/\sqrt{\log k})}|I|^{O(1)}\) | 片側誤り乱択 |
 | Feedback Vertex Set；削除予算 \(k\) | Counting \(d\)-SAT | \(2^{O(k(\log\log k)^{3/19}/(\log k)^{1/38})}|I|^{O(1)}\) | 片側誤り乱択；完全な証明は companion paper に委ねる部分あり |
+| Edge Dominating Set / Minimum Maximal Matching；選択辺数の上限 \(k\) | Quantitative \(d\)-SAT | \(2^{O(k(\log\log k)^4/\sqrt{\log k})}|G|^{O(1)}\) | 決定的 |
 
 さらに，Split Vertex Deletion，\(\mathcal H\)-Vertex Deletion，MaxSAT Above Half，Directed Steiner Tree，Strongly Connected Steiner Subgraph，Maximum Leaf Out-Branching なども扱われている。完全な一覧は論文の Table 1 と Appendix D を参照する。
 
@@ -60,6 +61,48 @@ Theorem 1.1 と Section 5 は，Nemhauser–Trotter により高々 \(2k\) 頂�
 ### Cluster Editing
 
 線形頂点カーネルがあっても編集候補の頂点対は二乗個あるため，素直な符号化では変数数を \(O(k)\) にできない。Theorem 1.2 / Section 7 は，最小編集集合の各編集が元グラフのある誘導 \(P_3\) で唯一の編集対になることを利用し，編集対を3-Hitting Set型の対象として solution-preserving sparsification にかける。これは，本カタログで「単純な線形カーネル＋SAT」では出なかった結果の代表例である。
+
+### Edge Dominating Set と二部 \([0,1]\)-Vertex Cover 後悔
+
+Kundu–Panolan–Saurabh–Zehavi の第2の *After ETH* 論文 [*After ETH: Canonical Sparsification for Set Packing and Covering*](https://arxiv.org/abs/2612.10660) の Theorem 5.4 は，Quantitative \(d\)-SAT Assumption の下で，一般グラフの Edge Dominating Set（同値に Minimum Maximal Matching）を，辺予算 \(k\) に関して
+
+\[
+2^{O(k(\log\log k)^4/\sqrt{\log k})}|G|^{O(1)}
+\]
+
+時間で決定的に解く。論文の方法は packing sparsification と，指定した matching endpoint を保存する replacement argument を組み合わせる。したがって，[候補欄の一般グラフ EDS](CANDIDATES.ja.md#一般グラフのedge-dominating-set--直接カーネル符号化経路) は「問題自体が未解決」という記録ではなく，以前調べた二乗カーネル＋直接SAT符号化の経路が不十分だった、という記録に読み替える。
+
+さらに，これは本カタログ外で以前得ていた **全頂点の不確実費用区間が \([0,1]\) の二部グラフ Vertex Cover** の min-max regret にそのまま移る。二部グラフ \(G\) の vertex cover \(C\) に対し，このモデルでの worst-case regret は
+
+\[
+R(C)=\alpha(G[C])=|C|-\nu(G[C]),
+\]
+
+である。ここで \(\nu\) は最大マッチングサイズであり，最後の等号に二部性とKőnigの定理を使う。
+
+極大マッチング \(M\) の端点集合 \(C=V(M)\) は vertex cover で，\(M\) は \(G[C]\) の完全マッチングだから \(R(C)=|M|\)。逆に任意の vertex cover \(C\) について \(G[C]\) の最大マッチング \(M\) を取り，これを \(G\) の極大マッチングへ延長する。\(V\setminus C\) は独立なので，新しく加える各辺は \(C\) 内の未マッチ頂点を一つ消費し，高々 \(|C|-2\nu(G[C])\) 本しか追加されない。したがって得られる極大マッチングの大きさは
+
+\[
+\nu(G[C])+\bigl(|C|-2\nu(G[C])\bigr)
+=|C|-\nu(G[C])
+=R(C)
+\]
+
+以下である。よって最適値について
+
+\[
+\boxed{\min_C R(C)
+=\text{minimum maximal matching size}
+=\text{minimum edge dominating set size}.}
+\]
+
+したがって **regret \(\le k\)** 判定と **Edge Dominating Set \(\le k\)** 判定はパラメータを変えずに同値であり，Theorem 5.4 から，全区間 \([0,1]\) の二部グラフ Vertex Cover の regret \(\le k\) 判定も
+
+\[
+2^{O(k(\log\log k)^4/\sqrt{\log k})}|G|^{O(1)}
+\]
+
+時間で決定的に解ける。これは Theorem 5.4 自体の主張ではなく，既存の regret–Minimum Maximal Matching 同値性と組み合わせた**カタログ側の系**である。
 
 ### 連結性
 

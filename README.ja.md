@@ -1,6 +1,6 @@
 # SAT高速化から導かれるパラメータ化・厳密アルゴリズム
 
-[English](README.md) · [FPT](FPT.ja.md) · [厳密アルゴリズム](EXACT.ja.md) · [計算量理論](COMPLEXITY.ja.md) · [全体一覧](CATALOG.ja.md) · [候補・障害](CANDIDATES.ja.md) · [仮定と出典](ASSUMPTIONS.ja.md)
+[English](README.md) · [FPT](FPT.ja.md) · [After ETH・FPT](AFTER_ETH_FPT.ja.md) · [厳密アルゴリズム](EXACT.ja.md) · [計算量理論](COMPLEXITY.ja.md) · [全体一覧](CATALOG.ja.md) · [候補・障害](CANDIDATES.ja.md) · [仮定と出典](ASSUMPTIONS.ja.md)
 
 ## このカタログを作るに至った経緯
 
@@ -47,6 +47,8 @@ $$
 この文献は出典として追加し，カタログの定量的な依存先は移しません．Remark 9の明示的な時間は，元の変数数で測ったカタログの一般密度版の定量的上界ではなく，原稿には既存のプロファイルで使う多項式領域の保証も明記されていません．この出典注記で確認したのは主張の範囲と参照箇所であり，新旧の証明全体の検証や証明支援系による形式化ではありません．著者らはAI Statement（p.15）でChatGPT（Astra）の広範な支援も開示しています．
 
 ## 現在の内容
+
+12月10日の更新では，Kundu–Panolan–Saurabh–Xue–Zehavi の [*After ETH: Foundations of Subexponential Parameterized Algorithms*](https://arxiv.org/abs/2612.03668) を，パラメータ化アルゴリズム側の体系的な基準文献として追加しました．[専用の英日解説](AFTER_ETH_FPT.ja.md)では，Vertex Cover，固定ランク Hitting Set，Cluster Editing，coloring，連結性問題などの肯定的結果と，Connected Vertex Cover・Min-Weight 3-SAT に対する W[1] の壁を整理しています．Vertex Cover にはこの論文を一次資料として追加し，一般 d-Hitting Set・Cluster Editing・Tournament Feedback Vertex Set の候補記録は，「問題が未解決」という意味ではなく，「単純な直接符号化／カーネル代入の経路だけでは得られない」という記録に修正しました．本表の A/B 二種類の生成スキーマでは論文固有の対数指数をそのまま表せないため，それらの結果は専用ページに記録しています．個別アルゴリズム35項目・候補11項目という件数は変えていません．
 
 11月28日の更新では，[Mazor–Passによる初等的な別証明](#mazor-pass-gir)を経緯と出典一覧に加え，節数に関する正確な計数と，変数数に関するSAT判定を区別しました．既存のアルゴリズム35項目，候補11項目，それらが依存する固定版の仮定は維持しています．
 
@@ -115,6 +117,7 @@ $L$ は元の入力の符号長、$s$ は明記したパラメータまたはサ
 | `FPT.md`, `FPT.ja.md` | FPTアルゴリズムの一覧。 |
 | `EXACT.md`, `EXACT.ja.md` | 問題の版とサイズ尺度を明記した厳密アルゴリズムの一覧。 |
 | `COMPLEXITY.md`, `COMPLEXITY.ja.md` | 計算量理論への影響を扱う手書きの解説。英日の主張と出典の参照箇所をそろえて更新。 |
+| `AFTER_ETH_FPT.md`, `AFTER_ETH_FPT.ja.md` | Kunduらの *After ETH* を基準に，SAT高速化後の体系的なFPT結果・技法・転送限界を整理する英日解説． |
 | `docs/en/`, `docs/ja/` | 自動生成する各項目のページ。 |
 | `ASSUMPTIONS.md`, `ASSUMPTIONS.ja.md` | 仮定の定義と出典の版。 |
 | `CANDIDATES.md`, `CANDIDATES.ja.md` | 未完成の導出と具体的な障害。 |

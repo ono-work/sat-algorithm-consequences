@@ -88,9 +88,9 @@ Connected Dominating Set や Max Leaf Spanning Tree では、支配・連結性�
 ## 6．出典
 
 - Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, [*After ETH: Foundations of Subexponential Parameterized Algorithms*](https://arxiv.org/abs/2612.03668), arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026.
-  - Theorem 1.1 / Theorem 2.1 / Sections 5–6: Vertex Cover and (d)-Hitting Set.
+  - Theorem 1.1 and Sections 5–6: Vertex Cover and (d)-Hitting Set.
   - Theorem 1.2 / Section 7: Cluster Editing.
-  - Theorems 1.3–1.7 / Sections 8–10: coloring and connectivity applications.
+  - Theorems 1.3, 1.6, 1.7 and Sections 8–10: coloring and connectivity applications.
   - Table 1 and Appendix D: further applications.
   - Theorems 12.1 and 12.4: Connected Vertex Cover and Min-Weight 3-SAT barriers.
 

@@ -1,6 +1,6 @@
 # Parameterized and Exact Algorithms from Faster SAT
 
-[日本語](README.ja.md) · [FPT](FPT.md) · [Exact algorithms](EXACT.md) · [Complexity theory](COMPLEXITY.md) · [All entries](CATALOG.md) · [Candidates](CANDIDATES.md) · [Assumptions and sources](ASSUMPTIONS.md)
+[日本語](README.ja.md) · [FPT](FPT.md) · [After ETH FPT](AFTER_ETH_FPT.md) · [Exact algorithms](EXACT.md) · [Complexity theory](COMPLEXITY.md) · [All entries](CATALOG.md) · [Candidates](CANDIDATES.md) · [Assumptions and sources](ASSUMPTIONS.md)
 
 ## How this catalog began
 
@@ -47,6 +47,8 @@ for the bounded-occurrence instance. Lemma 10 gives $N\le3m$, so this also yield
 We register this source without migrating the catalog's quantitative dependencies. Remark 9's explicit rate is not the catalog's general-density quantitative bound in the original variable count, and the manuscript does not state the polynomial-space guarantee used by the existing profiles. This source note checks statement scopes and locations, not the complete new proof, the earlier proof, or a machine-checked formalization. The authors' AI Statement (p.15) discloses extensive ChatGPT (Astra) assistance.
 
 ## Current snapshot
+
+The December 10 update adds Kundu–Panolan–Saurabh–Xue–Zehavi, [*After ETH: Foundations of Subexponential Parameterized Algorithms*](https://arxiv.org/abs/2612.03668), as a systematic baseline reference for the parameterized-algorithm side. A [dedicated bilingual note](AFTER_ETH_FPT.md) records positive results for Vertex Cover, fixed-rank Hitting Set, Cluster Editing, coloring, and connectivity problems, together with the W[1] barriers for Connected Vertex Cover and Min-Weight 3-SAT. The Vertex Cover entry now cites this preprint directly. The general d-Hitting Set, Cluster Editing, and Tournament Feedback Vertex Set candidate notes now mean only that the naive direct encoding / kernel-substitution route fails; the preprint obtains subexponential parameterized algorithms by different techniques. Because the generated A/B schema cannot yet express the paper's distinct logarithmic exponents, those source results are recorded in the dedicated note. The counts remain 35 algorithm entries and 11 candidate/obstacle notes.
 
 The November 28 update adds the [Mazor–Pass elementary proof](#mazor-pass-gir) to the source history and register, distinguishing clause-based exact counting from variable-based SAT decision. The existing 35 algorithm entries, 11 candidates, and their pinned assumptions are unchanged.
 
@@ -115,6 +117,7 @@ Drafts can be published with their labels. A review label concerns this entry, n
 | `FPT.md`, `FPT.ja.md` | Generated parameterized-algorithm indexes. |
 | `EXACT.md`, `EXACT.ja.md` | Generated exact-algorithm indexes, with variants and size measures. |
 | `COMPLEXITY.md`, `COMPLEXITY.ja.md` | Hand-maintained companion notes on complexity-theoretic consequences, with matched statements and source locators. |
+| `AFTER_ETH_FPT.md`, `AFTER_ETH_FPT.ja.md` | Bilingual companion note on systematic post-ETH FPT results, techniques, and transfer barriers following Kundu et al. |
 | `docs/en/`, `docs/ja/` | Generated entry pages. |
 | `ASSUMPTIONS.md`, `ASSUMPTIONS.ja.md` | Generated assumption definitions and source versions. |
 | `CANDIDATES.md`, `CANDIDATES.ja.md` | Unfinished routes and concrete obstacles. |

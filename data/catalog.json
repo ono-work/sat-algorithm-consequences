@@ -285,7 +285,7 @@
         },
         {
           "source_id": "after-eth-fpt2026",
-          "locator": "Theorem 2.1 and Section 5; the preprint independently states the same quantitative Vertex Cover transfer using the 2k kernel and O(k) Boolean variables despite O(k^2) edge clauses."
+          "locator": "Theorem 1.1 and Section 5: the preprint gives the same quantitative Vertex Cover transfer, using the 2k kernel and O(k) Boolean variables although O(k^2) edge clauses may remain."
         }
       ],
       "en": {
@@ -537,7 +537,7 @@
         },
         {
           "source_id": "after-eth-fpt2026",
-          "locator": "Corollary 8.2 and Theorem 1.7; fixed-q (List) Coloring is subexponential parameterized by vertex-cover number, and more generally by deletion distance to fixed treedepth."
+          "locator": "Theorem 1.7 and Section 8: fixed-q Coloring and List q-Coloring are subexponential when parameterized by deletion distance to fixed treedepth; vertex-cover number is the h=1 case."
         }
       ],
       "en": {
@@ -2697,19 +2697,23 @@
         {
           "source_id": "rainbow2023",
           "locator": "Corollary 3, Section 7"
+        },
+        {
+          "source_id": "after-eth-fpt2026",
+          "locator": "Section 6: Tournament Feedback Vertex Set is handled through the fixed-rank Hitting Set framework, yielding a subexponential parameterized algorithm under the paper's SAT premises."
         }
       ],
       "en": {
-        "name": "Feedback Vertex Set in Tournaments",
+        "name": "Feedback Vertex Set in Tournaments — direct kernel route",
         "parameter": "Vertex-deletion budget k",
-        "obstacle": "The cited kernel has $k^{1+O(1)/\\sqrt{\\log k}}$ vertices. Its stated size guarantee is too large to yield a subexponential-in-k bound by direct substitution.",
-        "next_step": "Check for improved kernels or a different direct encoding. This is not a lower bound against a faster algorithm."
+        "obstacle": "The cited almost-linear kernel is too large for a direct substitution into the catalog's SAT profiles. This no longer means that a subexponential parameterized algorithm is unavailable: Kundu et al. (2026) derive one by reducing to fixed-rank Hitting Set and applying their new Hitting Set machinery.",
+        "next_step": "Retain this note only as a record of why the checked kernel-substitution route fails. See AFTER_ETH_FPT.md for the systematic source result; migrate the theorem into the main FPT index when custom quantitative profiles are supported."
       },
       "ja": {
-        "name": "Tournament Feedback Vertex Set",
+        "name": "Tournament Feedback Vertex Set — 直接カーネル経路",
         "parameter": "削除頂点数の上限 k",
-        "obstacle": "引用したカーネルは $k^{1+O(1)/\\sqrt{\\log k}}$ 頂点。このサイズ保証をそのまま代入してもkに関する劣指数上界は出ない。",
-        "next_step": "改良されたカーネルや別の直接符号化を調べる。高速アルゴリズムを否定する下界ではない。"
+        "obstacle": "引用したほぼ線形カーネルをそのままSAT上界へ代入する経路では、kに関する劣指数時間は得られない。ただし、問題自体に劣指数パラメータ化アルゴリズムがないという意味ではない。Kunduら（2026）は固定ランクHitting Setへの帰着と新しいHitting Set手法を使って、別経路で劣指数パラメータ化アルゴリズムを導いている。",
+        "next_step": "この記録は、確認したカーネル代入経路が失敗する理由だけを残す。体系的な出典結果はAFTER_ETH_FPT.ja.mdを参照し、A/B以外の定量的プロファイルを扱えるようになった段階でFPT本表へ移す。"
       },
       "track": "fpt"
     },
@@ -2720,7 +2724,7 @@
       "source_refs": [
         {
           "source_id": "after-eth-fpt2026",
-          "locator": "Theorem 1.1, Theorem 2.2, and Section 6: for every fixed d >= 2, deterministic and randomized 2^{o(k)} algorithms are obtained; under the quantitative SAT premise the stated rate is 2^{O_d(k (log log k)^2 / sqrt(log k))}|I|^{O(1)}."
+          "locator": "Theorem 1.1 and Section 6: for every fixed d >= 2, deterministic and randomized 2^{o(k)} algorithms are obtained; the quantitative deterministic rate is 2^{O_d(k (log log k)^2 / sqrt(log k))}|I|^{O(1)}."
         }
       ],
       "en": {

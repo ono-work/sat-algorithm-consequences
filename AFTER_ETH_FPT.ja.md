@@ -110,16 +110,44 @@ Theorem 1.3 / Section 9 は Small-Weight Cut&Count を用い，非連結な選�
 
 Theorem 1.6 は Feedback Vertex Set に対する片側誤り乱択の \(2^{o(k)}|I|^{O(1)}\) アルゴリズムを述べるが，完全な扱いの一部は companion paper に委ねられている。
 
-## 4．転送の限界
+## 4．転送の限界と \(\mathrm{FPT}=\mathrm{W[1]}\) の正確な境界
 
-このプレプリントは，固定幅SATの高速化がすべての問題の解サイズパラメータに一様な \(2^{o(k)}\) 改善を与えるわけではないことも具体的に示す。
+Kunduらの最初の *After ETH* 論文は，固定幅SATの高速化から多数の自然なFPT問題を \(2^{o(k)}\) に改善する一方，Connected Vertex Cover や Min-Weight 3-SAT では，そのような改善が \(\mathrm{FPT}=\mathrm{W[1]}\) を含意することを示しました。
 
-- **Connected Vertex Cover**：解サイズ \(k\) に関する決定的な effective \(2^{o(k)}|I|^{O(1)}\) アルゴリズムがあれば \(\mathrm{FPT}=\mathrm{W[1]}\)（Theorem 12.1）。
-- **Min-Weight 3-SAT**：真にする変数数の上限 \(k\) をパラメータとした決定的な effective \(2^{o(k)}|I|^{O(1)}\) アルゴリズムがあれば \(\mathrm{FPT}=\mathrm{W[1]}\)（Theorem 12.4）。
+その後，Koana–Kumabe の [*On Problems Exactly as Hard as FPT = W[1]*](https://arxiv.org/abs/2612.10657) は，Connected Vertex Cover について逆向きも示し，さらに3問題を加えて完全な同値にしました。Theorem 1.1 により，次は同値です。
 
-一方，これらも頂点数・変数数を尺度にすれば，固定幅SATの仮定から劣指数時間アルゴリズムが得られる。したがって，**入力サイズに関する劣指数化と，解サイズパラメータに関する劣指数化の間には依然として大きな壁がある**。
+- \(\mathrm{FPT}=\mathrm{W[1]}\)；
+- Set Cover が universe size \(n\) について \(2^{o(n)}(n+m)^{O(1)}\) 時間；
+- Unweighted Steiner Tree が terminal 数 \(k\) について \(2^{o(k)}(n+m)^{O(1)}\) 時間；
+- Connected Vertex Cover が解サイズ \(k\) について \(2^{o(k)}(n+m)^{O(1)}\) 時間；
+- Directed \(k\)-Path が \(k\) について \(2^{o(k)}(n+m)^{O(1)}\) 時間。
 
-また，固定幅SATと節幅が入力とともに増える unrestricted CNF-SAT は区別される。Proposition A.1 は，unrestricted CNF-SAT に effective subexponential algorithm があれば \(\mathrm{FPT}=\mathrm{W[1]}\) となることを示す。
+したがって，これら4問題のうち一つでも自然なパラメータについて effective \(2^{o(p)}\mathrm{poly}\) にできれば，残りも同様に高速化でき，しかも \(\mathrm{FPT}=\mathrm{W[1]}\) が従います。逆に \(\mathrm{FPT}=\mathrm{W[1]}\) なら全てにそのようなアルゴリズムが存在します。
+
+このアルゴリズム方向の核は Theorem 1.2 です。単調算術回路が次数 \(k\) のmultilinear monomialを含むかを，\(\mathrm{FPT}=\mathrm{W[1]}\) の下で
+
+\[
+2^{o(k)}\|C\|^{O(1)}
+\]
+
+時間で判定します。color coding，parse tree の分割，Multicolored Cliqueへの圧縮を組み合わせます。逆方向はSection 3で，Cliqueから各問題へ \(p\le h(r)\log n\) のパラメータを持つ帰着を作ることで得ます。
+
+Section 4ではminiaturizationも整理され，4問題それぞれについて
+
+\[
+\operatorname{mini}(\Pi)\in\mathrm{FPT}
+\iff
+\mathrm{FPT}=\mathrm{W[1]}
+\]
+
+が従います。この意味で，現在の固定幅SAT高速化から得られる \(\mathrm{FPT}=\mathrm{M[1]}\) と，さらに強い \(\mathrm{FPT}=\mathrm{W[1]}\) の間の差は，具体的な自然問題のsubexponential parameterized algorithmとして特徴づけられます。詳細は [計算量理論の第4.1節](COMPLEXITY.ja.md) にまとめています。
+
+一方，Min-Weight 3-SATについては，Kunduらの「effective \(2^{o(k)}\) なら \(\mathrm{FPT}=\mathrm{W[1]}\)」という片方向の障壁をここでは維持します。Koana–Kumabe のTheorem 1.1の4問題には含まれていません。
+
+また，固定幅SATと節幅が入力とともに増える unrestricted CNF-SAT は区別されます。effective \(2^{o(n)}(n+m)^{O(1)}\) なら \(\mathrm{FPT}=\mathrm{W[1]}\) という片方向は既知ですが，Koana–Kumabe は逆向きが未解決であると明記しています。
+
+**原稿上の注意。** arXiv:2612.10657v1 のSection 2.1でTheorem 1.2を再掲する箇所には \(2^{O(k)}\) とありますが，Abstract，IntroductionのTheorem 1.2，その直後の説明，およびTheorem 1.1の用途は \(2^{o(k)}\) です。本カタログでは主定理と証明の用途に合わせて \(2^{o(k)}\) と記録します。
+
 
 ## 5．本カタログへの反映
 
@@ -143,5 +171,11 @@ Theorem 1.6 は Feedback Vertex Set に対する片側誤り乱択の \(2^{o(k)}
 
 - Madhumita Kundu, Fahad Panolan, Saket Saurabh, and Meirav Zehavi, [*After ETH: Canonical Sparsification for Set Packing and Covering*](https://arxiv.org/abs/2612.10660), arXiv:2612.10660v1 [cs.DS], submitted 7 December 2026.
   - Theorem 5.4 / Section 5.2: Edge Dominating Set / Minimum Maximal Matching under the Quantitative \(d\)-SAT Assumption.
+
+- Tomohiro Koana and Soh Kumabe, [*On Problems Exactly as Hard as FPT = W[1]*](https://arxiv.org/abs/2612.10657), arXiv:2612.10657v1 [cs.CC], submitted 7 December 2026.
+  - Theorem 1.1: exact equivalence with subexponential Set Cover, Unweighted Steiner Tree, Connected Vertex Cover, and Directed \(k\)-Path.
+  - Theorem 1.2: multilinear-monomial detection under \(\mathrm{FPT}=\mathrm{W[1]}\).
+  - Section 3: logarithmic-parameter converse reductions.
+  - Section 4: miniaturization consequence and further examples.
 
 このページは論文の主張の整理であり，証明全体の独立検証ではない。

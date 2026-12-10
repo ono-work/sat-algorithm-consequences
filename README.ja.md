@@ -48,6 +48,8 @@ $$
 
 ## 現在の内容
 
+同じ12月10日の追記で，Cluster Editing の Theorem 1.2 の指数の転記を修正しました。正しくは分子が $k(\log\log(k+4))^{1/9}$ で，$k$ は $1/9$ 乗の外です。また，Kundu–Panolan–Saurabh–Zehavi の第2の *After ETH* 論文 [*Canonical Sparsification for Set Packing and Covering*](https://arxiv.org/abs/2612.10660) の Theorem 5.4 を追加しました。Quantitative $d$-SAT Assumption の下で，一般グラフの Edge Dominating Set / Minimum Maximal Matching を決定的 $2^{O(k(\log\log k)^4/\sqrt{\log k})}|G|^{O(1)}$ 時間で解きます。これにより一般 EDS の候補記録は「直接カーネル＋SAT経路の障害」として残しつつ，問題自体には別技法による劣指数アルゴリズムがあることを明記しました。さらに，二部グラフで全頂点の費用区間が $[0,1]$ の Vertex Cover min-max regret について，最適後悔値が Minimum Maximal Matching / Edge Dominating Set の最適値と一致することから，**regret $\le k$ 判定にも同じ $k$ と同じ時間上界がそのまま移る**ことを専用ページにカタログ側の系として記録しました。
+
 12月10日の更新では，Kundu–Panolan–Saurabh–Xue–Zehavi の [*After ETH: Foundations of Subexponential Parameterized Algorithms*](https://arxiv.org/abs/2612.03668) を，パラメータ化アルゴリズム側の体系的な基準文献として追加しました．[専用の英日解説](AFTER_ETH_FPT.ja.md)では，Vertex Cover，固定ランク Hitting Set，Cluster Editing，coloring，連結性問題などの肯定的結果と，Connected Vertex Cover・Min-Weight 3-SAT に対する W[1] の壁を整理しています．Vertex Cover にはこの論文を一次資料として追加し，一般 d-Hitting Set・Cluster Editing・Tournament Feedback Vertex Set の候補記録は，「問題が未解決」という意味ではなく，「単純な直接符号化／カーネル代入の経路だけでは得られない」という記録に修正しました．本表の A/B 二種類の生成スキーマでは論文固有の対数指数をそのまま表せないため，それらの結果は専用ページに記録しています．個別アルゴリズム35項目・候補11項目という件数は変えていません．
 
 11月28日の更新では，[Mazor–Passによる初等的な別証明](#mazor-pass-gir)を経緯と出典一覧に加え，節数に関する正確な計数と，変数数に関するSAT判定を区別しました．既存のアルゴリズム35項目，候補11項目，それらが依存する固定版の仮定は維持しています．

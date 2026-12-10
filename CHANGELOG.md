@@ -2,6 +2,16 @@
 
 ## 2026-12-10 — After ETH parameterized algorithms / After ETH後のパラメータ化アルゴリズム
 
+- Added Koana–Kumabe, *On Problems Exactly as Hard as FPT = W[1]* (arXiv:2612.10657v1), to the shared source register and the complexity/FPT companion notes.
+- Rewrote Complexity Section 4.1 around Theorem 1.1: FPT = W[1] is equivalent to effective subexponential algorithms for Set Cover by universe size, Unweighted Steiner Tree by terminal count, Connected Vertex Cover by solution size, and Directed k-Path by k.
+- Added the algorithmic direction via Theorem 1.2 (multilinear monomial detection under FPT = W[1]), the logarithmic-parameter converse reductions from Section 3, and the Section 4 miniaturization consequence. This upgrades the earlier Connected Vertex Cover one-way barrier to an exact equivalence and gives a concrete boundary beyond the current FPT = M[1] consequence.
+- Recorded the v1 textual inconsistency: the Section 2.1 restatement writes $2^{O(k)}$, while the abstract, introduction theorem, proof discussion, and main equivalence use $2^{o(k)}$; the catalog follows the latter.
+
+- Koana–Kumabe の *On Problems Exactly as Hard as FPT = W[1]*（arXiv:2612.10657v1）を共通の出典一覧と計算量／FPT解説に追加しました．
+- 計算量解説第4.1節をTheorem 1.1を中心に書き換え，FPT = W[1] が Set Cover（universe size），Unweighted Steiner Tree（terminal数），Connected Vertex Cover（解サイズ），Directed k-Path（k）の effective 劣指数時間とそれぞれ同値であることを記録しました．
+- Theorem 1.2 のmultilinear monomial detection，Section 3 の対数パラメータ帰着，Section 4 のminiaturizationによる同値も追加しました．これにより，以前のConnected Vertex Coverの片方向の障壁を完全同値へ強化し，現在のFPT = M[1]帰結のさらに先に残る境界を自然問題で表しました．
+- v1の本文上の不一致も記録しました．Section 2.1の再掲では $2^{O(k)}$ とありますが，Abstract，Introductionの定理，証明の説明，主定理の用途は $2^{o(k)}$ であり，カタログでは後者を採用します．
+
 - Corrected the Cluster Editing transcription from Theorem 1.2: the exponent is $O(k(\log\log(k+4))^{1/9}/(\log(k+2))^{1/18})$; the factor $k$ is outside the $1/9$ power.
 - Added Kundu–Panolan–Saurabh–Zehavi, *After ETH: Canonical Sparsification for Set Packing and Covering* (arXiv:2612.10660v1). Theorem 5.4 gives a deterministic $2^{O(k(\log\log k)^4/\sqrt{\log k})}|G|^{O(1)}$ algorithm for general Edge Dominating Set / Minimum Maximal Matching under the Quantitative $d$-SAT Assumption.
 - Updated the general-graph EDS candidate note to a route-specific obstacle: the previously checked quadratic-kernel/direct-SAT route remains insufficient, but the problem itself now has the above conditional subexponential parameterized algorithm by a different method.

@@ -2,6 +2,16 @@
 
 ## 2026-12-10 — After ETH parameterized algorithms / After ETH後のパラメータ化アルゴリズム
 
+- Corrected the Cluster Editing transcription from Theorem 1.2: the exponent is $O(k(\log\log(k+4))^{1/9}/(\log(k+2))^{1/18})$; the factor $k$ is outside the $1/9$ power.
+- Added Kundu–Panolan–Saurabh–Zehavi, *After ETH: Canonical Sparsification for Set Packing and Covering* (arXiv:2612.10660v1). Theorem 5.4 gives a deterministic $2^{O(k(\log\log k)^4/\sqrt{\log k})}|G|^{O(1)}$ algorithm for general Edge Dominating Set / Minimum Maximal Matching under the Quantitative $d$-SAT Assumption.
+- Updated the general-graph EDS candidate note to a route-specific obstacle: the previously checked quadratic-kernel/direct-SAT route remains insufficient, but the problem itself now has the above conditional subexponential parameterized algorithm by a different method.
+- Added the catalog-side corollary for bipartite Vertex Cover with all cost intervals $[0,1]$: $\min_C R(C)$ equals the minimum maximal matching size, hence the minimum edge dominating set size. Therefore regret $\le k$ has the same parameter $k$ and inherits the same deterministic conditional running time.
+
+- Cluster Editing の Theorem 1.2 の転記を修正しました。指数は $O(k(\log\log(k+4))^{1/9}/(\log(k+2))^{1/18})$ で，$k$ は $1/9$ 乗の外です。
+- Kundu–Panolan–Saurabh–Zehavi の *After ETH: Canonical Sparsification for Set Packing and Covering*（arXiv:2612.10660v1）を追加しました。Theorem 5.4 は Quantitative $d$-SAT Assumption の下で，一般グラフの Edge Dominating Set / Minimum Maximal Matching を決定的 $2^{O(k(\log\log k)^4/\sqrt{\log k})}|G|^{O(1)}$ 時間で解きます。
+- 一般グラフ EDS の候補記録は，以前確認した二乗カーネル＋直接SAT経路の障害として残しつつ，問題自体には上記の別技法による条件付き劣指数アルゴリズムがあることを明記しました。
+- 全区間 $[0,1]$ の二部グラフ Vertex Cover 後悔について，最適後悔値が Minimum Maximal Matching，したがって Minimum Edge Dominating Set と一致するカタログ側の系を追加しました。このため regret $\le k$ 判定はパラメータ $k$ を変えず，同じ決定的条件付き時間上界を継承します。
+
 - Added Kundu–Panolan–Saurabh–Xue–Zehavi, *After ETH: Foundations of Subexponential Parameterized Algorithms* (arXiv:2612.03668v1), as a systematic baseline source for parameterized consequences of faster fixed-width SAT.
 - Added matched bilingual companion notes, [AFTER_ETH_FPT.md](AFTER_ETH_FPT.md) and [AFTER_ETH_FPT.ja.md](AFTER_ETH_FPT.ja.md). They summarize the paper's SAT premises, representative results for Vertex Cover, fixed-rank Hitting Set, Cluster Editing, coloring, Max Leaf Spanning Tree, Feedback Vertex Set, and the Connected Vertex Cover / Min-Weight 3-SAT barriers.
 - Added the preprint to the shared source register and to the Vertex Cover source list. The generated catalog was regenerated with data date 2026-12-10.

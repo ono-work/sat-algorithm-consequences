@@ -46,6 +46,7 @@ The table below records representative preprint claims; each running time also h
 | same problems; distance \(k\) to treedepth \(\le h\), fixed \(q,h\) | Quantitative \(d\)-SAT | \(2^{O_{q,h}(k\log\log k/\sqrt{\log k})}n^{O_{q,h}(1)}\) | deterministic |
 | Max Leaf Spanning Tree; target \(k\) leaves | Counting \(d\)-SAT | \(2^{O(k(\log\log k)^3/\sqrt{\log k})}|I|^{O(1)}\) | one-sided randomized |
 | Feedback Vertex Set; deletion budget \(k\) | Counting \(d\)-SAT | \(2^{O(k(\log\log k)^{3/19}/(\log k)^{1/38})}|I|^{O(1)}\) | one-sided randomized; the full treatment is partly deferred to a companion paper |
+| Edge Dominating Set / Minimum Maximal Matching; edge budget \(k\) | Quantitative \(d\)-SAT | \(2^{O(k(\log\log k)^4/\sqrt{\log k})}|G|^{O(1)}\) | deterministic |
 
 The paper also treats Split Vertex Deletion, \(\mathcal H\)-Vertex Deletion, MaxSAT Above Half, Directed Steiner Tree, Strongly Connected Steiner Subgraph, Maximum Leaf Out-Branching, and further applications. See Table 1 and Appendix D of the preprint.
 
@@ -60,6 +61,48 @@ For general fixed \(d\ge2\), known element kernels do not simply give the \(O(k)
 ### Cluster Editing
 
 A linear-vertex kernel can still leave quadratically many candidate pairs to edit. Theorem 1.2 / Section 7 instead uses the fact that every edit in a minimum solution is the unique edited pair in some induced \(P_3\) of the original graph, making the edit set amenable to the solution-preserving sparsification developed for 3-Hitting Set. This is a representative result that is not obtained by the naive "linear kernel + SAT" template.
+
+### Edge Dominating Set and bipartite all-\([0,1]\) Vertex Cover regret
+
+The second *After ETH* paper by Kundu–Panolan–Saurabh–Zehavi, [*After ETH: Canonical Sparsification for Set Packing and Covering*](https://arxiv.org/abs/2612.10660), gives in Theorem 5.4 a deterministic algorithm for Edge Dominating Set (equivalently Minimum Maximal Matching) on general graphs under the Quantitative \(d\)-SAT Assumption. With edge budget \(k\), its running time is
+
+\[
+2^{O(k(\log\log k)^4/\sqrt{\log k})}|G|^{O(1)}.
+\]
+
+The method combines packing sparsification with a replacement argument that preserves prescribed matching endpoints. Accordingly, the [general-graph EDS candidate note](CANDIDATES.md#edge-dominating-set-on-general-graphs--direct-kernelencoding-route) now records only the failure of the previously checked quadratic-kernel/direct-SAT route, not the absence of a subexponential parameterized algorithm.
+
+This also transfers directly to the previously established min-max regret formulation of **Vertex Cover on bipartite graphs when every vertex-cost interval is \([0,1]\)**. For a vertex cover \(C\) of a bipartite graph \(G\), the worst-case regret is
+
+\[
+R(C)=\alpha(G[C])=|C|-\nu(G[C]),
+\]
+
+where \(\nu\) denotes maximum matching size; the last equality uses bipartiteness and Kőnig's theorem.
+
+If \(M\) is a maximal matching, its endpoint set \(C=V(M)\) is a vertex cover, and \(M\) is a perfect matching of \(G[C]\), so \(R(C)=|M|\). Conversely, for any vertex cover \(C\), take a maximum matching \(M\) of \(G[C]\) and extend it to a maximal matching of \(G\). Since \(V\setminus C\) is independent, each added edge consumes an unmatched vertex of \(C\), so at most \(|C|-2\nu(G[C])\) edges are added. The final maximal matching therefore has size at most
+
+\[
+\nu(G[C])+\bigl(|C|-2\nu(G[C])\bigr)
+=|C|-\nu(G[C])
+=R(C).
+\]
+
+Hence
+
+\[
+\boxed{\min_C R(C)
+=\text{minimum maximal matching size}
+=\text{minimum edge dominating set size}.}
+\]
+
+Thus the decision problems **regret \(\le k\)** and **Edge Dominating Set \(\le k\)** have exactly the same parameter \(k\), and Theorem 5.4 yields a deterministic
+
+\[
+2^{O(k(\log\log k)^4/\sqrt{\log k})}|G|^{O(1)}
+\]
+
+algorithm for bipartite all-\([0,1]\) interval-regret Vertex Cover. This regret consequence is a **catalog deduction**, not a statement of Theorem 5.4 itself.
 
 ### Connectivity
 

@@ -75,6 +75,13 @@ $$
 - Version: arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026
 - Locator: Abstract; Table 1; Sections 5–11 and Appendix D for the systematic FPT transfers; the abstract names Vertex Cover, fixed-d Hitting Set, Cluster Editing, Max Leaf Spanning Tree, the Feedback Vertex Set companion work, and the Connected Vertex Cover / Min-Weight 3-SAT barriers.
 
+## after-eth-packing2026
+
+[Madhumita Kundu, Fahad Panolan, Saket Saurabh, and Meirav Zehavi, After ETH: Canonical Sparsification for Set Packing and Covering](https://arxiv.org/abs/2612.10660)
+
+- Version: arXiv:2612.10660v1 [cs.DS], submitted 7 December 2026
+- Locator: Abstract; Theorem 5.4 and Section 5.2 for Edge Dominating Set / Minimum Maximal Matching. Under the Quantitative d-SAT Assumption, the stated deterministic edge-budget-k bound is 2^{O(k (log log k)^4 / sqrt(log k))}|G|^{O(1)}.
+
 ## bannach-demaine-gomez-hecher2026
 
 [Max Bannach, Erik D. Demaine, Timothy Gomez, and Markus Hecher, A Novel Reduction from #SAT to #2SAT Based on Symmetry: Simply Drop the Large Clauses](https://dbai.tuwien.ac.at/staff/hecher/easy_sharp2sat.pdf)

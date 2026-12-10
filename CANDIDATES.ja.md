@@ -2,7 +2,7 @@
 
 # 候補と未導出の項目
 
-データ更新日：2026-11-28
+データ更新日：2026-12-10
 
 > **条件付きカタログ。確認状態は各項目に明記しています。** 未確認の項目は草稿であり、AIによる監査と人による確認は区別して記録します。計算量は指定したSATの仮定に依存します。スキーマ検証と生成物の一致確認は機械的なチェックであり、数学的な証明検証や元の結果の正しさの認定ではありません。
 
@@ -30,7 +30,7 @@ ID: `edge-dominating-set-budget`
 
 - 2026-10-28 — Codex agent fpt_other_routes (`ai`): 2026-10-28 VC/EDS revision; reviewed payload SHA-256 47f78b888dd6413f7b8aec47bd37ea6051e40acf1f1a8403aef83e734014fcf7 (canonical JSON without review fields), METHODS.md SHA-256 bb914959f31c04d956ecd3b1a24952f469200a2d0b8b5b3bd554e60c17655750. Checked both languages, the cited kernel route and size substitution, the two-disjoint-edge and P4 examples, and the restriction to a failed route rather than an impossibility claim. Applied the auditor-recommended qualification of ordinary VC kernel guarantees. This audit assumes the pinned SAT statements and does not verify their proofs or constitute human review. / 英日、引用カーネルとサイズ代入、独立な2辺とP4の例、不可能性ではなく特定経路の限界であることを確認。監査提案に従いVCの保証に関する英日表現を限定。 固定されたSATの主張を仮定した導出のAI確認であり、元定理の証明検証や人間の確認ではない。
 
-## Cluster Editing
+## Cluster Editing — 直接カーネル／符号化経路
 
 ID: `cluster-editing-budget`
 
@@ -40,13 +40,14 @@ ID: `cluster-editing-budget`
 
 **パラメータ。** 編集辺数の上限 k
 
-**この方法での障害。** 線形頂点カーネルでも、自然な符号化で選ぶ頂点対は二乗個ある。この方法だけではBoolean変数O(k)を示せない。
+**この方法での障害。** 元の直接経路は依然として不十分である。線形頂点カーネルでも編集候補となる頂点対は二乗個あり、候補対ごとにBoolean変数を置く素直な符号化ではO(k)変数にならない。ただし、問題自体に劣指数パラメータ化アルゴリズムがないという意味ではない。Kunduら（2026）は、解保存型sparsificationとコンパクト符号化を使う別経路で、Quantitative d-SAT Assumptionの下の決定的劣指数時間アルゴリズムを与えている。
 
-**次に確認すること。** 十分小さい変数数の表現を調べる。カーネルの出力が重み付きかどうかも区別する。
+**次に確認すること。** 新論文の結果は体系的なFPT帰結として扱い、AFTER_ETH_FPT.ja.mdを参照する。この候補は、単純な「線形カーネル＋SAT」経路が失敗する理由の記録として残す。カタログのスキーマをA/B以外の上界にも拡張した際に、出典の定理をFPT本表へ移す。
 
 **出典。**
 
 - **`cluster-editing2010`** — [Yixin Cao and Jianer Chen, Cluster Editing: Kernelization based on Edge Cuts](https://arxiv.org/abs/1008.4250v3). 版：arXiv:1008.4250v3, 10 September 2010. 参照箇所：Abstract and kernel statement.
+- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). 版：arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. 参照箇所：Theorem 1.2 and Section 7: a different route gives a deterministic subexponential parameterized algorithm under the Quantitative d-SAT Assumption using solution-preserving sparsification and compact encoding..
 
 ## Tournament Feedback Vertex Set
 
@@ -66,23 +67,23 @@ ID: `tournament-fvs-budget`
 
 - **`rainbow2023`** — [Bessy, Bougeret, Thilikos, Wiederrecht, Kernelization for Graph Packing and Hitting Problems via Rainbow Matching](https://arxiv.org/html/2207.06874v4). 版：arXiv:2207.06874v4, 18 May 2023; full version. 参照箇所：Corollary 3, Section 7.
 
-## 一般のd-Hitting Set
+## 一般のd-Hitting Set — 要素ごとに1変数を置く直接経路
 
 ID: `general-d-hitting-set`
 
 区分：`fpt`
 
-主張の状態：`candidate`; 確認：`draft`
+主張の状態：`not-obtained-by-this-route`; 確認：`draft`
 
 **パラメータ。** 解サイズの上限 k、dは固定
 
-**この方法での障害。** 集合サイズの制限だけでは、出現回数有界の場合のO(k)変数という評価を使えない。この初版には十分な導出を掲載していない。
+**この方法での障害。** 集合サイズがd以下というだけでは台集合をO(k)要素にできず、元の「各要素に1変数」という直接符号化は依然として不十分である。一方、Kunduら（2026）は、解保存型sparsificationとbucket/addressによるコンパクト符号化を組み合わせ、別経路で一般の固定d-Hitting Setに対する劣指数パラメータ化アルゴリズムを得ている。
 
-**次に確認すること。** 現在の一次資料でカーネル結果を調べ、変数数と前処理コストを明示的に追う。
+**次に確認すること。** 出典の結果はAFTER_ETH_FPT.ja.mdを参照する。この記録は失敗した直接経路と成功したsparsification・hashing経路を区別するために残す。A/B以外の定量的プロファイルを本表が扱えるようになった段階でFPT本表へ移す。
 
 **出典。**
 
-この候補については、一次資料をまだ確認していません。
+- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). 版：arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. 参照箇所：Theorem 1.1, Theorem 2.2, and Section 6: for every fixed d >= 2, deterministic and randomized 2^{o(k)} algorithms are obtained; under the quantitative SAT premise the stated rate is 2^{O_d(k (log log k)^2 / sqrt(log k))}|I|^{O(1)}..
 
 ## 小さいmodulatorを使う固定q彩色の計数
 

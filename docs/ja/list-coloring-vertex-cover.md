@@ -2,7 +2,7 @@
 
 # 固定qのList Coloring
 
-データ更新日：2026-11-28
+データ更新日：2026-12-10
 
 > **条件付きカタログ。確認状態は各項目に明記しています。** 未確認の項目は草稿であり、AIによる監査と人による確認は区別して記録します。計算量は指定したSATの仮定に依存します。スキーマ検証と生成物の一致確認は機械的なチェックであり、数学的な証明検証や元の結果の正しさの認定ではありません。
 
@@ -78,6 +78,7 @@ $$
 ## 出典と参照箇所
 
 - **`coloring2013`** — [Bart M. P. Jansen and Stefan Kratsch, Data Reduction for Graph Coloring Problems](https://arxiv.org/pdf/1104.4229v2). 版：arXiv:1104.4229v2; Information and Computation 231 (2013). 参照箇所：Section 3.1, vertex-cover witness argument.
+- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). 版：arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. 参照箇所：Corollary 8.2 and Theorem 1.7; fixed-q (List) Coloring is subexponential parameterized by vertex-cover number, and more generally by deletion distance to fixed treedepth..
 
 ## 確認履歴
 

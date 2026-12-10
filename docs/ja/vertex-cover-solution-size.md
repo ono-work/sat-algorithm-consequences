@@ -2,7 +2,7 @@
 
 # Vertex Cover
 
-データ更新日：2026-11-28
+データ更新日：2026-12-10
 
 > **条件付きカタログ。確認状態は各項目に明記しています。** 未確認の項目は草稿であり、AIによる監査と人による確認は区別して記録します。計算量は指定したSATの仮定に依存します。スキーマ検証と生成物の一致確認は機械的なチェックであり、数学的な証明検証や元の結果の正しさの認定ではありません。
 
@@ -89,6 +89,7 @@ Nemhauser–Trotterのカーネル化を多項式時間で行う。自明なYES/
 
 - **`xiao2016`** — [Mingyu Xiao, On a generalization of Nemhauser and Trotter’s local optimization theorem](https://arxiv.org/html/1601.00164v1). 版：arXiv:1601.00164v1, 2 January 2016. 参照箇所：Theorem 1 and the following 2k-kernel discussion.
 - **`sinz2005`** — [Carsten Sinz, Towards an Optimal CNF Encoding of Boolean Cardinality Constraints](https://www.carstensinz.de/techreports/CardConstraints.pdf). 版：Author-hosted 14-page technical report accompanying the CP 2005 paper; accessed 28 October 2026. 参照箇所：Section 2, Definition 2, and Section 4: auxiliary-variable semantics and a linear-size parallel-counter encoding of a cardinality bound.
+- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). 版：arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. 参照箇所：Theorem 2.1 and Section 5; the preprint independently states the same quantitative Vertex Cover transfer using the 2k kernel and O(k) Boolean variables despite O(k^2) edge clauses..
 
 ## 確認履歴
 

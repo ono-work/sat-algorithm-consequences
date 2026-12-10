@@ -2,7 +2,7 @@
 
 # 仮定と出典の版
 
-データ更新日：2026-11-28
+データ更新日：2026-12-10
 
 > **条件付きカタログ。確認状態は各項目に明記しています。** 未確認の項目は草稿であり、AIによる監査と人による確認は区別して記録します。計算量は指定したSATの仮定に依存します。スキーマ検証と生成物の一致確認は機械的なチェックであり、数学的な証明検証や元の結果の正しさの認定ではありません。
 
@@ -67,6 +67,13 @@ $$
 - **`sat26-scope`** — [OpenAI, scope of the Lean formalization, lean/docs/378.md](https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/lean/docs/378.md). 版：Git commit 42907c9e999cc00d6abe7a50bfc1023250edd1b9. 参照箇所：Scope section.
 
 # 出典一覧
+
+## after-eth-fpt2026
+
+[Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668)
+
+- 版：arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026
+- 参照箇所：Abstract; Table 1; Sections 5–11 and Appendix D for the systematic FPT transfers; the abstract names Vertex Cover, fixed-d Hitting Set, Cluster Editing, Max Leaf Spanning Tree, the Feedback Vertex Set companion work, and the Connected Vertex Cover / Min-Weight 3-SAT barriers.
 
 ## bannach-demaine-gomez-hecher2026
 

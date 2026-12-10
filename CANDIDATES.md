@@ -2,7 +2,7 @@
 
 # Candidates and unresolved transfers
 
-Data date: 2026-11-28
+Data date: 2026-12-10
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 
@@ -30,7 +30,7 @@ Claim status: `not-obtained-by-this-route`; review: `ai-audited`
 
 - 2026-10-28 — Codex agent fpt_other_routes (`ai`): 2026-10-28 VC/EDS revision; reviewed payload SHA-256 47f78b888dd6413f7b8aec47bd37ea6051e40acf1f1a8403aef83e734014fcf7 (canonical JSON without review fields), METHODS.md SHA-256 bb914959f31c04d956ecd3b1a24952f469200a2d0b8b5b3bd554e60c17655750. Checked both languages, the cited kernel route and size substitution, the two-disjoint-edge and P4 examples, and the restriction to a failed route rather than an impossibility claim. Applied the auditor-recommended qualification of ordinary VC kernel guarantees. This audit assumes the pinned SAT statements and does not verify their proofs or constitute human review. / 英日、引用カーネルとサイズ代入、独立な2辺とP4の例、不可能性ではなく特定経路の限界であることを確認。監査提案に従いVCの保証に関する英日表現を限定。 固定されたSATの主張を仮定した導出のAI確認であり、元定理の証明検証や人間の確認ではない。
 
-## Cluster Editing
+## Cluster Editing — direct kernel/encoding route
 
 ID: `cluster-editing-budget`
 
@@ -40,13 +40,14 @@ Claim status: `not-obtained-by-this-route`; review: `draft`
 
 **Parameter.** Edge-edit budget k
 
-**Obstacle for this route.** A linear-vertex kernel still leaves quadratically many potential edge choices in the natural encoding. This route does not establish O(k) Boolean variables.
+**Obstacle for this route.** The original direct route remains insufficient: a linear-vertex kernel still leaves quadratically many potential edge edits, so one Boolean variable per candidate pair does not give O(k) variables. This is no longer a claim that the problem lacks a subexponential parameterized algorithm: Kundu et al. (2026) obtain one by a different route using solution-preserving sparsification and compact encodings.
 
-**Next step.** Investigate whether a representation with sufficiently few variables exists; distinguish weighted and unweighted kernel outputs.
+**Next step.** Treat the published/preprint result as a systematic FPT consequence; see AFTER_ETH_FPT.md. Keep this candidate only as a record of why the naive linear-kernel-plus-SAT encoding fails. If the catalog schema is extended beyond the A/B profiles, migrate the source theorem into the main FPT index.
 
 **Sources.**
 
 - **`cluster-editing2010`** — [Yixin Cao and Jianer Chen, Cluster Editing: Kernelization based on Edge Cuts](https://arxiv.org/abs/1008.4250v3). Version: arXiv:1008.4250v3, 10 September 2010. Locator: Abstract and kernel statement.
+- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). Version: arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. Locator: Theorem 1.2 and Section 7: a different route gives a deterministic subexponential parameterized algorithm under the Quantitative d-SAT Assumption using solution-preserving sparsification and compact encoding..
 
 ## Feedback Vertex Set in Tournaments
 
@@ -66,23 +67,23 @@ Claim status: `not-obtained-by-this-route`; review: `draft`
 
 - **`rainbow2023`** — [Bessy, Bougeret, Thilikos, Wiederrecht, Kernelization for Graph Packing and Hitting Problems via Rainbow Matching](https://arxiv.org/html/2207.06874v4). Version: arXiv:2207.06874v4, 18 May 2023; full version. Locator: Corollary 3, Section 7.
 
-## General d-Hitting Set
+## General d-Hitting Set — direct one-variable-per-element route
 
 ID: `general-d-hitting-set`
 
 Track: `fpt`
 
-Claim status: `candidate`; review: `draft`
+Claim status: `not-obtained-by-this-route`; review: `draft`
 
 **Parameter.** Solution budget k, fixed d
 
-**Obstacle for this route.** Bounded set size alone does not justify the O(k) variables used in the bounded-occurrence entry. No adequate complete route is supplied here.
+**Obstacle for this route.** Bounded set size alone still does not justify O(k) element variables, so the original direct encoding remains insufficient. Kundu et al. (2026) resolve the problem by a more sophisticated route: solution-preserving sparsification followed by compact bucket-and-address encodings.
 
-**Next step.** Locate and read current primary kernelization sources, then count variables and the preprocessing cost explicitly.
+**Next step.** See AFTER_ETH_FPT.md for the source result. Retain this record only to distinguish the failed direct route from the successful sparsification-and-hashing route; migrate it to the main FPT index when custom quantitative profiles are supported.
 
 **Sources.**
 
-No primary source has been confirmed for this candidate yet.
+- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). Version: arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. Locator: Theorem 1.1, Theorem 2.2, and Section 6: for every fixed d >= 2, deterministic and randomized 2^{o(k)} algorithms are obtained; under the quantitative SAT premise the stated rate is 2^{O_d(k (log log k)^2 / sqrt(log k))}|I|^{O(1)}..
 
 ## Counting fixed-q colorings with a small modulator
 

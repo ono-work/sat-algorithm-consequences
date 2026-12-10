@@ -2,7 +2,7 @@
 
 # Fixed-q List Coloring
 
-Data date: 2026-11-28
+Data date: 2026-12-10
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 
@@ -78,6 +78,7 @@ Not systematically surveyed
 ## Sources and exact locators
 
 - **`coloring2013`** — [Bart M. P. Jansen and Stefan Kratsch, Data Reduction for Graph Coloring Problems](https://arxiv.org/pdf/1104.4229v2). Version: arXiv:1104.4229v2; Information and Computation 231 (2013). Locator: Section 3.1, vertex-cover witness argument.
+- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). Version: arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. Locator: Corollary 8.2 and Theorem 1.7; fixed-q (List) Coloring is subexponential parameterized by vertex-cover number, and more generally by deletion distance to fixed treedepth..
 
 ## Review record
 

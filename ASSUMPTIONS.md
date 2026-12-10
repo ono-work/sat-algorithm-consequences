@@ -2,7 +2,7 @@
 
 # Assumptions and source versions
 
-Data date: 2026-11-28
+Data date: 2026-12-10
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 
@@ -67,6 +67,13 @@ $$
 - **`sat26-scope`** — [OpenAI, scope of the Lean formalization, lean/docs/378.md](https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/lean/docs/378.md). Version: Git commit 42907c9e999cc00d6abe7a50bfc1023250edd1b9. Locator: Scope section.
 
 # Source register
+
+## after-eth-fpt2026
+
+[Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668)
+
+- Version: arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026
+- Locator: Abstract; Table 1; Sections 5–11 and Appendix D for the systematic FPT transfers; the abstract names Vertex Cover, fixed-d Hitting Set, Cluster Editing, Max Leaf Spanning Tree, the Feedback Vertex Set companion work, and the Connected Vertex Cover / Min-Weight 3-SAT barriers.
 
 ## bannach-demaine-gomez-hecher2026
 

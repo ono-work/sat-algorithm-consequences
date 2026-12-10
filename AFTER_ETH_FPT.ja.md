@@ -35,13 +35,13 @@
 
 ## 3．代表的なFPT帰結
 
-下表は，プレプリントの代表的な結果を抜粋したもの。いずれも元入力長に関する多項式因子を伴う。
+下表は，2本の *After ETH* プレプリントから代表的な結果を抜粋したもの。いずれも元入力長に関する多項式因子を伴う。
 
 | 問題・パラメータ | 前提 | 主張された時間 | 乱択性 |
 | --- | --- | --- | --- |
 | Vertex Cover；解サイズ \(k\) | Quantitative \(d\)-SAT | \(2^{O(k\log\log k/\sqrt{\log k})}|I|^{O(1)}\) | 決定的 |
 | 固定 \(d\) の \(d\)-Hitting Set；解サイズ \(k\) | Quantitative \(d\)-SAT | \(2^{O_d(k(\log\log k)^2/\sqrt{\log k})}|I|^{O(1)}\) | 決定的；より簡単な乱択版もあり |
-| Cluster Editing；編集予算 \(k\) | Quantitative \(d\)-SAT | \(\displaystyle 2^{O((k\log\log(k+4))^{1/9}/(\log(k+2))^{1/18})}|I|^{O(1)}\) | 決定的 |
+| Cluster Editing；編集予算 \(k\) | Quantitative \(d\)-SAT | \(\displaystyle 2^{O(k(\log\log(k+4))^{1/9}/(\log(k+2))^{1/18})}|I|^{O(1)}\) | 決定的 |
 | 固定 \(q\) の \(q\)-Coloring / List \(q\)-Coloring；vertex cover number \(k\) | Quantitative \(d\)-SAT | \(2^{O_q(k\log\log k/\sqrt{\log k})}n^{O_q(1)}\) | 決定的 |
 | 固定 \(q,h\) の同問題；treedepth \(\le h\) への削除距離 \(k\) | Quantitative \(d\)-SAT | \(2^{O_{q,h}(k\log\log k/\sqrt{\log k})}n^{O_{q,h}(1)}\) | 決定的 |
 | Max Leaf Spanning Tree；葉の目標数 \(k\) | Counting \(d\)-SAT | \(2^{O(k(\log\log k)^3/\sqrt{\log k})}|I|^{O(1)}\) | 片側誤り乱択 |
@@ -140,5 +140,8 @@ Theorem 1.6 は Feedback Vertex Set に対する片側誤り乱択の \(2^{o(k)}
   - Theorem 1.7 / Section 8: \(q\)-Coloring and List \(q\)-Coloring.
   - Table 1 and Appendix D: further applications.
   - Theorems 12.1 and 12.4: Connected Vertex Cover and Min-Weight 3-SAT barriers.
+
+- Madhumita Kundu, Fahad Panolan, Saket Saurabh, and Meirav Zehavi, [*After ETH: Canonical Sparsification for Set Packing and Covering*](https://arxiv.org/abs/2612.10660), arXiv:2612.10660v1 [cs.DS], submitted 7 December 2026.
+  - Theorem 5.4 / Section 5.2: Edge Dominating Set / Minimum Maximal Matching under the Quantitative \(d\)-SAT Assumption.
 
 このページは論文の主張の整理であり，証明全体の独立検証ではない。

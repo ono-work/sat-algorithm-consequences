@@ -15,7 +15,7 @@
 | 指数時間仮説 | ETH・SETH・Gap-ETH・NSETHが成立しない。厳密計数は#ETHも反証する | 出典に明記された帰結：[SAT26, 第1.1.1–1.1.2節][sat26] |
 | パラメータ化計算量クラス | $\mathrm{FPT}=\mathrm{M}[1]$ | 既知のM階層の対応を適用。第2節 |
 | 具体的な完全問題 | 第3節のミニ化された判定問題がFPTになる | パラメータとpaddingを問題の定義に含める |
-| W階層 | ここでW[1]やW[2]との等号を得るわけではない | 困難性の帰着は維持される。ETHに基づく下界はその前提を失う |
+| W階層 | 現在の固定幅SAT高速化からW[1]=FPTは得ていない。一方，4つの自然問題の劣指数パラメータ化時間はW[1]=FPTと同値 | 第4.1節でKoana–KumabeのTheorem 1.1とminiaturizationを記録 |
 | 古典的計算量クラス | 掲載したSATの上界は、P対NPやNP対EXPを決着させない | 第5節で多項式のサイズ増大を説明 |
 | 回路計算量 | $\mathrm{E}^{\mathrm{NP}}\not\subseteq\mathrm{SIZE}(O(n))$ | Williamsの既存定理。元原稿のより強い主張は第6節で別に記載 |
 | XP | $\mathrm{FPT}\subsetneq\mathrm{XP}$ は無条件。一方、個々のXP上界には改善の余地がある | 第7節でクラス全体と小さい符号化からの移送を区別 |
@@ -106,16 +106,114 @@ $$
 また、$2^{O(\kappa)}L^{O(1)}$ から $2^{o(\kappa)}L^{O(1)}$ への高速化は、もともとFPTであったアルゴリズムの改善です。M[1]完全な再パラメータ化がFPTになることとは異なる帰結です。
 
 
-### 4.1．固定幅SAT高速化の先に残るW[1]の壁
+### 4.1．\(2^{o(k)}\) と \(\mathrm{FPT}=\mathrm{W[1]}\) がちょうど同値になる自然問題
 
-Kundu–Panolan–Saurabh–Xue–Zehavi の [*After ETH: Foundations of Subexponential Parameterized Algorithms*](https://arxiv.org/abs/2612.03668) は、この境界を具体的な問題で示しています。固定幅SATの劣指数時間化から、Vertex Cover、固定ランク Hitting Set、Cluster Editing、coloring、連結性問題などには \(2^{o(k)}|I|^{O(1)}\) 型の改善を導く一方、次の二つについては別の壁を示します。
+Koana–Kumabe の [*On Problems Exactly as Hard as FPT = W[1]*][kk26] は，前節までの「W[1]の壁」を片方向の障壁ではなく，**劣指数パラメータ化時間との完全な同値**として具体化します。Theorem 1.1 は，実効的な little-\(o\) を用いて，次の5条件が同値であることを示します。
 
-- **Connected Vertex Cover**：解サイズ \(k\) に関する決定的な effective \(2^{o(k)}|I|^{O(1)}\) アルゴリズムが存在すれば \(\mathrm{FPT}=\mathrm{W[1]}\)（Theorem 12.1）。
-- **Min-Weight 3-SAT**：真にする変数数の上限 \(k\) に関する決定的な effective \(2^{o(k)}|I|^{O(1)}\) アルゴリズムが存在すれば \(\mathrm{FPT}=\mathrm{W[1]}\)（Theorem 12.4）。
+\[
+\boxed{
+\begin{array}{c}
+\mathrm{FPT}=\mathrm{W[1]}\\[2mm]
+\Updownarrow\\
+\text{Set Cover が universe size }n\text{ について }2^{o(n)}(n+m)^{O(1)}\\
+\Updownarrow\\
+\text{Unweighted Steiner Tree が terminal 数 }k\text{ について }2^{o(k)}(n+m)^{O(1)}\\
+\Updownarrow\\
+\text{Connected Vertex Cover が解サイズ }k\text{ について }2^{o(k)}(n+m)^{O(1)}\\
+\Updownarrow\\
+\text{Directed }k\text{-Path が }k\text{ について }2^{o(k)}(n+m)^{O(1)} .
+\end{array}}
+\]
 
-この結果は、「固定幅SATが \(2^{o(n)}\) になったので、自然なFPT問題のパラメータ依存も一様に \(2^{o(k)}\) になる」という推論が成立しないことを具体化します。とくに、入力全体の頂点数・変数数に関する劣指数時間と、小さい解サイズ \(k\) に関する劣指数パラメータ依存性は区別する必要があります。これは \(\mathrm{FPT}\ne\mathrm{W[1]}\) を証明したものではなく、**そのようなアルゴリズム改善が既知の大きなクラス崩壊を含意する**という条件付きの障壁です。
+したがって，例えば Connected Vertex Cover について「\(2^{o(k)}\) なら \(\mathrm{FPT}=\mathrm{W[1]}\)」という以前の片方向の記述は，この論文により
 
-同論文はさらに、節幅が入力とともに増える unrestricted CNF-SAT に effective subexponential algorithm があれば \(\mathrm{FPT}=\mathrm{W[1]}\) となることを Proposition A.1 で示しています。したがって、今回の fixed-width SAT の高速化と unrestricted CNF-SAT の高速化の間にも、パラメータ化計算量の観点から大きな差があります。肯定的なFPT結果・技法・個別の障壁は [専用の解説](AFTER_ETH_FPT.ja.md) にまとめています。
+\[
+\boxed{
+\text{Connected Vertex Cover に effective }2^{o(k)}\mathrm{poly}
+\iff
+\mathrm{FPT}=\mathrm{W[1]}
+}
+\]
+
+へ強化されます。同じことが残る3問題にも成り立ちます。これは，現在の固定幅SAT高速化が直接与える \(\mathrm{FPT}=\mathrm{M[1]}\) と，さらに外側の \(\mathrm{FPT}=\mathrm{W[1]}\) の間の差を，具体的な自然問題のアルゴリズムとして表したものです。
+
+#### アルゴリズム方向：\(\mathrm{FPT}=\mathrm{W[1]}\) ならなぜ \(2^{o(k)}\) になるか
+
+Theorem 1.2 は，\(\mathrm{FPT}=\mathrm{W[1]}\) を仮定すると，単調算術回路 \(C\) が次数 \(k\) のmultilinear monomialを含むかを
+
+\[
+2^{o(k)}\|C\|^{O(1)}
+\]
+
+時間で判定できることを示します。証明では，color codingで変数を \(2rk\) 個のラベルへ圧縮し，対象のparse treeを \(O(r)\) 個の連結部分へ分け，各部分に含まれる変数数を \(O(k/r)\) に抑えます。これらの部分の整合的な組合せを Multicolored Clique として表し，\(\mathrm{FPT}=\mathrm{W[1]}\) によるFPTアルゴリズムを適用します。\(r=r(k)\to\infty\) を十分ゆっくり選ぶことで，全体を \(2^{o(k)}\|C\|^{O(1)}\) にします。4問題の上界は，既知の多項式回路構成にこの定理を適用して得られます。
+
+原稿のSection 2.1でTheorem 1.2を再掲する箇所には \(2^{O(k)}\) と書かれていますが，Abstract，IntroductionのTheorem 1.2，その直後の説明，および論文全体の主定理は \(2^{o(k)}\) を主張しています。本カタログでは主定理・証明の用途に合わせて \(2^{o(k)}\) と記録します。
+
+#### 逆方向：対数個のビットでパラメータを作る帰着
+
+Section 3 の逆向きは，本カタログで既に使ってきた「対数で正規化したパラメータ」と同じ原理です。Clique のパラメータを \(r\)，元グラフの頂点数を \(n\) とすると，各対象問題へ
+
+\[
+p \le h(r)\log n
+\]
+
+となる帰着を作ります。対象問題に effective \(2^{o(p)}N^{O(1)}\) アルゴリズムがあれば，
+
+\[
+2^{o(h(r)\log n)}N^{O(1)}
+=
+f(r)n^{O(1)}
+\]
+
+へ吸収でき，Clique がFPTになります。したがって \(\mathrm{FPT}=\mathrm{W[1]}\) です。Set Cover，Unweighted Steiner Tree，Connected Vertex Cover には既知の帰着を使い，Directed \(k\)-Path には論文が直接帰着を与えます。後者では出力パス長 \(K\le 20r^2\log n\) と評価されています。
+
+#### miniaturizationとの対応
+
+Section 4 はさらに，パラメータ \(p\) の問題のminiaturizationを
+
+\[
+\kappa=\left\lceil\frac{p}{\log M}\right\rceil
+\]
+
+（単項padding \(M\) を含む）で定義し，miniaturization theoremを使って
+
+\[
+\Pi\text{ が }2^{o(p)}\mathrm{poly}\text{ 時間}
+\iff
+\operatorname{mini}(\Pi)\in\mathrm{FPT}
+\]
+
+を適用します。Theorem 1.1と合わせると，上の4問題のminiaturizationはすべて
+
+\[
+\boxed{
+\operatorname{mini}(\Pi)\in\mathrm{FPT}
+\iff
+\mathrm{FPT}=\mathrm{W[1]}
+}
+\]
+
+を満たします。これは，第2–3節で扱った \(\mathrm{M[1]}\) とmini-SATの関係に対し，**W[1]側の境界を自然問題で表す対応物**と見ることができます。
+
+論文はさらに候補として，disjoint union of at most two cliques へのvertex deletion distanceでパラメータ化した Coloring と，rankでパラメータ化した Binary Matroid Girth も同様の例として挙げています。
+
+#### このカタログにとっての意味
+
+現在仮定している固定幅SATの高速化からは
+
+\[
+\mathrm{FPT}=\mathrm{M[1]}
+\]
+
+を得ますが，そこから \(\mathrm{FPT}=\mathrm{W[1]}\) は導いていません。Koana–Kumabeの結果により，この残る差は「抽象的なクラスの差」だけでなく，
+
+> Set Cover / Unweighted Steiner Tree / Connected Vertex Cover / Directed \(k\)-Path のどれか一つを，自然なパラメータについて effective \(2^{o(p)}\mathrm{poly}\) にできるか
+
+という具体的なアルゴリズム問題として特徴づけられます。
+
+一方，[Kunduらの *After ETH*](AFTER_ETH_FPT.ja.md) は，Vertex Cover，固定ランク Hitting Set，Cluster Editing，Edge Dominating Setなど，この壁の手前で実際に \(2^{o(k)}\) へ改善できる問題を多数与えています。したがって，両論文を並べると，**固定幅SAT高速化から実際に崩れる領域と，W[1]の崩壊そのものと同値になる領域の境界**がかなり明瞭になります。
+
+なお，unrestricted CNF-SAT に effective \(2^{o(n)}(n+m)^{O(1)}\) アルゴリズムがあれば \(\mathrm{FPT}=\mathrm{W[1]}\) となる片方向の古典的結果は引き続き有効ですが，Koana–Kumabeはその逆向きは未解決であると明記しています。したがって unrestricted CNF-SAT は，今回の4問題とは違って，現時点では「exactly as hard」とは分かっていません。
 
 
 ## 5．NPとEXPの分離が示されたとは言えない理由
@@ -743,3 +841,5 @@ $$
 [mz25]: https://arxiv.org/abs/2411.02585v2
 [pap94]: https://books.google.com/books/about/Computational_Complexity.html?id=JogZAQAAIAAJ
 [knw25-pdf]: https://pure.mpg.de/rest/items/item_3681543_2/component/file_3681544/content
+
+[kk26]: https://arxiv.org/abs/2612.10657

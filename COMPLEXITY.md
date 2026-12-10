@@ -1,8 +1,8 @@
 # Complexity-Theoretic Consequences
 
-[日本語](COMPLEXITY.ja.md) · [Home](README.md) · [FPT](FPT.md) · [Exact algorithms](EXACT.md) · [Assumptions and sources](ASSUMPTIONS.md)
+[日本語](COMPLEXITY.ja.md) · [Home](README.md) · [FPT](FPT.md) · [After ETH FPT](AFTER_ETH_FPT.md) · [Exact algorithms](EXACT.md) · [Assumptions and sources](ASSUMPTIONS.md)
 
-Updated: 2026-11-27. **Overall status: draft.** Codex carried out most research, derivation, and writing. Section-specific reviews are recorded in Section 10; no human verification is recorded. Algorithmic upper bounds and conjectural lower bounds use separately stated premises. Unconditional class facts, conditional deductions, and existing conjectures are distinguished explicitly. Source attribution and mechanical checks do not certify the underlying theorem or these deductions. Inclusion is not a novelty claim.
+Updated: 2026-12-10. **Overall status: draft.** Codex carried out most research, derivation, and writing. Section-specific reviews are recorded in Section 10; no human verification is recorded. Algorithmic upper bounds and conjectural lower bounds use separately stated premises. Unconditional class facts, conditional deductions, and existing conjectures are distinguished explicitly. Source attribution and mechanical checks do not certify the underlying theorem or these deductions. Inclusion is not a novelty claim.
 
 ## 1. Scope and main consequences
 

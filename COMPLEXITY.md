@@ -106,84 +106,77 @@ Separately, [Marx, Theorem 1.5][marx10] states that an $f(r)n^{o(r)}$ algorithm 
 Finally, a speedup from $2^{O(\kappa)}L^{O(1)}$ to $2^{o(\kappa)}L^{O(1)}$ improves an algorithm already in FPT. It is a different conclusion from making the M[1]-complete reparameterizations FPT.
 
 
-### 4.1. Natural problems whose \(2^{o(k)}\) algorithms are exactly equivalent to \(\mathrm{FPT}=\mathrm{W[1]}\)
+<a id="w1-exact-subexp"></a>
 
-Koana and Kumabe, [*On Problems Exactly as Hard as FPT = W[1]*][kk26], turn the preceding W[1] barrier from a one-way implication into an **exact equivalence with subexponential parameterized time**. Their Theorem 1.1 proves the equivalence of the following five statements, using an effective little-\(o\):
+### 4.1. Natural problems whose $2^{o(k)}$ algorithms are exactly equivalent to $\mathrm{FPT}=\mathrm{W[1]}$
 
-\[
-\boxed{
-\begin{array}{c}
-\mathrm{FPT}=\mathrm{W[1]}\\[2mm]
-\Updownarrow\\
-\text{Set Cover is }2^{o(n)}(n+m)^{O(1)}\text{ by universe size }n\\
-\Updownarrow\\
-\text{Unweighted Steiner Tree is }2^{o(k)}(n+m)^{O(1)}\text{ by terminal count }k\\
-\Updownarrow\\
-\text{Connected Vertex Cover is }2^{o(k)}(n+m)^{O(1)}\text{ by solution size }k\\
-\Updownarrow\\
-\text{Directed }k\text{-Path is }2^{o(k)}(n+m)^{O(1)} .
-\end{array}}
-\]
+Koana and Kumabe, [*On Problems Exactly as Hard as FPT = W[1]*][kk26], turn the preceding W[1] barrier from a one-way implication into an **exact equivalence with subexponential parameterized time**. Their Theorem 1.1 proves the equivalence of the following five statements, using an effective little-$o$:
+
+- $\mathrm{FPT}=\mathrm{W[1]}$.
+- Set Cover is solvable in $2^{o(n)}(n+m)^{O(1)}$ time parameterized by universe size $n$.
+- Unweighted Steiner Tree is solvable in $2^{o(k)}(n+m)^{O(1)}$ time parameterized by the number of terminals $k$.
+- Connected Vertex Cover is solvable in $2^{o(k)}(n+m)^{O(1)}$ time parameterized by solution size $k$.
+- Directed $k$-Path is solvable in $2^{o(k)}(n+m)^{O(1)}$ time.
 
 Thus the earlier one-way statement for Connected Vertex Cover can now be strengthened to
 
-\[
-\boxed{
+$$
 \text{effective }2^{o(k)}\mathrm{poly}\text{ for Connected Vertex Cover}
 \iff
 \mathrm{FPT}=\mathrm{W[1]}
-}
-\]
+$$
 
-and the same equivalence holds for the other three problems with their stated parameters. This gives a concrete algorithmic interpretation of the gap between the \(\mathrm{FPT}=\mathrm{M[1]}\) consequence supplied by the present fixed-width SAT speedups and the stronger collapse \(\mathrm{FPT}=\mathrm{W[1]}\).
+and the same equivalence holds for the other three problems with their stated parameters. This gives a concrete algorithmic interpretation of the gap between the $\mathrm{FPT}=\mathrm{M[1]}$ consequence supplied by the present fixed-width SAT speedups and the stronger collapse $\mathrm{FPT}=\mathrm{W[1]}$.
 
-#### Algorithmic direction: why \(\mathrm{FPT}=\mathrm{W[1]}\) yields \(2^{o(k)}\)
+#### Algorithmic direction: why $\mathrm{FPT}=\mathrm{W[1]}$ yields $2^{o(k)}$
 
-Theorem 1.2 states that, assuming \(\mathrm{FPT}=\mathrm{W[1]}\), one can decide whether a monotone arithmetic circuit \(C\) contains a multilinear monomial of degree \(k\) in time
+Theorem 1.2 states that, assuming $\mathrm{FPT}=\mathrm{W[1]}$, one can decide whether a monotone arithmetic circuit $C$ contains a multilinear monomial of degree $k$ in time
 
-\[
-2^{o(k)}\|C\|^{O(1)}.
-\]
+$$
+2^{o(k)}\lVert C\rVert^{O(1)}.
+$$
 
-The proof hashes variables to \(2rk\) labels by color coding, splits a relevant parse tree into \(O(r)\) connected pieces containing \(O(k/r)\) variables each, and represents compatible choices of pieces by Multicolored Clique. The FPT algorithm supplied by \(\mathrm{FPT}=\mathrm{W[1]}\) is then applied with \(r=r(k)\to\infty\) sufficiently slowly, giving the subexponential dependence. Polynomial-size circuit constructions for the four problems yield the positive direction of Theorem 1.1.
+The proof hashes variables to $2rk$ labels by color coding, splits a relevant parse tree into $O(r)$ connected pieces containing $O(k/r)$ variables each, and represents compatible choices of pieces by Multicolored Clique. The FPT algorithm supplied by $\mathrm{FPT}=\mathrm{W[1]}$ is then applied with $r=r(k)\to\infty$ sufficiently slowly, giving the subexponential dependence. Polynomial-size circuit constructions for the four problems yield the positive direction of Theorem 1.1.
 
-There is a textual inconsistency in v1: the restatement of Theorem 1.2 in Section 2.1 displays \(2^{O(k)}\), while the abstract, the theorem in the introduction, the subsequent explanation, and the main equivalence use \(2^{o(k)}\). This catalog follows the main theorem and its intended use and records \(2^{o(k)}\).
+There is a textual inconsistency in v1: the restatement of Theorem 1.2 in Section 2.1 displays $2^{O(k)}$, while the abstract, the theorem in the introduction, the subsequent explanation, and the main equivalence use $2^{o(k)}$. This catalog follows the main theorem and its intended use and records $2^{o(k)}$.
 
 #### Converse direction: logarithmic parameter blowup
 
-Section 3 uses exactly the kind of logarithmically normalized parameter that appears elsewhere in this catalog. From Clique with clique size \(r\) on an \(n\)-vertex graph, the reductions produce parameter
+Section 3 uses exactly the kind of logarithmically normalized parameter that appears elsewhere in this catalog. From Clique with clique size $r$ on an $n$-vertex graph, the reductions produce parameter
 
-\[
+$$
 p\le h(r)\log n.
-\]
+$$
 
-An effective \(2^{o(p)}N^{O(1)}\) algorithm for the target problem then becomes \(f(r)n^{O(1)}\), making Clique fixed-parameter tractable and hence giving \(\mathrm{FPT}=\mathrm{W[1]}\). Known reductions are used for Set Cover, Unweighted Steiner Tree, and Connected Vertex Cover; the paper gives a direct reduction for Directed \(k\)-Path. For the latter, the resulting path length satisfies \(K\le 20r^2\log n\).
+An effective $2^{o(p)}N^{O(1)}$ algorithm for the target problem then becomes $f(r)n^{O(1)}$, making Clique fixed-parameter tractable and hence giving $\mathrm{FPT}=\mathrm{W[1]}$. Known reductions are used for Set Cover, Unweighted Steiner Tree, and Connected Vertex Cover; the paper gives a direct reduction for Directed $k$-Path. For the latter, the resulting path length satisfies
+
+$$
+K\le 20r^2\log n.
+$$
 
 #### Miniaturization
 
-Section 4 applies the miniaturization theorem. For a problem with parameter \(p\), unary padding \(M\), and miniaturized parameter
+Section 4 applies the miniaturization theorem. For a problem with parameter $p$, unary padding $M$, and miniaturized parameter
 
-\[
+$$
 \kappa=\left\lceil\frac{p}{\log M}\right\rceil,
-\]
+$$
 
 one has
 
-\[
+$$
 \Pi\text{ in }2^{o(p)}\mathrm{poly}
 \iff
 \operatorname{mini}(\Pi)\in\mathrm{FPT}.
-\]
+$$
 
 Combining this with Theorem 1.1 shows that the miniaturization of each of the four problems satisfies
 
-\[
-\boxed{
+$$
 \operatorname{mini}(\Pi)\in\mathrm{FPT}
 \iff
 \mathrm{FPT}=\mathrm{W[1]}.
-}
-\]
+$$
 
 This is a natural W[1]-side counterpart to the M[1]/mini-SAT discussion in Sections 2–3.
 
@@ -193,15 +186,15 @@ The paper also lists two further examples of this phenomenon: Coloring parameter
 
 The fixed-width SAT algorithms assumed here imply
 
-\[
+$$
 \mathrm{FPT}=\mathrm{M[1]},
-\]
+$$
 
-but do not establish \(\mathrm{FPT}=\mathrm{W[1]}\). Koana–Kumabe make the remaining gap concrete: crossing it is equivalent to obtaining an effective subexponential parameterized algorithm for any one of Set Cover, Unweighted Steiner Tree, Connected Vertex Cover, or Directed \(k\)-Path with the parameters above.
+but do not establish $\mathrm{FPT}=\mathrm{W[1]}$. Koana–Kumabe make the remaining gap concrete: crossing it is equivalent to obtaining an effective subexponential parameterized algorithm for any one of Set Cover, Unweighted Steiner Tree, Connected Vertex Cover, or Directed $k$-Path with the parameters above.
 
 In contrast, the [Kundu et al. *After ETH* note](AFTER_ETH_FPT.md) records many problems that do become subexponential before reaching that wall, including Vertex Cover, fixed-rank Hitting Set, Cluster Editing, and Edge Dominating Set. Taken together, the two lines of work sharply separate the region already affected by faster fixed-width SAT from a region whose subexponential parameterized algorithms are exactly as strong as collapsing W[1] to FPT.
 
-A classical one-way result still says that effective \(2^{o(n)}(n+m)^{O(1)}\) time for unrestricted CNF-SAT would imply \(\mathrm{FPT}=\mathrm{W[1]}\). Koana–Kumabe explicitly note that the converse remains open, so unrestricted CNF-SAT is not currently known to be "exactly as hard" in the same sense as the four problems above.
+A classical one-way result still says that effective $2^{o(n)}(n+m)^{O(1)}$ time for unrestricted CNF-SAT would imply $\mathrm{FPT}=\mathrm{W[1]}$. Koana–Kumabe explicitly note that the converse remains open, so unrestricted CNF-SAT is not currently known to be "exactly as hard" in the same sense as the four problems above.
 
 
 ## 5. Why this does not establish NP versus EXP

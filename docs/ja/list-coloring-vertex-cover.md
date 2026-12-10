@@ -78,7 +78,7 @@ $$
 ## 出典と参照箇所
 
 - **`coloring2013`** — [Bart M. P. Jansen and Stefan Kratsch, Data Reduction for Graph Coloring Problems](https://arxiv.org/pdf/1104.4229v2). 版：arXiv:1104.4229v2; Information and Computation 231 (2013). 参照箇所：Section 3.1, vertex-cover witness argument.
-- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). 版：arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. 参照箇所：Corollary 8.2 and Theorem 1.7; fixed-q (List) Coloring is subexponential parameterized by vertex-cover number, and more generally by deletion distance to fixed treedepth..
+- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). 版：arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. 参照箇所：Theorem 1.7 and Section 8: fixed-q Coloring and List q-Coloring are subexponential when parameterized by deletion distance to fixed treedepth; vertex-cover number is the h=1 case..
 
 ## 確認履歴
 

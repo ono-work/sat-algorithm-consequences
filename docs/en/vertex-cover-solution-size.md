@@ -89,7 +89,7 @@ Not systematically surveyed
 
 - **`xiao2016`** — [Mingyu Xiao, On a generalization of Nemhauser and Trotter’s local optimization theorem](https://arxiv.org/html/1601.00164v1). Version: arXiv:1601.00164v1, 2 January 2016. Locator: Theorem 1 and the following 2k-kernel discussion.
 - **`sinz2005`** — [Carsten Sinz, Towards an Optimal CNF Encoding of Boolean Cardinality Constraints](https://www.carstensinz.de/techreports/CardConstraints.pdf). Version: Author-hosted 14-page technical report accompanying the CP 2005 paper; accessed 28 October 2026. Locator: Section 2, Definition 2, and Section 4: auxiliary-variable semantics and a linear-size parallel-counter encoding of a cardinality bound.
-- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). Version: arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. Locator: Theorem 2.1 and Section 5; the preprint independently states the same quantitative Vertex Cover transfer using the 2k kernel and O(k) Boolean variables despite O(k^2) edge clauses..
+- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). Version: arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. Locator: Theorem 1.1 and Section 5: the preprint gives the same quantitative Vertex Cover transfer, using the 2k kernel and O(k) Boolean variables although O(k^2) edge clauses may remain..
 
 ## Review record
 

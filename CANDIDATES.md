@@ -49,7 +49,7 @@ Claim status: `not-obtained-by-this-route`; review: `draft`
 - **`cluster-editing2010`** — [Yixin Cao and Jianer Chen, Cluster Editing: Kernelization based on Edge Cuts](https://arxiv.org/abs/1008.4250v3). Version: arXiv:1008.4250v3, 10 September 2010. Locator: Abstract and kernel statement.
 - **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). Version: arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. Locator: Theorem 1.2 and Section 7: a different route gives a deterministic subexponential parameterized algorithm under the Quantitative d-SAT Assumption using solution-preserving sparsification and compact encoding..
 
-## Feedback Vertex Set in Tournaments
+## Feedback Vertex Set in Tournaments — direct kernel route
 
 ID: `tournament-fvs-budget`
 
@@ -59,13 +59,14 @@ Claim status: `not-obtained-by-this-route`; review: `draft`
 
 **Parameter.** Vertex-deletion budget k
 
-**Obstacle for this route.** The cited kernel has $k^{1+O(1)/\sqrt{\log k}}$ vertices. Its stated size guarantee is too large to yield a subexponential-in-k bound by direct substitution.
+**Obstacle for this route.** The cited almost-linear kernel is too large for a direct substitution into the catalog's SAT profiles. This no longer means that a subexponential parameterized algorithm is unavailable: Kundu et al. (2026) derive one by reducing to fixed-rank Hitting Set and applying their new Hitting Set machinery.
 
-**Next step.** Check for improved kernels or a different direct encoding. This is not a lower bound against a faster algorithm.
+**Next step.** Retain this note only as a record of why the checked kernel-substitution route fails. See AFTER_ETH_FPT.md for the systematic source result; migrate the theorem into the main FPT index when custom quantitative profiles are supported.
 
 **Sources.**
 
 - **`rainbow2023`** — [Bessy, Bougeret, Thilikos, Wiederrecht, Kernelization for Graph Packing and Hitting Problems via Rainbow Matching](https://arxiv.org/html/2207.06874v4). Version: arXiv:2207.06874v4, 18 May 2023; full version. Locator: Corollary 3, Section 7.
+- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). Version: arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. Locator: Section 6: Tournament Feedback Vertex Set is handled through the fixed-rank Hitting Set framework, yielding a subexponential parameterized algorithm under the paper's SAT premises..
 
 ## General d-Hitting Set — direct one-variable-per-element route
 
@@ -83,7 +84,7 @@ Claim status: `not-obtained-by-this-route`; review: `draft`
 
 **Sources.**
 
-- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). Version: arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. Locator: Theorem 1.1, Theorem 2.2, and Section 6: for every fixed d >= 2, deterministic and randomized 2^{o(k)} algorithms are obtained; under the quantitative SAT premise the stated rate is 2^{O_d(k (log log k)^2 / sqrt(log k))}|I|^{O(1)}..
+- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). Version: arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. Locator: Theorem 1.1 and Section 6: for every fixed d >= 2, deterministic and randomized 2^{o(k)} algorithms are obtained; the quantitative deterministic rate is 2^{O_d(k (log log k)^2 / sqrt(log k))}|I|^{O(1)}..
 
 ## Counting fixed-q colorings with a small modulator
 

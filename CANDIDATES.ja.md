@@ -49,7 +49,7 @@ ID: `cluster-editing-budget`
 - **`cluster-editing2010`** — [Yixin Cao and Jianer Chen, Cluster Editing: Kernelization based on Edge Cuts](https://arxiv.org/abs/1008.4250v3). 版：arXiv:1008.4250v3, 10 September 2010. 参照箇所：Abstract and kernel statement.
 - **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). 版：arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. 参照箇所：Theorem 1.2 and Section 7: a different route gives a deterministic subexponential parameterized algorithm under the Quantitative d-SAT Assumption using solution-preserving sparsification and compact encoding..
 
-## Tournament Feedback Vertex Set
+## Tournament Feedback Vertex Set — 直接カーネル経路
 
 ID: `tournament-fvs-budget`
 
@@ -59,13 +59,14 @@ ID: `tournament-fvs-budget`
 
 **パラメータ。** 削除頂点数の上限 k
 
-**この方法での障害。** 引用したカーネルは $k^{1+O(1)/\sqrt{\log k}}$ 頂点。このサイズ保証をそのまま代入してもkに関する劣指数上界は出ない。
+**この方法での障害。** 引用したほぼ線形カーネルをそのままSAT上界へ代入する経路では、kに関する劣指数時間は得られない。ただし、問題自体に劣指数パラメータ化アルゴリズムがないという意味ではない。Kunduら（2026）は固定ランクHitting Setへの帰着と新しいHitting Set手法を使って、別経路で劣指数パラメータ化アルゴリズムを導いている。
 
-**次に確認すること。** 改良されたカーネルや別の直接符号化を調べる。高速アルゴリズムを否定する下界ではない。
+**次に確認すること。** この記録は、確認したカーネル代入経路が失敗する理由だけを残す。体系的な出典結果はAFTER_ETH_FPT.ja.mdを参照し、A/B以外の定量的プロファイルを扱えるようになった段階でFPT本表へ移す。
 
 **出典。**
 
 - **`rainbow2023`** — [Bessy, Bougeret, Thilikos, Wiederrecht, Kernelization for Graph Packing and Hitting Problems via Rainbow Matching](https://arxiv.org/html/2207.06874v4). 版：arXiv:2207.06874v4, 18 May 2023; full version. 参照箇所：Corollary 3, Section 7.
+- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). 版：arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. 参照箇所：Section 6: Tournament Feedback Vertex Set is handled through the fixed-rank Hitting Set framework, yielding a subexponential parameterized algorithm under the paper's SAT premises..
 
 ## 一般のd-Hitting Set — 要素ごとに1変数を置く直接経路
 
@@ -83,7 +84,7 @@ ID: `general-d-hitting-set`
 
 **出典。**
 
-- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). 版：arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. 参照箇所：Theorem 1.1, Theorem 2.2, and Section 6: for every fixed d >= 2, deterministic and randomized 2^{o(k)} algorithms are obtained; under the quantitative SAT premise the stated rate is 2^{O_d(k (log log k)^2 / sqrt(log k))}|I|^{O(1)}..
+- **`after-eth-fpt2026`** — [Madhumita Kundu, Fahad Panolan, Saket Saurabh, Jie Xue, and Meirav Zehavi, After ETH: Foundations of Subexponential Parameterized Algorithms](https://arxiv.org/abs/2612.03668). 版：arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026. 参照箇所：Theorem 1.1 and Section 6: for every fixed d >= 2, deterministic and randomized 2^{o(k)} algorithms are obtained; the quantitative deterministic rate is 2^{O_d(k (log log k)^2 / sqrt(log k))}|I|^{O(1)}..
 
 ## 小さいmodulatorを使う固定q彩色の計数
 

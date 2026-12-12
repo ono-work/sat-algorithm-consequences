@@ -2,7 +2,7 @@
 
 [日本語](AFTER_ETH_FPT.ja.md) · [Home](README.md) · [FPT](FPT.md) · [Complexity theory](COMPLEXITY.md)
 
-Updated 2026-12-10. **Status: draft.** This page primarily records the claims of Kundu–Panolan–Saurabh–Xue–Zehavi,
+Updated 2026-12-12. **Status: draft.** This page primarily records the claims of Kundu–Panolan–Saurabh–Xue–Zehavi,
 [*After ETH: Foundations of Subexponential Parameterized Algorithms*](https://arxiv.org/abs/2612.03668)
 (arXiv:2612.03668v1, submitted 2 December 2026). It is a source-oriented summary of conditional preprint results, not an independent verification of the proofs.
 
@@ -31,7 +31,7 @@ Let \(N\) be the number of variables, \(M\) the number of distinct clauses, and 
 | Clause-Based \(d\)-SAT | \(2^{O_d(M/\sqrt{\log M})}\) |
 | Counting \(d\)-SAT | \(2^{O_d(N(\log\log N)^2/\sqrt{\log N})}\) |
 
-The qualitative premise asks for an effective subexponential algorithm for fixed-width 3-SAT. The Quantitative \(d\)-SAT profile has the same variable dependence as this catalog's \`sat26-general\` profile. Counting \(d\)-SAT is used for connectivity applications that require exact counting.
+The qualitative premise asks for an effective subexponential algorithm for fixed-width 3-SAT. For any fixed width, the variable part of the Quantitative \(d\)-SAT profile has the same rate as \`sat26-general\`. The full source assumption additionally bounds its dependence on growing width, which is used by the general EDS theorem. Counting \(d\)-SAT is used for connectivity applications that require exact counting.
 
 ## 3. Representative parameterized consequences
 
@@ -156,7 +156,7 @@ This source changes the catalog as follows.
 1. The [Vertex Cover entry](docs/en/vertex-cover-solution-size.md) now cites this preprint as a direct systematic source for the same transfer.
 2. The general \(d\)-Hitting Set, Cluster Editing, and Tournament Feedback Vertex Set candidate notes are retained only as records of why the **naive direct encoding / kernel-substitution route** fails. The preprint provides different successful subexponential parameterized algorithms.
 3. This page serves as the baseline reference for systematic "after ETH" parameterized-algorithm work.
-4. The current generated catalog uses only the \(A(k)\) / \(B(k)\) quantitative profiles. It cannot directly express the distinctive logarithmic exponents for \(d\)-Hitting Set, Cluster Editing, Max Leaf Spanning Tree, and several other source results. Until the schema is generalized, those results are recorded here rather than forced into an incorrect profile.
+4. The [main FPT table](FPT.md) gives the bounds supported by fixed-width A/B and identifies the premise in each row. For general EDS, Theorem 5.4 uses growing clause width and a width-uniform SAT premise. The A/B version re-encodes the candidate edge families of §5.1 at width three and obtains exponent $O(k(\log\log k)^{2/3}/(\log k)^{1/6})$ under B. The bound also transfers to bipartite all-$[0,1]$ Vertex Cover regret. For Max Leaf Spanning Tree, A supplies exact counting and reduces the source's $(\log\log k)^3$ factor to $(\log\log k)^2$.
 
 ## 6. Source
 

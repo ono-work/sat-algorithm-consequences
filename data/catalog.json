@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated": "2026-12-10",
+  "updated": "2026-12-12",
   "assumptions": [
     {
       "id": "sat26-general",
@@ -1287,6 +1287,560 @@
           "対象は明記した出現回数の比の制限を満たすクラスであり、制限のない固定ランクHitting Setの導出は与えていない。"
         ]
       }
+    },
+    {
+      "id": "hitting-set-fixed-rank-budget",
+      "origin": "source-corollary",
+      "claim_status": "derivation-available",
+      "review_status": "draft",
+      "review_history": [],
+      "variant": "decision",
+      "fixed_constants": [
+        "d"
+      ],
+      "depends_on": [
+        "sat26-general"
+      ],
+      "bound_kind": "general",
+      "bound_factor_tex": "2^{O_d\\!\\left(k\\eta(k)^2/\\sqrt{\\lambda(k)}\\right)}",
+      "algorithm_mode": "deterministic",
+      "encoding": {
+        "variables_tex": "O_d(k\\eta(k))",
+        "clauses_tex": "k^{O_d(1)}",
+        "width_tex": "\\max(3,2d)"
+      },
+      "comparison_status": "not-systematically-surveyed",
+      "source_refs": [
+        {
+          "source_id": "after-eth-fpt2026",
+          "locator": "Theorems 6.4 and 6.13; §6.7.4"
+        }
+      ],
+      "en": {
+        "name": "Fixed-rank Hitting Set",
+        "parameter": "Solution budget k",
+        "restrictions": "All sets have size at most the fixed d ≥ 2. Occurrences are unrestricted.",
+        "preprocessing": "Use the kernelization and solution-preserving sparsification in §6.1.",
+        "derivation": [
+          "Under A, the proof enumerates the sparsified branches and deterministic bucket maps, using $O_d(k\\eta(k))$ variables and width at most $\\max(3,2d)$ per query. The branch/map overhead has exponent $O_d(k/\\sqrt{\\lambda(k)}+\\lambda(k)^3+k/\\lambda(k))$; fixed-width A on each query contributes $O_d(k\\eta(k)^2/\\sqrt{\\lambda(k)})$ to the exponent.",
+          "Separately, Theorem 6.4 uses width three and $O_d(k\\delta^{-(4d-4)})$ variables and clauses per branch, with at most $2^{\\delta k}$ branches. Choose dyadic $\\delta=\\Theta_d(\\lambda(k)^{-1/(8d-6)})$ and apply forced-zero padding and B. The resulting exponent is $O_d(k/\\lambda(k)^{1/(8d-6)})$; construction and recovery are included."
+        ],
+        "caveats": [
+          "For fixed d ≥ 3, the displayed A rate is asymptotically faster than the B bound of Theorem 6.4. For d = 2, use the separate Vertex Cover entry after handling singleton and empty constraints."
+        ]
+      },
+      "ja": {
+        "name": "固定ランク Hitting Set",
+        "parameter": "解サイズの上限 k",
+        "restrictions": "各集合のサイズは固定した d ≥ 2 以下。出現回数に制限はありません。",
+        "preprocessing": "§6.1 のカーネル化と解を保存する疎化を使います。",
+        "derivation": [
+          "A では疎化した分枝と決定的なバケット配置を列挙します。各式の変数数は $O_d(k\\eta(k))$、幅は高々 $\\max(3,2d)$ です。列挙の指数は $O_d(k/\\sqrt{\\lambda(k)}+\\lambda(k)^3+k/\\lambda(k))$、各式への A の適用の指数は $O_d(k\\eta(k)^2/\\sqrt{\\lambda(k)})$ です。",
+          "別経路として、定理6.4では分枝数が高々 $2^{\\delta k}$、幅3の各式の変数数と節数が $O_d(k\\delta^{-(4d-4)})$ です。$\\delta=\\Theta_d(\\lambda(k)^{-1/(8d-6)})$ となる2の負冪を取り、固定0変数で密度調整して B を適用します。構成・復元を含む指数は $O_d(k/\\lambda(k)^{1/(8d-6)})$ です。"
+        ],
+        "caveats": [
+          "固定 d ≥ 3 では、表の A 側の上界が定理6.4の B 側より漸近的に速くなります。d = 2 の場合は、1要素集合と空集合を処理した上で Vertex Cover の項目を使えます。"
+        ]
+      },
+      "track": "fpt",
+      "measure_tex": "k"
+    },
+    {
+      "id": "split-vertex-deletion",
+      "origin": "source-corollary",
+      "claim_status": "derivation-available",
+      "review_status": "draft",
+      "review_history": [],
+      "variant": "decision",
+      "fixed_constants": [],
+      "depends_on": [
+        "sat26-general"
+      ],
+      "bound_kind": "general",
+      "bound_factor_tex": "2^{O\\!\\left(k\\eta(k)/\\sqrt{\\lambda(k)}\\right)}",
+      "algorithm_mode": "deterministic",
+      "encoding": {
+        "variables_tex": "O(k)",
+        "clauses_tex": "O(k^2)",
+        "width_tex": "3"
+      },
+      "comparison_status": "not-systematically-surveyed",
+      "source_refs": [
+        {
+          "source_id": "after-eth-fpt2026",
+          "locator": "Corollaries 5.4 and 6.18(3); §2.1"
+        }
+      ],
+      "en": {
+        "name": "Split Vertex Deletion",
+        "parameter": "Vertex-deletion budget k",
+        "restrictions": "Simple undirected graphs; the residual vertices must partition into a clique and an independent set.",
+        "preprocessing": "Use the subexponential reduction to Vertex Cover from Corollary 5.4.",
+        "derivation": [
+          "There are at most $2^{O(\\log^2(k+2))}$ Vertex Cover instances with budgets at most $k$. Each uses the catalog's fixed-width A transfer for Vertex Cover. The overhead is absorbed by the displayed exponent.",
+          "The forbidden induced graphs $2K_2,C_4,C_5$ give a separate B route via rank-five Hitting Set, with exponent $O(k/\\lambda(k)^{1/34})$."
+        ],
+        "caveats": [
+          "The A bound is for vertex deletion; it does not cover editing edges."
+        ]
+      },
+      "ja": {
+        "name": "Split Vertex Deletion",
+        "parameter": "頂点削除予算 k",
+        "restrictions": "単純無向グラフ。残った頂点をクリークと独立集合に分けられるかを判定します。",
+        "preprocessing": "系5.4 の Vertex Cover への劣指数帰着を使います。",
+        "derivation": [
+          "予算が高々 $k$ の Vertex Cover インスタンスが高々 $2^{O(\\log^2(k+2))}$ 個できます。それぞれに固定幅の A 上界を適用すると、列挙の指数は表示した上界に吸収されます。",
+          "禁止誘導部分グラフ $2K_2,C_4,C_5$ からランク5の Hitting Set を経ると、B から別途 $O(k/\\lambda(k)^{1/34})$ の指数が得られます。"
+        ],
+        "caveats": [
+          "対象は頂点削除です。"
+        ]
+      },
+      "track": "fpt",
+      "measure_tex": "k"
+    },
+    {
+      "id": "tournament-fvs-budget-fpt",
+      "origin": "source-corollary",
+      "claim_status": "derivation-available",
+      "review_status": "draft",
+      "review_history": [],
+      "variant": "decision",
+      "fixed_constants": [],
+      "depends_on": [
+        "sat26-general"
+      ],
+      "bound_kind": "general",
+      "bound_factor_tex": "2^{O\\!\\left(k\\eta(k)^2/\\sqrt{\\lambda(k)}\\right)}",
+      "algorithm_mode": "deterministic",
+      "encoding": {
+        "variables_tex": "O(k\\eta(k))",
+        "clauses_tex": "k^{O(1)}",
+        "width_tex": "6"
+      },
+      "comparison_status": "not-systematically-surveyed",
+      "source_refs": [
+        {
+          "source_id": "after-eth-fpt2026",
+          "locator": "Corollary 6.18(2); Theorems 6.4 and 6.13"
+        }
+      ],
+      "en": {
+        "name": "Tournament Feedback Vertex Set",
+        "parameter": "Vertex-deletion budget k",
+        "restrictions": "Tournaments.",
+        "preprocessing": "Enumerate all directed triangles.",
+        "derivation": [
+          "Every cyclic tournament contains a directed triangle. Hitting the triangles is exactly rank-three Hitting Set with the unchanged budget $k$.",
+          "Under A, the proof enumerates the sparsified branches and deterministic bucket maps, using $O_d(k\\eta(k))$ variables and width at most $\\max(3,2d)$ per query. The branch/map overhead has exponent $O_d(k/\\sqrt{\\lambda(k)}+\\lambda(k)^3+k/\\lambda(k))$; fixed-width A on each query contributes $O_d(k\\eta(k)^2/\\sqrt{\\lambda(k)})$ to the exponent.",
+          "Separately, Theorem 6.4 uses width three and $O_d(k\\delta^{-(4d-4)})$ variables and clauses per branch, with at most $2^{\\delta k}$ branches. Choose dyadic $\\delta=\\Theta_d(\\lambda(k)^{-1/(8d-6)})$ and apply forced-zero padding and B. The resulting exponent is $O_d(k/\\lambda(k)^{1/(8d-6)})$; construction and recovery are included."
+        ],
+        "caveats": [
+          "This uses the tournament property."
+        ]
+      },
+      "ja": {
+        "name": "Tournament Feedback Vertex Set",
+        "parameter": "頂点削除予算 k",
+        "restrictions": "トーナメント。",
+        "preprocessing": "有向三角形を列挙します。",
+        "derivation": [
+          "有向閉路のあるトーナメントには有向三角形があります。その全てを打つ問題は、予算 $k$ を保ったランク3の Hitting Set です。",
+          "A では疎化した分枝と決定的なバケット配置を列挙します。各式の変数数は $O_d(k\\eta(k))$、幅は高々 $\\max(3,2d)$ です。列挙の指数は $O_d(k/\\sqrt{\\lambda(k)}+\\lambda(k)^3+k/\\lambda(k))$、各式への A の適用の指数は $O_d(k\\eta(k)^2/\\sqrt{\\lambda(k)})$ です。",
+          "別経路として、定理6.4では分枝数が高々 $2^{\\delta k}$、幅3の各式の変数数と節数が $O_d(k\\delta^{-(4d-4)})$ です。$\\delta=\\Theta_d(\\lambda(k)^{-1/(8d-6)})$ となる2の負冪を取り、固定0変数で密度調整して B を適用します。構成・復元を含む指数は $O_d(k/\\lambda(k)^{1/(8d-6)})$ です。"
+        ],
+        "caveats": [
+          "この帰着ではトーナメントの性質を使います。"
+        ]
+      },
+      "track": "fpt",
+      "measure_tex": "k"
+    },
+    {
+      "id": "cluster-editing-budget-fpt",
+      "origin": "source-corollary",
+      "claim_status": "derivation-available",
+      "review_status": "draft",
+      "review_history": [],
+      "variant": "decision",
+      "fixed_constants": [],
+      "depends_on": [
+        "sat26-general"
+      ],
+      "bound_kind": "general",
+      "bound_factor_tex": "2^{O\\!\\left(k\\eta(k)^{1/9}/\\lambda(k)^{1/18}\\right)}",
+      "algorithm_mode": "deterministic",
+      "encoding": {
+        "variables_tex": "O(k\\delta^{-8})",
+        "clauses_tex": "O(n^3+k\\delta^{-8})",
+        "width_tex": "3"
+      },
+      "comparison_status": "not-systematically-surveyed",
+      "source_refs": [
+        {
+          "source_id": "after-eth-fpt2026",
+          "locator": "Theorems 1.2 and 7.1; Lemma 7.2"
+        }
+      ],
+      "en": {
+        "name": "Cluster Editing",
+        "parameter": "Edge-edit budget k",
+        "restrictions": "Simple undirected graphs; each insertion or deletion costs one.",
+        "preprocessing": "Enumerate input induced P₃s and sparsify their triples of vertex pairs.",
+        "derivation": [
+          "Every edit in a minimum solution is the sole edited pair of some input induced $P_3$ (Lemma 7.2). The sparsification gives at most $2^{\\delta k}$ branches and some branch contains all edits of a minimum solution among its $O(k\\delta^{-8})$ candidate pairs.",
+          "Encode one bit per candidate pair and test every final triple with width-three transitivity clauses. An $O(k\\delta^{-8})$-size counter enforces the budget. The fixed-width A call gives total exponent $O(k\\delta+k\\delta^{-8}\\eta(k)/\\sqrt{\\lambda(k)})$. Balancing with dyadic $\\delta=\\Theta((\\eta(k)/\\sqrt{\\lambda(k)})^{1/9})$ yields the displayed rate."
+        ],
+        "caveats": [
+          "The final triple tests can leave polynomially many clauses in the original vertex count."
+        ]
+      },
+      "ja": {
+        "name": "Cluster Editing",
+        "parameter": "辺の編集予算 k",
+        "restrictions": "単純無向グラフ。辺の追加・削除の費用は各1。",
+        "preprocessing": "入力の誘導 P₃ を列挙し、その頂点対の三つ組を疎化します。",
+        "derivation": [
+          "最小解の各編集には、その対だけが編集される入力の誘導 $P_3$ があります（補題7.2）。疎化は高々 $2^{\\delta k}$ 分枝を作り、どこかの分枝の $O(k\\delta^{-8})$ 個の候補対に最小解の全編集が入ります。",
+          "候補対に1変数を置き、編集後のすべての三つ組に幅3の推移性の節を課します。予算は $O(k\\delta^{-8})$ サイズの個数回路で課します。分枝と A の合計の指数 $O(k\\delta+k\\delta^{-8}\\eta(k)/\\sqrt{\\lambda(k)})$ は、$\\delta=\\Theta((\\eta(k)/\\sqrt{\\lambda(k)})^{1/9})$ となる2の負冪を取ると表示の上界になります。"
+        ],
+        "caveats": [
+          "編集後の三つ組の検査により、節数は元の頂点数の多項式まで増え得ます。"
+        ]
+      },
+      "track": "fpt",
+      "measure_tex": "k"
+    },
+    {
+      "id": "list-coloring-bounded-treedepth-deletion",
+      "origin": "source-corollary",
+      "claim_status": "derivation-available",
+      "review_status": "draft",
+      "review_history": [],
+      "variant": "decision",
+      "fixed_constants": [
+        "q",
+        "h"
+      ],
+      "depends_on": [
+        "sat26-general"
+      ],
+      "bound_kind": "general",
+      "bound_factor_tex": "2^{O_{q,h}\\!\\left(k\\eta(k)/\\sqrt{\\lambda(k)}\\right)}",
+      "algorithm_mode": "deterministic",
+      "encoding": {
+        "variables_tex": "O_{q,h}(k)",
+        "clauses_tex": "O_{q,h}((k+1)^{q^{2^h-1}})",
+        "width_tex": "q^{2^h-1}"
+      },
+      "comparison_status": "not-systematically-surveyed",
+      "source_refs": [
+        {
+          "source_id": "after-eth-fpt2026",
+          "locator": "Theorem 1.7; Lemmas 8.3–8.4 and Corollary 8.5"
+        }
+      ],
+      "en": {
+        "name": "Fixed-q Coloring / List Coloring above Bounded Treedepth",
+        "parameter": "Minimum deletion size k to treedepth ≤ h",
+        "restrictions": "Fixed q ≥ 2 and h ≥ 1; a modulator need not be supplied.",
+        "preprocessing": "Repeatedly remove 2^h vertices on a DFS-tree path. The removed paths are disjoint and each meets any modulator to treedepth h.",
+        "derivation": [
+          "The procedure leaves a DFS forest of height at most $h'=2^h-1$ and removes at most $2^h k$ vertices. Use $q$ one-hot variables per removed vertex.",
+          "For every partial assignment on at most $q^{h'}$ boundary vertices, use bounded-height DP to test its extension on the remainder. Forbid each nonextendible partial assignment with a clause. The witness lemma ensures that these clauses exactly exclude nonextendible full boundary colorings. Apply A at the resulting fixed width."
+        ],
+        "caveats": [
+          "Trees themselves may have unbounded treedepth; this argument gives no feedback-vertex-set-number bound."
+        ]
+      },
+      "ja": {
+        "name": "固定 q の彩色・リスト彩色（有界 treedepth までの距離）",
+        "parameter": "treedepth を h 以下にする最小頂点削除数 k",
+        "restrictions": "q ≥ 2 と h ≥ 1 は固定。削除集合を入力する必要はありません。",
+        "preprocessing": "DFS 木の道から 2^h 頂点ずつ取り除きます。選んだ道は互いに素で、いずれも treedepth を h 以下にする各削除集合と交わります。",
+        "derivation": [
+          "高さ高々 $h'=2^h-1$ の DFS 森が残り、除いた頂点は高々 $2^h k$ 個です。各削除頂点の色を $q$ 個の変数で表現します。",
+          "高々 $q^{h'}$ 個の境界頂点への各部分彩色について、残りへの拡張を有界高さの DP で調べ、拡張できない部分彩色を節で禁じます。証拠の補題により、これで拡張不能な境界彩色をちょうど排除できます。得られた固定幅で A を適用します。"
+        ],
+        "caveats": [
+          "森でも treedepth は有界とは限りません。"
+        ]
+      },
+      "track": "fpt",
+      "measure_tex": "k"
+    },
+    {
+      "id": "max-leaf-spanning-tree",
+      "origin": "catalog-deduction",
+      "claim_status": "derivation-available",
+      "review_status": "draft",
+      "review_history": [],
+      "variant": "decision",
+      "fixed_constants": [],
+      "depends_on": [
+        "sat26-general"
+      ],
+      "bound_kind": "general",
+      "bound_factor_tex": "2^{O\\!\\left(k\\eta(k)^2/\\sqrt{\\lambda(k)}\\right)}",
+      "algorithm_mode": "one-sided-randomized",
+      "comparison_status": "not-systematically-surveyed",
+      "source_refs": [
+        {
+          "source_id": "after-eth-fpt2026",
+          "locator": "Theorem 1.3; Lemma 9.6, Theorems 9.7 and 9.9, and Assumption 4.5"
+        }
+      ],
+      "en": {
+        "name": "Maximum Leaf Spanning Tree",
+        "parameter": "Required number of leaves k",
+        "restrictions": "Simple undirected graphs.",
+        "preprocessing": "Test small or disconnected graphs directly, and use the O(k)-vertex kernel.",
+        "derivation": [
+          "On the kernel with $n'$ vertices and target $k'$, use a connected dominating set of size at most $n'-k'$. Small-Weight Cut&Count uses width-four exact counting. The parity cancels disconnected and undominating selections; isolation with weights of size $O(\\log(k+2))$ costs $2^{O(k/\\lambda(k))}$ repetitions.",
+          "Each query has $O(k\\eta(k))$ variables and uses exact counting. Substitute this into A to obtain exponent $O(k\\eta(k)^2/\\sqrt{\\lambda(k)})$ per query. The repetition and polynomial number of recovery tests are absorbed. The weaker reported-formalization counting premise gives the paper's original $2^{O(k\\eta(k)^3/\\sqrt{\\lambda(k)})}$ factor."
+        ],
+        "caveats": [
+          "YES success probability is at least 2/3; NO-instances are always rejected."
+        ]
+      },
+      "ja": {
+        "name": "Maximum Leaf Spanning Tree",
+        "parameter": "必要な葉の数 k",
+        "restrictions": "単純無向グラフ。",
+        "preprocessing": "小さいグラフ・非連結グラフを直接処理し、O(k) 頂点カーネルを使います。",
+        "derivation": [
+          "カーネルの頂点数を $n'$、目標を $k'$ とし、サイズ $n'-k'$ 以下の連結支配集合を調べます。Small-Weight Cut&Count は幅4の正確な計数を使います。偶奇で非連結・非支配の選択を消し、$O(\\log(k+2))$ の範囲の重みによる孤立化を $2^{O(k/\\lambda(k))}$ 回繰り返します。",
+          "各問合せの変数数は $O(k\\eta(k))$ です。正確な計数の A に代入すると各問合せの指数は $O(k\\eta(k)^2/\\sqrt{\\lambda(k)})$ となり、繰返しと多項式回の復元判定を吸収します。別途報告された形式化の計数上界では原典の因子 $2^{O(k\\eta(k)^3/\\sqrt{\\lambda(k)})}$ を得ます。"
+        ],
+        "caveats": [
+          "YES での成功確率は少なくとも2/3、NO は必ず棄却します。"
+        ]
+      },
+      "track": "fpt",
+      "measure_tex": "k",
+      "encoding": {
+        "variables_tex": "O(k\\eta(k))",
+        "clauses_tex": "O(k^2+k\\eta(k))",
+        "width_tex": "4"
+      }
+    },
+    {
+      "id": "feedback-vertex-set-budget",
+      "origin": "source-corollary",
+      "claim_status": "derivation-available",
+      "review_status": "draft",
+      "review_history": [],
+      "variant": "decision",
+      "fixed_constants": [],
+      "depends_on": [
+        "sat26-general"
+      ],
+      "bound_kind": "general",
+      "bound_factor_tex": "2^{O\\!\\left(k\\eta(k)^{3/19}/\\lambda(k)^{1/38}\\right)}",
+      "algorithm_mode": "one-sided-randomized",
+      "comparison_status": "not-systematically-surveyed",
+      "source_refs": [
+        {
+          "source_id": "after-eth-fpt2026",
+          "locator": "Theorem 1.6 and Assumption 4.5; Table 1"
+        }
+      ],
+      "en": {
+        "name": "Feedback Vertex Set",
+        "parameter": "Vertex-deletion budget k",
+        "restrictions": "Simple undirected graphs.",
+        "preprocessing": "Use the source's sampling and sparsification (Theorem 1.6).",
+        "derivation": [
+          "The stated decision bound follows under A because A gives exact fixed-width counting at least as fast as the weaker Assumption 4.5. Substituting the separately reported formalization bound into Assumption 4.5 gives the same premise.",
+          "The source describes randomized sampling, sparsification and a counting representation of forests. Detailed encoding and full analysis are deferred in part to companion work."
+        ],
+        "caveats": [
+          "This entry records a stated theorem, with NO always rejected and YES accepted with probability at least 2/3. It does not supply an independent derivation of the counting encoding."
+        ]
+      },
+      "ja": {
+        "name": "Feedback Vertex Set",
+        "parameter": "頂点削除予算 k",
+        "restrictions": "単純無向グラフ。",
+        "preprocessing": "原典のサンプリングと疎化を使います（定理1.6）。",
+        "derivation": [
+          "A の固定幅の正確な計数は、より弱い仮定4.5を含意するため、原典の判定上界が従います。別途報告された形式化の上界も仮定4.5を満たします。",
+          "原典は乱択サンプリング・疎化・森の計数による符号化を述べ、詳しい符号化と解析の一部は別論文に委ねています。"
+        ],
+        "caveats": [
+          "定理の記載に基づく項目です。NO は常に棄却し、YES は少なくとも2/3で受理します。"
+        ]
+      },
+      "track": "fpt",
+      "measure_tex": "k"
+    },
+    {
+      "id": "max-d-sat-above-half",
+      "origin": "source-corollary",
+      "claim_status": "derivation-available",
+      "review_status": "draft",
+      "review_history": [],
+      "variant": "decision",
+      "fixed_constants": [
+        "d"
+      ],
+      "depends_on": [
+        "sat26-sparse"
+      ],
+      "bound_kind": "sparse",
+      "bound_factor_tex": "2^{O_d\\!\\left(k/\\sqrt{\\lambda(k)}\\right)}",
+      "algorithm_mode": "deterministic",
+      "encoding": {
+        "variables_tex": "O_d(k)",
+        "clauses_tex": "O_d(k)",
+        "width_tex": "3"
+      },
+      "comparison_status": "not-systematically-surveyed",
+      "source_refs": [
+        {
+          "source_id": "after-eth-fpt2026",
+          "locator": "Theorem 11.1(2) and §11.2"
+        }
+      ],
+      "en": {
+        "name": "Max d-SAT Above Half",
+        "parameter": "Surplus k over the rounded-up half of the clause count",
+        "restrictions": "Fixed d; clauses are nonempty and repeated occurrences count separately.",
+        "preprocessing": "Use the above-half preprocessing in §11.2 to decide trivial cases or reduce to O_d(k) bounded-width constraints.",
+        "derivation": [
+          "The fixed-width case of Theorem 11.1(2) uses clause-based 3-SAT with $O_d(k)$ clauses. Drop unused occurring-variable names from the SAT decision formula, so it has $O_d(k)$ variables. Pad with forced-zero variables as in METHODS §5 and apply B."
+        ],
+        "caveats": [
+          "The parameter is the surplus, not the total target."
+        ]
+      },
+      "ja": {
+        "name": "Max d-SAT Above Half",
+        "parameter": "節数の半分を切り上げた値からの超過 k",
+        "restrictions": "d は固定。節は空でなく、同じ節の複数の出現を別々に数えます。",
+        "preprocessing": "§11.2 の前処理で自明な場合を処理し、O_d(k) 個の固定幅の制約に縮約します。",
+        "derivation": [
+          "定理11.1(2) の固定幅の場合は、節数 $O_d(k)$ の 3-SAT を解きます。判定なので式に現れない変数は除け、変数数も $O_d(k)$ です。METHODS §5 の固定0変数で密度調整して B を適用します。"
+        ],
+        "caveats": [
+          "パラメータは超過分です。"
+        ]
+      },
+      "track": "fpt",
+      "measure_tex": "k"
+    },
+    {
+      "id": "general-edge-dominating-set-fpt",
+      "origin": "catalog-deduction",
+      "claim_status": "derivation-available",
+      "review_status": "draft",
+      "review_history": [],
+      "variant": "decision",
+      "fixed_constants": [],
+      "depends_on": [
+        "sat26-sparse"
+      ],
+      "bound_kind": "sparse",
+      "bound_factor_tex": "2^{O\\!\\left(k\\eta(k)^{2/3}/\\lambda(k)^{1/6}\\right)}",
+      "algorithm_mode": "deterministic",
+      "encoding": {
+        "variables_tex": "O(ks^2)",
+        "clauses_tex": "O(ks^2)",
+        "width_tex": "3"
+      },
+      "comparison_status": "not-systematically-surveyed",
+      "source_refs": [
+        {
+          "source_id": "after-eth-packing2026",
+          "locator": "§5.1 and Lemmas 5.1–5.2 for the branching, lifting and candidate families. The fixed-width encoding and A/B bounds are catalog deductions. Corollary 5.3 and Theorem 5.4 instead use growing width and a width-uniform SAT premise."
+        }
+      ],
+      "en": {
+        "name": "Edge Dominating Set / Minimum Maximal Matching",
+        "parameter": "Edge budget k",
+        "restrictions": "Simple undirected graphs; degree is unrestricted.",
+        "preprocessing": "Use §5.1 of Canonical Sparsification for Set Packing and Covering.",
+        "derivation": [
+          "Let $s$ be an integer in $[2,k]$. The branching and Lemma 5.2 enumerate at most $2^{O(k\\log s/s)}$ choices in that time times a polynomial in the input length. Each choice specifies a graph $H$ with $O(ks)$ vertices, vertices $F$ to saturate, and $O(ks^2)$ candidate edges $C$ including all edges $E_0=E(H-F)$. A supported maximal matching exists in some branch exactly when the original answer is YES. The private-leaf construction and Lemma 5.1 lift a matching back within the same budget.",
+          "Assign a Boolean variable to each edge of $C$. For each vertex, use a sequential OR of its chosen incident edges, with a binary clause forbidding a second selected edge once the prefix OR is true. Let $z_v$ be the final OR (zero at vertices without candidates). Enforce $z_f$ for $f\\in F$ and $z_u\\vee z_v$ for $uv\\in E_0$, and add a linear-size counter for the edge budget. These clauses are equivalent to a matching of size at most $k$ saturating $F$ and covering $E_0$. The encoding uses $O(|C|+|V(H)|+|E_0|)=O(ks^2)$ variables and clauses of width at most three.",
+          "Apply forced-zero density padding and B, iterating the branches. With $s=\\Theta((\\eta(k)\\sqrt{\\lambda(k)})^{1/3})$ rounded to an integer, the exponent $O(k\\log s/s+ks^2/\\sqrt{\\lambda(k)})$ gives the displayed rate. If using A instead, take $s=\\Theta(\\lambda(k)^{1/6})$ to obtain exponent $O(k\\eta(k)/\\lambda(k)^{1/6})$. Handle zero and bounded $k$ directly, and cap large budgets using a greedy maximal matching."
+        ],
+        "caveats": [
+          "The paper's faster Theorem 5.4 uses width $O(\\eta(k))$ and its width-uniform assumption. This entry uses width three on all branches."
+        ]
+      },
+      "ja": {
+        "name": "Edge Dominating Set／Minimum Maximal Matching",
+        "parameter": "辺数の上限 k",
+        "restrictions": "単純無向グラフ。最大次数の制限なし。",
+        "preprocessing": "Canonical Sparsification for Set Packing and Covering の §5.1 を使います。",
+        "derivation": [
+          "整数 $2\\le s\\le k$ を取ります。§5.1 の分枝と補題5.2 は高々 $2^{O(k\\log s/s)}$ 個の候補を、同じ指数と入力長の多項式の積の時間で列挙します。各候補は $O(ks)$ 頂点のグラフ $H$、マッチさせる頂点集合 $F$、$E_0=E(H-F)$ を全て含む $O(ks^2)$ 本の候補辺集合 $C$ です。元が YES のとき、かつそのときに限り、いずれかの分枝に候補辺からなる極大マッチングがあります。専用の葉を使う構成と補題5.1 で予算を増やさず元へ戻せます。",
+          "$C$ の各辺に変数を置きます。各頂点で、接続する候補辺の選択ビットの累積 OR を作り、直前までに選択があれば次を選べないという二項節を課します。最後の OR を $z_v$ とし、候補辺がなければ0とします。$f\\in F$ には $z_f$、$uv\\in E_0$ には $z_u\\vee z_v$ を課し、辺の予算を線形サイズの個数回路で課します。これで $F$ をマッチさせ、$E_0$ を被覆する予算内のマッチングと同値です。幅3以下で変数・節とも $O(|C|+|V(H)|+|E_0|)=O(ks^2)$ です。",
+          "固定0変数で密度調整して B を分枝ごとに使います。$s=\\Theta((\\eta(k)\\sqrt{\\lambda(k)})^{1/3})$ を整数に丸めると、指数 $O(k\\log s/s+ks^2/\\sqrt{\\lambda(k)})$ は表の値になります。A を使う場合は $s=\\Theta(\\lambda(k)^{1/6})$ で指数 $O(k\\eta(k)/\\lambda(k)^{1/6})$ です。ゼロおよび有界の $k$ は直接処理し、大きすぎる予算は貪欲な極大マッチングで処理します。"
+        ],
+        "caveats": [
+          "原典定理5.4 の速い上界は幅 $O(\\eta(k))$ と、幅について一様な仮定を使います。ここでは全分枝で幅3です。"
+        ]
+      },
+      "track": "fpt",
+      "measure_tex": "k"
+    },
+    {
+      "id": "bipartite-unit-interval-vc-regret",
+      "origin": "catalog-deduction",
+      "claim_status": "derivation-available",
+      "review_status": "draft",
+      "review_history": [],
+      "variant": "decision",
+      "fixed_constants": [],
+      "depends_on": [
+        "sat26-sparse"
+      ],
+      "bound_kind": "sparse",
+      "bound_factor_tex": "2^{O\\!\\left(k\\eta(k)^{2/3}/\\lambda(k)^{1/6}\\right)}",
+      "algorithm_mode": "deterministic",
+      "encoding": {
+        "variables_tex": "O(ks^2)",
+        "clauses_tex": "O(ks^2)",
+        "width_tex": "3"
+      },
+      "comparison_status": "not-systematically-surveyed",
+      "source_refs": [
+        {
+          "source_id": "after-eth-packing2026",
+          "locator": "§5.1 and Lemmas 5.1–5.2 for the branching, lifting and candidate families. The fixed-width encoding and A/B bounds are catalog deductions. Corollary 5.3 and Theorem 5.4 instead use growing width and a width-uniform SAT premise."
+        }
+      ],
+      "en": {
+        "name": "Min–Max Regret Vertex Cover (bipartite, all intervals [0,1])",
+        "parameter": "Regret threshold k",
+        "restrictions": "Bipartite graphs, with independent costs ranging over [0,1] at every vertex.",
+        "preprocessing": "Keep G and the threshold k and apply the general Edge Dominating Set budget algorithm.",
+        "derivation": [
+          "For a fixed cover $C$, the worst scenario sets costs on $C$ to 1 and outside $C$ to 0. This maximizes the cost difference against each rival separately. The cheapest rival in this scenario costs $\\tau(G[C])$, since it needs to cover the internal edges and may take every outside vertex at zero cost. Hence $R(C)=|C|-\\tau(G[C])=|C|-\\nu(G[C])$ by bipartiteness.",
+          "A maximal matching gives a cover of its endpoints whose regret equals its size. Conversely, extend a maximum matching of $G[C]$ greedily to a maximal matching in $G$. Each added edge uses a previously unmatched vertex in $C$, so the resulting size is at most $|C|-\\nu(G[C])$. Thus the two optima agree and the reduction preserves $k$. The fixed-width B algorithm is given in the [Edge Dominating Set entry](general-edge-dominating-set-fpt.md)."
+        ],
+        "caveats": [
+          "Bipartiteness and the all-[0,1] restriction are used in the regret equivalence."
+        ]
+      },
+      "ja": {
+        "name": "最小最大後悔 Vertex Cover（二部・全区間 [0,1]）",
+        "parameter": "後悔値の上限 k",
+        "restrictions": "二部グラフ。各頂点の費用は独立に [0,1] の範囲を取ります。",
+        "preprocessing": "G と閾値 k を保ち、一般グラフの Edge Dominating Set の予算判定を使います。",
+        "derivation": [
+          "被覆 $C$ を固定すると、各比較対象に対して費用差を最大にするシナリオは $C$ 上の費用を1、外を0とするものです。このとき最小費用は $\\tau(G[C])$ です。比較対象は内部辺を覆う必要があり、外側は全頂点を無料で取れるからです。二部性により $R(C)=|C|-\\tau(G[C])=|C|-\\nu(G[C])$ です。",
+          "極大マッチングの端点は頂点被覆をなし、後悔値はそのマッチングのサイズです。逆に $G[C]$ の最大マッチングを $G$ 上で貪欲に極大まで延長すると、各追加辺は $C$ 内の未マッチ頂点を使うのでサイズは高々 $|C|-\\nu(G[C])$ です。よって最適値は一致し、$k$ も保存されます。固定幅 B のアルゴリズムは [Edge Dominating Set の項目](general-edge-dominating-set-fpt.md)にあります。"
+        ],
+        "caveats": [
+          "後悔値の同値性には、入力の二部性と全区間 [0,1] を使います。"
+        ]
+      },
+      "track": "fpt",
+      "measure_tex": "k"
     },
     {
       "id": "exact-count-independent-sets",

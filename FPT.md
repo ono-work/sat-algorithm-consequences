@@ -2,7 +2,7 @@
 
 # Conditional FPT consequence catalog
 
-Data date: 2026-12-10
+Data date: 2026-12-12
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 
@@ -19,30 +19,42 @@ B(x) &= 2^{O(x/\sqrt{\log x})}.
 \end{aligned}
 $$
 
-| Problem | Variant | Parameter | Fixed constants | Bound factor | Review |
-| --- | --- | --- | --- | --- | --- |
-| [Vertex Cover](docs/en/vertex-cover-solution-size.md) | Decision | Solution budget k | None | $A(k)$ | `ai-audited` |
-| [Cluster Vertex Deletion](docs/en/cluster-vertex-deletion.md) | Decision | Vertex-deletion budget k | None | $A(k)$ | `draft` |
-| [Bounded-Degree Vertex Deletion](docs/en/bounded-degree-vertex-deletion.md) | Decision | Vertex-deletion budget k | d | $A(k)$ | `draft` |
-| [Component Order Connectivity](docs/en/component-order-connectivity.md) | Decision | Vertex-deletion budget k | ell | $A(k)$ | `draft` |
-| [Fixed-q List Coloring](docs/en/list-coloring-vertex-cover.md) | Decision | Vertex cover number k | q | $A(k)$ | `draft` |
-| [Fixed-q List Coloring above Cographs](docs/en/list-coloring-cograph-deletion.md) | Decision | Cograph vertex-deletion number k | q | $A(k)$ | `draft` |
-| [Finite-domain bounded-arity CSP](docs/en/finite-csp-primal-vertex-cover.md) | Decision | Vertex cover number k of the primal graph | q, r | $A(k)$ | `draft` |
-| [Independent Set on Bounded-Degree Graphs](docs/en/bounded-degree-independent-set.md) | Decision | Target independent-set size k | Delta | $B(k)$ | `draft` |
-| [Dominating Set on Bounded-Degree Graphs](docs/en/bounded-degree-dominating-set.md) | Decision | Solution budget k | Delta | $B(k)$ | `draft` |
-| [Bounded-Occurrence d-Hitting Set](docs/en/bounded-occurrence-hitting-set.md) | Decision | Solution budget k | d, r | $B(k)$ | `draft` |
-| [Bounded-Occurrence d-Set Packing](docs/en/bounded-occurrence-set-packing.md) | Decision | Target number k of pairwise disjoint sets | d, r | $B(k)$ | `draft` |
-| [Finite-domain bounded-arity Max-CSP](docs/en/max-csp-absolute-target.md) | Decision | Absolute target k of satisfied constraints | q, r | $B(k)$ | `draft` |
-| [Edge Dominating Set on bounded-degree graphs](docs/en/bounded-degree-edge-dominating-set.md) | Decision | Selected-edge budget k | maximum degree Δ ≥ 1 | $B(k)$ | `ai-audited` |
-| [Maximum Clique with Small Vertex Cover](docs/en/clique-vertex-cover.md) | Optimization | Vertex cover number k of the input graph | None | $A(k)$ | `ai-audited` |
-| [Counting Cliques of a Specified Size with Small Vertex Cover](docs/en/count-cliques-vertex-cover.md) | Counting | Vertex cover number k; the requested clique size ℓ is part of the input | None | $A(k)$ | `ai-audited` |
-| [Fixed-Rank Hitting Set with Bounded Occurrence Ratio](docs/en/bounded-ratio-occurrence-hitting-set.md) | Decision | Solution budget k | d, R | $A(k)$ | `ai-audited` |
+A and B in the SAT-premise column mean the fixed-width general-density and sparse exact-counting profiles, respectively. An explicit bound is the resulting problem time factor under the indicated premise. Write $\lambda(k)=\log_2(k+2)$ and $\eta(k)=\log_2\log_2(k+4)$.
+
+| Problem | Variant | Parameter | Fixed constants | Bound factor | SAT premise / algorithm | Review |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Vertex Cover](docs/en/vertex-cover-solution-size.md) | Decision | Solution budget k | None | $A(k)$ | A / deterministic | `ai-audited` |
+| [Cluster Vertex Deletion](docs/en/cluster-vertex-deletion.md) | Decision | Vertex-deletion budget k | None | $A(k)$ | A / deterministic | `draft` |
+| [Bounded-Degree Vertex Deletion](docs/en/bounded-degree-vertex-deletion.md) | Decision | Vertex-deletion budget k | d | $A(k)$ | A / deterministic | `draft` |
+| [Component Order Connectivity](docs/en/component-order-connectivity.md) | Decision | Vertex-deletion budget k | ell | $A(k)$ | A / deterministic | `draft` |
+| [Fixed-q List Coloring](docs/en/list-coloring-vertex-cover.md) | Decision | Vertex cover number k | q | $A(k)$ | A / deterministic | `draft` |
+| [Fixed-q List Coloring above Cographs](docs/en/list-coloring-cograph-deletion.md) | Decision | Cograph vertex-deletion number k | q | $A(k)$ | A / deterministic | `draft` |
+| [Finite-domain bounded-arity CSP](docs/en/finite-csp-primal-vertex-cover.md) | Decision | Vertex cover number k of the primal graph | q, r | $A(k)$ | A / deterministic | `draft` |
+| [Independent Set on Bounded-Degree Graphs](docs/en/bounded-degree-independent-set.md) | Decision | Target independent-set size k | Delta | $B(k)$ | B / deterministic | `draft` |
+| [Dominating Set on Bounded-Degree Graphs](docs/en/bounded-degree-dominating-set.md) | Decision | Solution budget k | Delta | $B(k)$ | B / deterministic | `draft` |
+| [Bounded-Occurrence d-Hitting Set](docs/en/bounded-occurrence-hitting-set.md) | Decision | Solution budget k | d, r | $B(k)$ | B / deterministic | `draft` |
+| [Bounded-Occurrence d-Set Packing](docs/en/bounded-occurrence-set-packing.md) | Decision | Target number k of pairwise disjoint sets | d, r | $B(k)$ | B / deterministic | `draft` |
+| [Finite-domain bounded-arity Max-CSP](docs/en/max-csp-absolute-target.md) | Decision | Absolute target k of satisfied constraints | q, r | $B(k)$ | B / deterministic | `draft` |
+| [Edge Dominating Set on bounded-degree graphs](docs/en/bounded-degree-edge-dominating-set.md) | Decision | Selected-edge budget k | maximum degree Δ ≥ 1 | $B(k)$ | B / deterministic | `ai-audited` |
+| [Maximum Clique with Small Vertex Cover](docs/en/clique-vertex-cover.md) | Optimization | Vertex cover number k of the input graph | None | $A(k)$ | A / deterministic | `ai-audited` |
+| [Counting Cliques of a Specified Size with Small Vertex Cover](docs/en/count-cliques-vertex-cover.md) | Counting | Vertex cover number k; the requested clique size ℓ is part of the input | None | $A(k)$ | A / deterministic | `ai-audited` |
+| [Fixed-Rank Hitting Set with Bounded Occurrence Ratio](docs/en/bounded-ratio-occurrence-hitting-set.md) | Decision | Solution budget k | d, R | $A(k)$ | A / deterministic | `ai-audited` |
+| [Fixed-rank Hitting Set](docs/en/hitting-set-fixed-rank-budget.md) | Decision | Solution budget k | d | $2^{O_d\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | A / deterministic | `draft` |
+| [Split Vertex Deletion](docs/en/split-vertex-deletion.md) | Decision | Vertex-deletion budget k | None | $2^{O\!\left(k\eta(k)/\sqrt{\lambda(k)}\right)}$ | A / deterministic | `draft` |
+| [Tournament Feedback Vertex Set](docs/en/tournament-fvs-budget-fpt.md) | Decision | Vertex-deletion budget k | None | $2^{O\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | A / deterministic | `draft` |
+| [Cluster Editing](docs/en/cluster-editing-budget-fpt.md) | Decision | Edge-edit budget k | None | $2^{O\!\left(k\eta(k)^{1/9}/\lambda(k)^{1/18}\right)}$ | A / deterministic | `draft` |
+| [Fixed-q Coloring / List Coloring above Bounded Treedepth](docs/en/list-coloring-bounded-treedepth-deletion.md) | Decision | Minimum deletion size k to treedepth ≤ h | q, h | $2^{O_{q,h}\!\left(k\eta(k)/\sqrt{\lambda(k)}\right)}$ | A / deterministic | `draft` |
+| [Maximum Leaf Spanning Tree](docs/en/max-leaf-spanning-tree.md) | Decision | Required number of leaves k | None | $2^{O\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | A / one-sided randomized | `draft` |
+| [Feedback Vertex Set](docs/en/feedback-vertex-set-budget.md) | Decision | Vertex-deletion budget k | None | $2^{O\!\left(k\eta(k)^{3/19}/\lambda(k)^{1/38}\right)}$ | A / one-sided randomized | `draft` |
+| [Max d-SAT Above Half](docs/en/max-d-sat-above-half.md) | Decision | Surplus k over the rounded-up half of the clause count | d | $2^{O_d\!\left(k/\sqrt{\lambda(k)}\right)}$ | B / deterministic | `draft` |
+| [Edge Dominating Set / Minimum Maximal Matching](docs/en/general-edge-dominating-set-fpt.md) | Decision | Edge budget k | None | $2^{O\!\left(k\eta(k)^{2/3}/\lambda(k)^{1/6}\right)}$ | B / deterministic | `draft` |
+| [Min–Max Regret Vertex Cover (bipartite, all intervals [0,1])](docs/en/bipartite-unit-interval-vc-regret.md) | Decision | Regret threshold k | None | $2^{O\!\left(k\eta(k)^{2/3}/\lambda(k)^{1/6}\right)}$ | B / deterministic | `draft` |
 
 **Comparison status for all entries:** not systematically surveyed. No best-known-bound or novelty claim is made by inclusion in this table.
 
 ## Alternative reported-formalization bound
 
-Each entry also explicitly depends on `sat26-reported-formal` for the separate, weaker bound below, with its own measure substituted for $x$. The paper bound and this bound are alternatives under their respective assumptions; the reported formalization is not independently checked by this repository.
+Entries with a direct $A(x)$ or $B(x)$ bound also give the following alternative under `sat26-reported-formal`, with their measure substituted for $x$. Entries with a composed bound state their own dependencies.
 
 $$
 2^{O(x(\log\log x)^2/\sqrt{\log x})}L^{O(1)}

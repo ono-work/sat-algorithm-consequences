@@ -2,7 +2,7 @@
 
 # Conditional exact exponential-time consequence catalog
 
-Data date: 2026-12-10
+Data date: 2026-12-12
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 
@@ -47,7 +47,7 @@ $$
 
 ## Alternative reported-formalization bound
 
-Each entry also explicitly depends on `sat26-reported-formal` for the separate, weaker bound below, with its own measure substituted for $x$. The paper bound and this bound are alternatives under their respective assumptions; the reported formalization is not independently checked by this repository.
+Entries with a direct $A(x)$ or $B(x)$ bound also give the following alternative under `sat26-reported-formal`, with their measure substituted for $x$. Entries with a composed bound state their own dependencies.
 
 $$
 2^{O(x(\log\log x)^2/\sqrt{\log x})}L^{O(1)}

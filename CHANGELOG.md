@@ -1,5 +1,11 @@
 # Changelog / 更新履歴
 
+## 2026-12-12 — Fixed-width A/B FPT bounds / 固定幅A/BのFPT上界
+
+- The FPT table now displays the fixed-width A/B premise, the resulting factor and the algorithm mode. Composed entries specify their actual dependencies.
+- Added ten bilingual entries. General Edge Dominating Set and bipartite all-[0,1] Vertex Cover regret use a width-three re-encoding and the sparse B premise. Max Leaf Spanning Tree uses exact counting under A for the improved exponent. The FVS entry records the published statement with the weaker counting rate implied by A.
+- FPT本表に固定幅の A/B 仮定・合成後の時間因子・決定性／乱択の別を示し、日英10項目を追加しました。一般 EDS と全区間 [0,1] の二部 Vertex Cover 後悔は幅3の再符号化で B を適用します。Max Leaf Spanning Tree は A の正確な計数により指数を改善し、FVS は A が含意する計数仮定の下で原典の定理を記録します。
+
 ## 2026-12-10 — After ETH parameterized algorithms / After ETH後のパラメータ化アルゴリズム
 
 - Added Koana–Kumabe, *On Problems Exactly as Hard as FPT = W[1]* (arXiv:2612.10657v1), to the shared source register and the complexity/FPT companion notes.

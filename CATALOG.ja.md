@@ -2,7 +2,7 @@
 
 # 条件付きアルゴリズム帰結カタログ
 
-データ更新日：2026-12-10
+データ更新日：2026-12-12
 
 > **条件付きカタログ。確認状態は各項目に明記しています。** 未確認の項目は草稿であり、AIによる監査と人による確認は区別して記録します。計算量は指定したSATの仮定に依存します。スキーマ検証と生成物の一致確認は機械的なチェックであり、数学的な証明検証や元の結果の正しさの認定ではありません。
 
@@ -19,28 +19,40 @@ B(x) &= 2^{O(x/\sqrt{\log x})}.
 \end{aligned}
 $$
 
+SAT仮定欄のAは固定幅・一般密度、Bは固定幅・疎なCNFの正確な計数です。式で示した因子は、対応する仮定から得られる対象問題の時間因子です。$\lambda(k)=\log_2(k+2)$、$\eta(k)=\log_2\log_2(k+4)$ とします。
+
 ## FPT
 
 [この区分の一覧を開く](FPT.ja.md)
 
-| 問題 | 問題の版 | パラメータ | 固定定数 | 計算時間の因子 | 確認 |
-| --- | --- | --- | --- | --- | --- |
-| [Vertex Cover](docs/ja/vertex-cover-solution-size.md) | 判定 | 解サイズの上限 k | なし | $A(k)$ | `ai-audited` |
-| [Cluster Vertex Deletion](docs/ja/cluster-vertex-deletion.md) | 判定 | 削除頂点数の上限 k | なし | $A(k)$ | `draft` |
-| [Bounded-Degree Vertex Deletion](docs/ja/bounded-degree-vertex-deletion.md) | 判定 | 削除頂点数の上限 k | d | $A(k)$ | `draft` |
-| [Component Order Connectivity](docs/ja/component-order-connectivity.md) | 判定 | 削除頂点数の上限 k | ell | $A(k)$ | `draft` |
-| [固定qのList Coloring](docs/ja/list-coloring-vertex-cover.md) | 判定 | vertex cover number k | q | $A(k)$ | `draft` |
-| [cographへの距離による固定qのList Coloring](docs/ja/list-coloring-cograph-deletion.md) | 判定 | cograph vertex deletion number k | q | $A(k)$ | `draft` |
-| [固定領域・固定arityのCSP](docs/ja/finite-csp-primal-vertex-cover.md) | 判定 | primal graphのvertex cover number k | q, r | $A(k)$ | `draft` |
-| [次数有界グラフのIndependent Set](docs/ja/bounded-degree-independent-set.md) | 判定 | 目標独立集合サイズ k | Delta | $B(k)$ | `draft` |
-| [次数有界グラフのDominating Set](docs/ja/bounded-degree-dominating-set.md) | 判定 | 解サイズの上限 k | Delta | $B(k)$ | `draft` |
-| [出現回数有界のd-Hitting Set](docs/ja/bounded-occurrence-hitting-set.md) | 判定 | 選ぶ要素数の上限 k | d, r | $B(k)$ | `draft` |
-| [出現回数有界のd-Set Packing](docs/ja/bounded-occurrence-set-packing.md) | 判定 | 選ぶ互いに素な集合の目標個数 k | d, r | $B(k)$ | `draft` |
-| [固定領域・固定arityのMax-CSP](docs/ja/max-csp-absolute-target.md) | 判定 | 満たす制約数の絶対目標 k | q, r | $B(k)$ | `draft` |
-| [有界次数グラフのEdge Dominating Set](docs/ja/bounded-degree-edge-dominating-set.md) | 判定 | 選択辺数の上限 k | maximum degree Δ ≥ 1 | $B(k)$ | `ai-audited` |
-| [Vertex Coverが小さいグラフのMaximum Clique](docs/ja/clique-vertex-cover.md) | 最適化 | 入力グラフのvertex cover number k | なし | $A(k)$ | `ai-audited` |
-| [Vertex Coverが小さいグラフの指定サイズClique計数](docs/ja/count-cliques-vertex-cover.md) | 計数 | vertex cover number k。求めるクリークサイズℓは入力の一部 | なし | $A(k)$ | `ai-audited` |
-| [出現回数の比が有界な固定ランクHitting Set](docs/ja/bounded-ratio-occurrence-hitting-set.md) | 判定 | 選ぶ要素数の上限 k | d, R | $A(k)$ | `ai-audited` |
+| 問題 | 問題の版 | パラメータ | 固定定数 | 計算時間の因子 | SAT仮定・方式 | 確認 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Vertex Cover](docs/ja/vertex-cover-solution-size.md) | 判定 | 解サイズの上限 k | なし | $A(k)$ | A / 決定的 | `ai-audited` |
+| [Cluster Vertex Deletion](docs/ja/cluster-vertex-deletion.md) | 判定 | 削除頂点数の上限 k | なし | $A(k)$ | A / 決定的 | `draft` |
+| [Bounded-Degree Vertex Deletion](docs/ja/bounded-degree-vertex-deletion.md) | 判定 | 削除頂点数の上限 k | d | $A(k)$ | A / 決定的 | `draft` |
+| [Component Order Connectivity](docs/ja/component-order-connectivity.md) | 判定 | 削除頂点数の上限 k | ell | $A(k)$ | A / 決定的 | `draft` |
+| [固定qのList Coloring](docs/ja/list-coloring-vertex-cover.md) | 判定 | vertex cover number k | q | $A(k)$ | A / 決定的 | `draft` |
+| [cographへの距離による固定qのList Coloring](docs/ja/list-coloring-cograph-deletion.md) | 判定 | cograph vertex deletion number k | q | $A(k)$ | A / 決定的 | `draft` |
+| [固定領域・固定arityのCSP](docs/ja/finite-csp-primal-vertex-cover.md) | 判定 | primal graphのvertex cover number k | q, r | $A(k)$ | A / 決定的 | `draft` |
+| [次数有界グラフのIndependent Set](docs/ja/bounded-degree-independent-set.md) | 判定 | 目標独立集合サイズ k | Delta | $B(k)$ | B / 決定的 | `draft` |
+| [次数有界グラフのDominating Set](docs/ja/bounded-degree-dominating-set.md) | 判定 | 解サイズの上限 k | Delta | $B(k)$ | B / 決定的 | `draft` |
+| [出現回数有界のd-Hitting Set](docs/ja/bounded-occurrence-hitting-set.md) | 判定 | 選ぶ要素数の上限 k | d, r | $B(k)$ | B / 決定的 | `draft` |
+| [出現回数有界のd-Set Packing](docs/ja/bounded-occurrence-set-packing.md) | 判定 | 選ぶ互いに素な集合の目標個数 k | d, r | $B(k)$ | B / 決定的 | `draft` |
+| [固定領域・固定arityのMax-CSP](docs/ja/max-csp-absolute-target.md) | 判定 | 満たす制約数の絶対目標 k | q, r | $B(k)$ | B / 決定的 | `draft` |
+| [有界次数グラフのEdge Dominating Set](docs/ja/bounded-degree-edge-dominating-set.md) | 判定 | 選択辺数の上限 k | maximum degree Δ ≥ 1 | $B(k)$ | B / 決定的 | `ai-audited` |
+| [Vertex Coverが小さいグラフのMaximum Clique](docs/ja/clique-vertex-cover.md) | 最適化 | 入力グラフのvertex cover number k | なし | $A(k)$ | A / 決定的 | `ai-audited` |
+| [Vertex Coverが小さいグラフの指定サイズClique計数](docs/ja/count-cliques-vertex-cover.md) | 計数 | vertex cover number k。求めるクリークサイズℓは入力の一部 | なし | $A(k)$ | A / 決定的 | `ai-audited` |
+| [出現回数の比が有界な固定ランクHitting Set](docs/ja/bounded-ratio-occurrence-hitting-set.md) | 判定 | 選ぶ要素数の上限 k | d, R | $A(k)$ | A / 決定的 | `ai-audited` |
+| [固定ランク Hitting Set](docs/ja/hitting-set-fixed-rank-budget.md) | 判定 | 解サイズの上限 k | d | $2^{O_d\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | A / 決定的 | `draft` |
+| [Split Vertex Deletion](docs/ja/split-vertex-deletion.md) | 判定 | 頂点削除予算 k | なし | $2^{O\!\left(k\eta(k)/\sqrt{\lambda(k)}\right)}$ | A / 決定的 | `draft` |
+| [Tournament Feedback Vertex Set](docs/ja/tournament-fvs-budget-fpt.md) | 判定 | 頂点削除予算 k | なし | $2^{O\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | A / 決定的 | `draft` |
+| [Cluster Editing](docs/ja/cluster-editing-budget-fpt.md) | 判定 | 辺の編集予算 k | なし | $2^{O\!\left(k\eta(k)^{1/9}/\lambda(k)^{1/18}\right)}$ | A / 決定的 | `draft` |
+| [固定 q の彩色・リスト彩色（有界 treedepth までの距離）](docs/ja/list-coloring-bounded-treedepth-deletion.md) | 判定 | treedepth を h 以下にする最小頂点削除数 k | q, h | $2^{O_{q,h}\!\left(k\eta(k)/\sqrt{\lambda(k)}\right)}$ | A / 決定的 | `draft` |
+| [Maximum Leaf Spanning Tree](docs/ja/max-leaf-spanning-tree.md) | 判定 | 必要な葉の数 k | なし | $2^{O\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | A / 片側誤り乱択 | `draft` |
+| [Feedback Vertex Set](docs/ja/feedback-vertex-set-budget.md) | 判定 | 頂点削除予算 k | なし | $2^{O\!\left(k\eta(k)^{3/19}/\lambda(k)^{1/38}\right)}$ | A / 片側誤り乱択 | `draft` |
+| [Max d-SAT Above Half](docs/ja/max-d-sat-above-half.md) | 判定 | 節数の半分を切り上げた値からの超過 k | d | $2^{O_d\!\left(k/\sqrt{\lambda(k)}\right)}$ | B / 決定的 | `draft` |
+| [Edge Dominating Set／Minimum Maximal Matching](docs/ja/general-edge-dominating-set-fpt.md) | 判定 | 辺数の上限 k | なし | $2^{O\!\left(k\eta(k)^{2/3}/\lambda(k)^{1/6}\right)}$ | B / 決定的 | `draft` |
+| [最小最大後悔 Vertex Cover（二部・全区間 [0,1]）](docs/ja/bipartite-unit-interval-vc-regret.md) | 判定 | 後悔値の上限 k | なし | $2^{O\!\left(k\eta(k)^{2/3}/\lambda(k)^{1/6}\right)}$ | B / 決定的 | `draft` |
 
 ## 厳密指数時間アルゴリズム
 
@@ -74,7 +86,7 @@ $$
 
 ## 報告された形式化の仮定による別の上界
 
-各項目には、以下の別の、より弱い上界を得るための `sat26-reported-formal` への依存も明記し、$x$ にその項目の尺度を代入します。原稿由来の上界とこちらの上界は、それぞれ対応する仮定のもとでの代替的な主張です。このリポジトリは報告された形式化を独立に検証していません。
+直接の $A(x)$・$B(x)$ 上界を持つ項目では、尺度を $x$ に代入すると `sat26-reported-formal` の下で以下の別上界が得られます。合成した上界の依存先は各項目に記します。
 
 $$
 2^{O(x(\log\log x)^2/\sqrt{\log x})}L^{O(1)}

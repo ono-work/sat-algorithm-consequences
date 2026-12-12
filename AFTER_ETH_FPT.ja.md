@@ -31,7 +31,7 @@
 | Clause-Based \(d\)-SAT | \(2^{O_d(M/\sqrt{\log M})}\) |
 | Counting \(d\)-SAT | \(2^{O_d(N(\log\log N)^2/\sqrt{\log N})}\) |
 
-最初の定性的仮定は，固定幅3SATに対する実効的な劣指数時間アルゴリズムを要求する。Quantitative \(d\)-SAT は，本カタログの \`sat26-general\` と同型の変数数依存を用いる。Counting \(d\)-SAT は，正確な計数を必要とする連結性問題で用いられる。
+最初の定性的仮定は，固定幅3SATに対する実効的な劣指数時間アルゴリズムを要求する。Quantitative \(d\)-SAT は，本カタログの \`sat26-general\` と固定幅で同じ変数数依存を持つ。原典の仮定はさらに、節幅が増える場合にも計算量の幅依存を明示し、一般 EDS の定理5.4はその一様性を使う。Counting \(d\)-SAT は，正確な計数を必要とする連結性問題で用いられる。
 
 ## 3．代表的なFPT帰結
 
@@ -156,7 +156,7 @@ Section 4ではminiaturizationも整理され，4問題それぞれについて
 1. [Vertex Cover](docs/ja/vertex-cover-solution-size.md) に，この論文を直接の体系的な一次資料として追加した。
 2. 「一般 \(d\)-Hitting Set」「Cluster Editing」「Tournament Feedback Vertex Set」の候補記録は，問題自体の未解決性ではなく，**単純な直接符号化／カーネル代入経路の障害**として残す。このプレプリントが別技法で劣指数パラメータ化アルゴリズムを与えていることを明記した。
 3. 本ページを，SAT高速化後のパラメータ化アルゴリズム研究を追うための基準文献ページとして使う。
-4. 現在の自動生成カタログは \(A(k)\) / \(B(k)\) の二種類のプロファイルを前提にしており，この論文の \(d\)-Hitting Set，Cluster Editing，Max Leaf Spanning Tree などの独自の対数指数を直接表せない。スキーマを拡張するまでは，これらを本ページで記録する。
+4. [FPT本表](FPT.ja.md)では、固定幅の A/B から確認できる上界を元の仮定と共に掲載する。一般 EDS の定理5.4は節幅が $k$ とともに増える一様な SAT 仮定を使う。A/B 版では §5.1 の候補辺集合を幅3で再符号化し、B の下で指数 $O(k(\log\log k)^{2/3}/(\log k)^{1/6})$ を得る。全区間 $[0,1]$ の二部 Vertex Cover 後悔にも同じ上界が移る。Max Leaf Spanning Tree では正確な計数の A を用いると、原典の $(\log\log k)^3$ が $(\log\log k)^2$ になる。
 
 ## 6．出典
 

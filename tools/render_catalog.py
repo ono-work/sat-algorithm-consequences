@@ -237,19 +237,25 @@ def validate(data: Any) -> dict[str, Any]:
         validate_review(entry, path, history_required=True)
         strings(field(entry, "fixed_constants", path), f"{path}.fixed_constants")
         kind = field(entry, "bound_kind", path)
-        one_of(kind, {"general", "sparse"}, f"{path}.bound_kind")
+        one_of(kind, set(REQUIRED_DEPENDENCIES), f"{path}.bound_kind")
         deps = strings(field(entry, "depends_on", path), f"{path}.depends_on", nonempty=True)
         if len(set(deps)) != len(deps):
             fail(f"{path}.depends_on", "duplicate assumption IDs")
         for dep in deps:
             if dep not in assumption_ids:
                 fail(f"{path}.depends_on", f"unknown assumption {dep!r}")
-        missing = REQUIRED_DEPENDENCIES[kind] - set(deps)
+        custom = entry.get("bound_factor_tex")
+        missing = ({f"sat26-{kind}"} if custom is not None else REQUIRED_DEPENDENCIES[kind]) - set(deps)
         if missing:
             fail(f"{path}.depends_on", f"{kind} entries require {', '.join(sorted(missing))}")
-        encoding = mapping(field(entry, "encoding", path), f"{path}.encoding")
-        for key in ("variables_tex", "clauses_tex", "width_tex"):
-            text_field(encoding, key, f"{path}.encoding")
+        if custom is not None:
+            string(custom, f"{path}.bound_factor_tex")
+            exact(entry["track"], "fpt", f"{path}.track")
+            one_of(field(entry, "algorithm_mode", path), {"deterministic", "one-sided-randomized"}, f"{path}.algorithm_mode")
+        if custom is None or "encoding" in entry:
+            encoding = mapping(field(entry, "encoding", path), f"{path}.encoding")
+            for key in ("variables_tex", "clauses_tex", "width_tex"):
+                text_field(encoding, key, f"{path}.encoding")
         validate_source_refs(entry, path, sources, nonempty=entry["origin"] == "source-corollary")
         for lang in LANGUAGES:
             localized = mapping(field(entry, lang, path), f"{path}.{lang}")
@@ -361,8 +367,8 @@ def index_table(entries: list[dict[str, Any]], track: str, lang: str) -> list[st
     if not entries:
         return [choose(lang, "No entries are recorded in this track yet.", "この区分の項目はまだ記録されていません。"), ""]
     if track == "fpt":
-        headers = choose(lang, ["Problem", "Variant", "Parameter", "Fixed constants", "Bound factor", "Review"],
-                         ["問題", "問題の版", "パラメータ", "固定定数", "計算時間の因子", "確認"])
+        headers = choose(lang, ["Problem", "Variant", "Parameter", "Fixed constants", "Bound factor", "SAT premise / algorithm", "Review"],
+                         ["問題", "問題の版", "パラメータ", "固定定数", "計算時間の因子", "SAT仮定・方式", "確認"])
     else:
         headers = choose(lang, ["Problem", "Variant", "Size measure", "Bound factor", "Review"],
                          ["問題", "問題の版", "サイズ尺度", "計算時間の因子", "確認"])
@@ -375,8 +381,12 @@ def index_table(entries: list[dict[str, Any]], track: str, lang: str) -> list[st
                       ", ".join(entry["fixed_constants"]) or choose(lang, "None", "なし")]
         else:
             middle = [variant_label(entry["variant"], lang), inline_math(entry["measure_tex"])]
+        bound = entry.get("bound_factor_tex", f"{factor}({entry['measure_tex']})")
+        mode = choose(lang, "one-sided randomized", "片側誤り乱択") if entry.get(
+            "algorithm_mode") == "one-sided-randomized" else choose(lang, "deterministic", "決定的")
+        scope = [f"{factor} / {mode}"] if track == "fpt" else []
         rows.append([f"[{local['name']}](docs/{lang}/{entry['id']}.md)", *middle,
-                     inline_math(f"{factor}({entry['measure_tex']})"), f"`{entry['review_status']}`"])
+                     inline_math(bound), *scope, f"`{entry['review_status']}`"])
     return table(headers, rows)
 
 
@@ -426,6 +436,10 @@ def render_index(data: dict[str, Any], lang: str, track: str | None = None) -> s
               "B(x) &= " + time_bound("sparse", "x", include_polynomial=False) + ".",
               r"\end{aligned}", "$$", ""]
     selected = [entry for entry in data["entries"] if track is None or entry["track"] == track]
+    if track != "exact" and any("bound_factor_tex" in entry for entry in selected):
+        lines += [choose(lang,
+                         "A and B in the SAT-premise column mean the fixed-width general-density and sparse exact-counting profiles, respectively. An explicit bound is the resulting problem time factor under the indicated premise. Write $\\lambda(k)=\\log_2(k+2)$ and $\\eta(k)=\\log_2\\log_2(k+4)$.",
+                         "SAT仮定欄のAは固定幅・一般密度、Bは固定幅・疎なCNFの正確な計数です。式で示した因子は、対応する仮定から得られる対象問題の時間因子です。$\\lambda(k)=\\log_2(k+2)$、$\\eta(k)=\\log_2\\log_2(k+4)$ とします。"), ""]
     if track is None:
         for section_track in ("fpt", "exact"):
             section_entries = [entry for entry in selected if entry["track"] == section_track]
@@ -437,14 +451,14 @@ def render_index(data: dict[str, Any], lang: str, track: str | None = None) -> s
     lines += index_comparisons(selected, lang)
     lines += [choose(lang, "## Alternative reported-formalization bound", "## 報告された形式化の仮定による別の上界"), "",
               choose(lang,
-                     "Each entry also explicitly depends on `sat26-reported-formal` for the separate, weaker bound below, with its own measure substituted for $x$. The paper bound and this bound are alternatives under their respective assumptions; the reported formalization is not independently checked by this repository.",
-                     "各項目には、以下の別の、より弱い上界を得るための `sat26-reported-formal` への依存も明記し、$x$ にその項目の尺度を代入します。原稿由来の上界とこちらの上界は、それぞれ対応する仮定のもとでの代替的な主張です。このリポジトリは報告された形式化を独立に検証していません。"), "",
+                      "Entries with a direct $A(x)$ or $B(x)$ bound also give the following alternative under `sat26-reported-formal`, with their measure substituted for $x$. Entries with a composed bound state their own dependencies.",
+                      "直接の $A(x)$・$B(x)$ 上界を持つ項目では、尺度を $x$ に代入すると `sat26-reported-formal` の下で以下の別上界が得られます。合成した上界の依存先は各項目に記します。"), "",
               "$$", time_bound("formal", "x"), "$$", ""]
     return finish(lines)
 
 
 def render_entry(data: dict[str, Any], entry: dict[str, Any], lang: str) -> str:
-    local, enc = entry[lang], entry["encoding"]
+    local, enc = entry[lang], entry.get("encoding")
     lines = banner(data, lang, local["name"])
     other = "en" if lang == "ja" else "ja"
     lines += [f"[{choose(lang, 'Catalog', '一覧')}]({('../../' + filename('CATALOG', lang))}) · "
@@ -476,19 +490,27 @@ def render_entry(data: dict[str, Any], entry: dict[str, Any], lang: str) -> str:
         lines += [f"- [`{assumption_id}`](../../{filename('ASSUMPTIONS', lang)}#{assumption_id})"]
     paper_id = "sat26-sparse" if entry["bound_kind"] == "sparse" else "sat26-general"
     lines += ["", choose(lang, f"Conditional on `{paper_id}`:", f"`{paper_id}` を仮定した場合："), "",
-              "$$", time_bound(entry["bound_kind"], entry["measure_tex"]), "$$", "",
-              choose(lang, "Alternatively, conditional on `sat26-reported-formal`:", "別途、`sat26-reported-formal` を仮定した場合："), "",
-              "$$", time_bound("formal", entry["measure_tex"]), "$$", "",
-              choose(lang,
+              "$$", entry["bound_factor_tex"] + r"L^{O(1)}" if "bound_factor_tex" in entry
+              else time_bound(entry["bound_kind"], entry["measure_tex"]), "$$", ""]
+    if "bound_factor_tex" in entry:
+        mode = choose(lang, "One-sided randomized (no false positives).", "片側誤りの乱択（偽陽性なし）。") if entry[
+            "algorithm_mode"] == "one-sided-randomized" else choose(lang, "Deterministic.", "決定的。")
+        lines += [mode + choose(lang, r" Here $L$ is the original input length, $\lambda(k)=\log_2(k+2)$, and $\eta(k)=\log_2\log_2(k+4)$.",
+                                r" $L$ は元の入力長、$\lambda(k)=\log_2(k+2)$、$\eta(k)=\log_2\log_2(k+4)$ です。"), ""]
+    else:
+        lines += [choose(lang, "Alternatively, conditional on `sat26-reported-formal`:", "別途、`sat26-reported-formal` を仮定した場合："), "",
+                  "$$", time_bound("formal", entry["measure_tex"]), "$$", "",
+                  choose(lang,
                      "The resulting algorithm is deterministic and uses polynomial space, conditional on the corresponding assumption and this derivation. $L$ denotes the original input length; constants may depend on the stated fixed constants. Logarithms in asymptotic bounds may be regularized when the declared measure is small.",
-                     "対応する仮定と本導出のもとで、決定的・多項式領域のアルゴリズムを得ます。$L$ は元の入力長であり、隠れた定数は明記した固定定数に依存し得ます。漸近上界の対数は、指定した尺度が小さい場合に適宜正則化します。"), "",
-              choose(lang, "## Preprocessing", "## 前処理"), "", local["preprocessing"], "",
-              choose(lang, "## Encoding size", "## 符号化のサイズ"), ""]
-    lines += table(choose(lang, ["Quantity", "Bound"], ["量", "上界"]), [
-        [choose(lang, "Boolean variables, including auxiliaries", "補助変数を含むBoolean変数数"), inline_math(enc["variables_tex"])],
-        [choose(lang, "Clauses", "節数"), inline_math(enc["clauses_tex"])],
-        [choose(lang, "Maximum clause width", "最大節幅"), inline_math(enc["width_tex"])],
-    ])
+                     "対応する仮定と本導出のもとで、決定的・多項式領域のアルゴリズムを得ます。$L$ は元の入力長であり、隠れた定数は明記した固定定数に依存し得ます。漸近上界の対数は、指定した尺度が小さい場合に適宜正則化します。"), ""]
+    lines += [choose(lang, "## Preprocessing", "## 前処理"), "", local["preprocessing"], ""]
+    if enc is not None:
+        lines += [choose(lang, "## Encoding size", "## 符号化のサイズ"), ""]
+        lines += table(choose(lang, ["Quantity", "Bound"], ["量", "上界"]), [
+            [choose(lang, "Boolean variables, including auxiliaries", "補助変数を含むBoolean変数数"), inline_math(enc["variables_tex"])],
+            [choose(lang, "Clauses", "節数"), inline_math(enc["clauses_tex"])],
+            [choose(lang, "Maximum clause width", "最大節幅"), inline_math(enc["width_tex"])],
+        ])
     lines += [choose(lang, "## Derivation", "## 導出"), ""]
     for number, paragraph in enumerate(local["derivation"], 1):
         lines += [f"{number}. {paragraph}", ""]

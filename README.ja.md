@@ -48,6 +48,8 @@ $$
 
 ## 現在の内容
 
+12月12日の更新では、[FPT本表](FPT.ja.md)で固定幅 A/B のどちらを使うかと、合成後の上界を明記しました。Cluster Editing、固定ランク Hitting Set、二つの葉・閉路の問題、一般 EDS と二部 Vertex Cover 後悔などを追加しました。一般 EDS と後悔は、幅3の符号化から従う上界を掲載しています。
+
 さらに12月10日の更新で，Koana–Kumabe の [*On Problems Exactly as Hard as FPT = W[1]*](https://arxiv.org/abs/2612.10657) を追加しました．[計算量理論の第4.1節](COMPLEXITY.ja.md)を，「Connected Vertex Cover に劣指数時間があれば FPT = W[1]」という片方向の障壁から，**Set Cover（universe size），Unweighted Steiner Tree（terminal数），Connected Vertex Cover（解サイズ），Directed $k$-Path（$k$）の各 $2^{o(p)}\mathrm{poly}$ と $\mathrm{FPT}=\mathrm{W[1]}$ がすべて同値**というTheorem 1.1を中心に書き換えました．Theorem 1.2のmultilinear monomial detection，Section 3の $O(h(k)\log n)$ 型の逆向き帰着，Section 4のminiaturizationとの同値も記録しています．これにより，現在の固定幅SAT高速化から得られる $\mathrm{FPT}=\mathrm{M[1]}$ と，さらに強い $\mathrm{FPT}=\mathrm{W[1]}$ の間の壁を，自然なアルゴリズム問題として具体的に表せるようになりました．
 
 同じ12月10日の追記で，Cluster Editing の Theorem 1.2 の指数の転記を修正しました。正しくは分子が $k(\log\log(k+4))^{1/9}$ で，$k$ は $1/9$ 乗の外です。また，Kundu–Panolan–Saurabh–Zehavi の第2の *After ETH* 論文 [*Canonical Sparsification for Set Packing and Covering*](https://arxiv.org/abs/2612.10660) の Theorem 5.4 を追加しました。Quantitative $d$-SAT Assumption の下で，一般グラフの Edge Dominating Set / Minimum Maximal Matching を決定的 $2^{O(k(\log\log k)^4/\sqrt{\log k})}|G|^{O(1)}$ 時間で解きます。これにより一般 EDS の候補記録は「直接カーネル＋SAT経路の障害」として残しつつ，問題自体には別技法による劣指数アルゴリズムがあることを明記しました。さらに，二部グラフで全頂点の費用区間が $[0,1]$ の Vertex Cover min-max regret について，最適後悔値が Minimum Maximal Matching / Edge Dominating Set の最適値と一致することから，**regret $\le k$ 判定にも同じ $k$ と同じ時間上界がそのまま移る**ことを専用ページにカタログ側の系として記録しました。
@@ -70,7 +72,7 @@ $$
 
 同日の先の更新では、[Vertex Coverの導出](docs/ja/vertex-cover-solution-size.md)と[個数制約の符号化の解説](METHODS.md)に、具体的なゲートの節、計算例、変数O(k)・節O(k²)の区別を追記しました。また、[最大次数を固定したEdge Dominating Set](docs/ja/bounded-degree-edge-dominating-set.md)と、[辺数を尺度とする厳密最適化](docs/ja/exact-edge-dominating-set.md)を追加しました。一般グラフで解サイズだけをパラメータにした場合は、[候補・障害](CANDIDATES.ja.md)に未導出の項目として別に記録しています。
 
-**FPT 16項目、厳密アルゴリズム19項目の計35項目**と、**11項目の候補・障害の記録**を英日で収録しています。10月28日の包含排除の更新で追加・更新した12項目と、先に確認したVC・EDSの3項目を合わせた **15項目** に、対象範囲を限定した **AI監査** の記録があります。一般EDSとEuclidean TSPの候補にも範囲限定のAI監査を記録し、残る20項目と候補9項目は **draft** です。11月7日の更新では、このうち5項目に出典の帰属に限定した確認を追加し、確認済み項目の件数は変えていません。解説の各節に対する確認は、その解説内で別に記録します。人間による確認の記録はありません。調査・導出・記述の大部分はCodexによるもので、AI監査は元のSAT定理の認定や人間による正しさの検証に代わるものではありません。計数と非重み付き最適化は別の版として記録し、明記した項目では最適解の復元も扱います。現在の最良アルゴリズムとの系統的比較は今後の調査項目です。Perfect Matchingの項目では、permanentの古典的な比較用上界だけを、その範囲を明記して収録しています。
+**FPT 26項目、厳密アルゴリズム19項目の計45項目**と、**11項目の候補・障害の記録**を英日で収録しています。10月28日の包含排除の更新で追加・更新した12項目と、先に確認したVC・EDSの3項目を合わせた **15項目** に、対象範囲を限定した **AI監査** の記録があります。一般EDSとEuclidean TSPの候補にも範囲限定のAI監査を記録し、残る30項目と候補9項目は **draft** です。11月7日の更新では、このうち5項目に出典の帰属に限定した確認を追加し、確認済み項目の件数は変えていません。解説の各節に対する確認は、その解説内で別に記録します。人間による確認の記録はありません。調査・導出・記述の大部分はCodexによるもので、AI監査は元のSAT定理の認定や人間による正しさの検証に代わるものではありません。計数と非重み付き最適化は別の版として記録し、明記した項目では最適解の復元も扱います。現在の最良アルゴリズムとの系統的比較は今後の調査項目です。Perfect Matchingの項目では、permanentの古典的な比較用上界だけを、その範囲を明記して収録しています。
 
 | 区分 | 代表的な対象 | 主な尺度 |
 | --- | --- | --- |

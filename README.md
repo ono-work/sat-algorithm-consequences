@@ -81,7 +81,7 @@ The catalog contains **45 entries: 26 FPT and 19 exact-algorithm entries**, plus
 | [Complexity theory](COMPLEXITY.md) | Class equalities, M[1]-complete examples, XP/XNLP and simultaneous time–space bounds, SH/#SH lower bounds and parameter dependence, limits of classical-class conclusions, and circuit lower bounds | Declared class, parameter, reduction type, and model |
 | [Candidates and obstacles](CANDIDATES.md) | Incomplete routes including unrestricted Edge Dominating Set by solution size, dense permanent by matrix dimension, Hamiltonian Cycle, Chromatic Number, binary-weight problems, and Euclidean TSP | The specific target scale, not a generic problem-name claim |
 
-Three qualitative exact-counting consequences—independent sets, fixed-color colorings and perfect matchings—already appear in the source manuscript's Corollary 1.3. Their entries are labeled `source-corollary`, with quantitative refinements identified. Other entries record `catalog-deduction`. These provenance labels do not assert novelty.
+For both FPT and exact algorithms, `source-corollary` means that a cited source explicitly states the qualitative consequence. The quantitative bound may still be derived in this catalog. We use `catalog-deduction` when the catalog derives the consequence itself. These provenance labels do not assert novelty.
 
 ## What an entry records
 

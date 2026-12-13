@@ -35,7 +35,7 @@ The qualitative premise asks for an effective subexponential algorithm for fixed
 
 ## 3. Representative parameterized consequences
 
-The table below records representative claims from the two *After ETH* preprints; each running time also has a polynomial factor in the original input length.
+The table below records representative parameterized consequences from the recent *After ETH* line of work; each running time also has a polynomial factor in the original input length.
 
 | Problem and parameter | Premise | Stated running time | Randomization |
 | --- | --- | --- | --- |
@@ -47,6 +47,9 @@ The table below records representative claims from the two *After ETH* preprints
 | Max Leaf Spanning Tree; target \(k\) leaves | Counting \(d\)-SAT | \(2^{O(k(\log\log k)^3/\sqrt{\log k})}|I|^{O(1)}\) | one-sided randomized |
 | Feedback Vertex Set; deletion budget \(k\) | Counting \(d\)-SAT | \(2^{O(k(\log\log k)^{3/19}/(\log k)^{1/38})}|I|^{O(1)}\) | one-sided randomized; the full treatment is partly deferred to a companion paper |
 | Edge Dominating Set / Minimum Maximal Matching; edge budget \(k\) | Quantitative \(d\)-SAT | \(2^{O(k(\log\log k)^4/\sqrt{\log k})}|G|^{O(1)}\) | deterministic |
+| $d$-Set Packing; target $k$ | Quantitative $d$-SAT | $2^{O_d(k(\log\log k)^4/\sqrt{\log k})}|I|^{O_d(1)}$ | deterministic |
+| $d$-Set Cover; budget $k$ | Quantitative $d$-SAT | $2^{O_d(k(\log\log k)^4/\sqrt{\log k})}|I|^{O_d(1)}$ | deterministic |
+| Max $k$-Coverage; budget $k$ | Quantitative $d$-SAT | $2^{O_d(k(\log\log k)^4/\sqrt{\log k})}|I|^{O_d(1)}$ | deterministic |
 
 The paper also treats Split Vertex Deletion, \(\mathcal H\)-Vertex Deletion, MaxSAT Above Half, Directed Steiner Tree, Strongly Connected Steiner Subgraph, Maximum Leaf Out-Branching, and further applications. See Table 1 and Appendix D of the preprint.
 
@@ -57,6 +60,20 @@ Theorem 1.1 and Section 5 apply Nemhauser–Trotter to obtain at most \(2k\) ver
 ### \(d\)-Hitting Set
 
 For general fixed \(d\ge2\), known element kernels do not simply give the \(O(k)\)-element universe needed for the direct argument. The paper goes beyond one variable per element by combining solution-preserving sparsification with compact bucket/address encodings. Thus the catalog should no longer treat general \(d\)-Hitting Set as lacking a subexponential parameterized algorithm; the remaining candidate note records only the failure of the direct route.
+
+### $d$-Set Packing / $d$-Set Cover / Max $k$-Coverage
+
+Kundu–Panolan–Saurabh–Zehavi, [*After ETH: Canonical Sparsification for Set Packing and Covering*](https://arxiv.org/abs/2612.10660), systematically handle fixed-rank packing and covering. For fixed $d$ and fixed $\rho>0$, canonical sparsification enumerates, in $2^{\rho k}|I|^{O_d(1)}$ time, subfamilies of size $O_{d,\rho}(k)$ so that whenever a $k$-packing exists, one output contains the canonical packing in full.
+
+Combined with the short-address SAT encoding, the Quantitative $d$-SAT Assumption gives deterministic
+
+$
+2^{O_d\!\left(k(\log\log k)^4/\sqrt{\log k}\right)}|I|^{O_d(1)}
+$
+
+algorithms for $d$-Set Packing, $d$-Set Cover, and Max $k$-Coverage. The same form of bound also holds with the **universe size $n$** in place of $k$. Minimum $d$-Set Cover can be optimized in the same form with the optimum cover size $k^*$. For weighted packing and coverage, fixed-range integer weights are exact, while nonnegative binary-rational weights admit a fixed-$\varepsilon$ $(1-\varepsilon)$ approximation.
+
+The fixed-rank condition is crucial. This is consistent with the [Koana–Kumabe W[1] boundary](COMPLEXITY.md#w1-exact-subexp): fixed $d$ admits subexponential universe-size algorithms from the current SAT speedups, while effective $2^{o(n)}\mathrm{poly}$ for unrestricted Set Cover by universe size is equivalent to $\mathrm{FPT}=\mathrm{W[1]}$. The paper itself leaves growing rank, e.g. maximum set size about $\log k$, as an open direction for Set Packing.
 
 ### Cluster Editing
 
@@ -103,6 +120,26 @@ Thus the decision problems **regret \(\le k\)** and **Edge Dominating Set \(\le 
 \]
 
 algorithm for bipartite all-\([0,1]\) interval-regret Vertex Cover. This regret consequence is a **catalog deduction**, not a statement of Theorem 5.4 itself.
+
+### Hamiltonicity: subexponential time by number of vertices
+
+Hamiltonian Cycle is no longer merely an unresolved connectivity-encoding candidate. Koana–Kumabe–Nederlof, [*Subexponential-Time Algorithms for k-Set Cover and Hamiltonicity via Containers*](https://arxiv.org/abs/2612.05927), prove in Theorem 1.2 that directed Hamiltonian Cycle on $n$ vertices can be decided **deterministically** in
+
+$
+2^{O\!\left(n(\log\log n)^2/\sqrt{\log n}\right)}
+$
+
+time and polynomial space. Their container-based sparsification enumerates subexponentially many sparse spanning subgraphs, and each is reduced to a Boolean CSP with total incidence $O(N)$ and solved by their Theorem 2.2. Standard reductions extend the same asymptotic bound to undirected cycles and to Hamiltonian paths. The result is now a positive entry in the exact track of this catalog.
+
+Ajaykrishnan–Lokshtanov–Saurabh–Xue, [*After ETH: Directed Hamiltonicity in Subexponential Time*](https://arxiv.org/abs/2612.06420), give an independent route. For every fixed $\delta\in(0,1/2)$ they obtain a one-sided randomized
+
+$
+2^{O_\delta(n/\log^{1/2-\delta}n)}
+$
+
+algorithm for directed and undirected Hamiltonian Cycle and Path. This route uses the fixed-width **exact-counting** algorithms directly. Theorem 1.2 deterministically enumerates $2^{O(n/\log n)}$ low-outdegree spanning subgraphs and guarantees that one preserves a **minimum-cost Hamiltonian cycle** when one exists. Theorems 1.3–1.4 then build bounded-width CNFs with $O(n\log^\varepsilon n)$ variables and detect Hamiltonicity by whether $\#\mathrm{SAT}(\varphi)$ is nonzero modulo a small prime.
+
+The minimum-cost preservation is structurally interesting for weighted problems, but the subsequent step is an existence test; this does not by itself establish an exact algorithm for general binary-weight TSP.
 
 ### Connectivity
 
@@ -177,5 +214,13 @@ This source changes the catalog as follows.
   - Theorem 1.2: multilinear-monomial detection under \(\mathrm{FPT}=\mathrm{W[1]}\).
   - Section 3: logarithmic-parameter converse reductions.
   - Section 4: miniaturization consequence and further examples.
+
+- Tomohiro Koana, Soh Kumabe, and Jesper Nederlof, [*Subexponential-Time Algorithms for $k$-Set Cover and Hamiltonicity via Containers*](https://arxiv.org/abs/2612.05927), arXiv:2612.05927.
+  - Theorem 1.1: bounded-set-size Set Cover by universe size.
+  - Theorem 1.2 / Section 5.3: deterministic directed Hamiltonian Cycle.
+  - Theorem 2.2 / Appendix A: linear-incidence Boolean CSP profile.
+
+- Ajaykrishnan E S, Daniel Lokshtanov, Saket Saurabh, and Jie Xue, [*After ETH: Directed Hamiltonicity in Subexponential Time*](https://arxiv.org/abs/2612.06420), arXiv:2612.06420v1.
+  - Theorems 1.1–1.4: Hamiltonicity sparsification, modular-counting encoding, and one-sided randomized algorithm.
 
 This page records the sources' claims and has not independently verified the complete proofs.

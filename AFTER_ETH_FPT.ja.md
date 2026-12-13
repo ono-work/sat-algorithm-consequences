@@ -35,7 +35,7 @@
 
 ## 3．代表的なFPT帰結
 
-下表は，2本の *After ETH* プレプリントから代表的な結果を抜粋したもの。いずれも元入力長に関する多項式因子を伴う。
+下表は，最近の *After ETH* 系プレプリントから代表的なパラメータ化結果を抜粋したもの。いずれも元入力長に関する多項式因子を伴う。
 
 | 問題・パラメータ | 前提 | 主張された時間 | 乱択性 |
 | --- | --- | --- | --- |
@@ -46,7 +46,11 @@
 | 固定 \(q,h\) の同問題；treedepth \(\le h\) への削除距離 \(k\) | Quantitative \(d\)-SAT | \(2^{O_{q,h}(k\log\log k/\sqrt{\log k})}n^{O_{q,h}(1)}\) | 決定的 |
 | Max Leaf Spanning Tree；葉の目標数 \(k\) | Counting \(d\)-SAT | \(2^{O(k(\log\log k)^3/\sqrt{\log k})}|I|^{O(1)}\) | 片側誤り乱択 |
 | Feedback Vertex Set；削除予算 \(k\) | Counting \(d\)-SAT | \(2^{O(k(\log\log k)^{3/19}/(\log k)^{1/38})}|I|^{O(1)}\) | 片側誤り乱択；完全な証明は companion paper に委ねる部分あり |
-| Edge Dominating Set / Minimum Maximal Matching；選択辺数の上限 \(k\) | Quantitative \(d\)-SAT | \(2^{O(k(\log\log k)^4/\sqrt{\log k})}|G|^{O(1)}\) | 決定的 |
+| Edge Dominating Set / Minimum Maximal Matching；選択辺数の上限 $k$ | Quantitative $d$-SAT | $2^{O(k(\log\log k)^4/\sqrt{\log k})}|G|^{O(1)}$ | 決定的 |
+| $d$-Set Packing；target $k$ | Quantitative $d$-SAT | $2^{O_d(k(\log\log k)^4/\sqrt{\log k})}|I|^{O_d(1)}$ | 決定的 |
+| $d$-Set Cover；budget $k$ | Quantitative $d$-SAT | $2^{O_d(k(\log\log k)^4/\sqrt{\log k})}|I|^{O_d(1)}$ | 決定的 |
+| Max $k$-Coverage；budget $k$ | Quantitative $d$-SAT | $2^{O_d(k(\log\log k)^4/\sqrt{\log k})}|I|^{O_d(1)}$ | 決定的 |
+
 
 さらに，Split Vertex Deletion，\(\mathcal H\)-Vertex Deletion，MaxSAT Above Half，Directed Steiner Tree，Strongly Connected Steiner Subgraph，Maximum Leaf Out-Branching なども扱われている。完全な一覧は論文の Table 1 と Appendix D を参照する。
 
@@ -57,6 +61,25 @@ Theorem 1.1 と Section 5 は，Nemhauser–Trotter により高々 \(2k\) 頂�
 ### \(d\)-Hitting Set
 
 固定 \(d\ge2\) の一般 \(d\)-Hitting Set では，既知のelement kernelだけでは単純に \(O(k)\) 要素へ落とせない。論文は，solution-preserving sparsification と bucket/address 型のコンパクト符号化を用い，単純な1要素1変数の経路を越えて \(2^{o(k)}|I|^{O(1)}\) を得る。したがって，本カタログの候補欄に残すべきなのは「一般 \(d\)-Hitting Set が未解決」という意味ではなく，**直接の1要素1変数経路が失敗する**という事実である。
+
+### $d$-Set Packing / $d$-Set Cover / Max $k$-Coverage
+
+Kundu–Panolan–Saurabh–Zehavi の [*After ETH: Canonical Sparsification for Set Packing and Covering*](https://arxiv.org/abs/2612.10660) は，fixed rank の packing / covering を体系的に扱います。固定 $d$ と任意の固定 $\rho>0$ に対し，canonical sparsification は $2^{\rho k}|I|^{O_d(1)}$ 時間で，各々 $O_{d,\rho}(k)$ 個の候補集合しか含まないsubfamilyを列挙し，$k$-packingが存在すればそのうち一つがcanonical packingを丸ごと含むようにします。
+
+short-address SAT encodingと組み合わせると，Quantitative $d$-SAT Assumption の下で，$d$-Set Packing，$d$-Set Cover，Max $k$-Coverageはいずれも
+
+$
+2^{O_d\!\left(k(\log\log k)^4/\sqrt{\log k}\right)}|I|^{O_d(1)}
+$
+
+時間で決定的に解けます。同じ形の上界は **universe size $n$ を尺度にしても**成り立ちます。Set Cover ではminimum coverも最適サイズ $k^*$ に依存する同じ形の時間で求められます。weighted packing / coverageについては，固定範囲の整数重みならexact，一般の非負binary rational weightには固定 $\varepsilon$ の $(1-\varepsilon)$-近似です。
+
+ここで最大集合サイズ $d$ は固定です。これは [Koana–Kumabe の一般 Set Cover のW[1]境界](COMPLEXITY.ja.md#w1-exact-subexp) と矛盾しません。むしろ，
+
+- fixed $d$：現在のSAT高速化から universe sizeについても劣指数化できる；
+- unrestricted Set Cover：universe sizeについて effective $2^{o(n)}\mathrm{poly}$ にすること自体が $\mathrm{FPT}=\mathrm{W[1]}$ と同値，
+
+という具体的な境界になります。10660自身も，最大集合サイズが $\lfloor\log_2(k+1)\rfloor$ 程度まで増える場合のSet Packingをopen problemとして残しています。
 
 ### Cluster Editing
 
@@ -103,6 +126,26 @@ R(C)=\alpha(G[C])=|C|-\nu(G[C]),
 \]
 
 時間で決定的に解ける。これは Theorem 5.4 自体の主張ではなく，既存の regret–Minimum Maximal Matching 同値性と組み合わせた**カタログ側の系**である。
+
+### Hamiltonicity：頂点数に関する劣指数時間
+
+Hamiltonian Cycleについては，もはや「連結性を小さいSAT符号化でどう扱うか」という候補だけを残す状況ではありません。Koana–Kumabe–Nederlof の [*Subexponential-Time Algorithms for k-Set Cover and Hamiltonicity via Containers*](https://arxiv.org/abs/2612.05927) の Theorem 1.2 は，$n$ 頂点の directed Hamiltonian Cycle を
+
+$
+2^{O\!\left(n(\log\log n)^2/\sqrt{\log n}\right)}
+$
+
+時間・多項式領域で**決定的**に判定します。container methodでsubexponential個の疎なspanning subgraphを列挙し，各々をtotal incidence $O(N)$ のBoolean CSPへ帰着して，論文のTheorem 2.2を適用します。無向cycleは各辺を両向きarcに置換し，pathは新頂点を1個加える標準帰着で同じ漸近上界になります。この結果は本カタログのexact本表へ移しました。
+
+Ajaykrishnan–Lokshtanov–Saurabh–Xue の [*After ETH: Directed Hamiltonicity in Subexponential Time*](https://arxiv.org/abs/2612.06420) は独立の経路を与えます。任意の固定 $\delta\in(0,1/2)$ に対し，directed / undirected Hamiltonian Cycle / Path を
+
+$
+2^{O_\delta(n/\log^{1/2-\delta}n)}
+$
+
+時間で解く片側誤り乱択アルゴリズムです。こちらは固定幅の**正確な計数**を直接使います。まずTheorem 1.2で $2^{O(n/\log n)}$ 個の低出次数spanning subgraphを決定的に列挙し，Hamiltonianならそのうち一つが **minimum-cost Hamiltonian cycle** を保持します。その後Theorems 1.3–1.4で，$O(n\log^\varepsilon n)$ 変数のbounded-width CNFとsmall prime $p$ を作り，$\#\mathrm{SAT}(\varphi)\bmod p$ の非零性でHamiltonicityを検出します。
+
+後者のminimum-cost保存は重み付き問題に興味深い構造を与えますが，後段は存在検出なので，これだけで一般binary-weight TSPの厳密最適化上界が得られたとは記録しません。
 
 ### 連結性
 
@@ -177,5 +220,13 @@ Section 4ではminiaturizationも整理され，4問題それぞれについて
   - Theorem 1.2: multilinear-monomial detection under \(\mathrm{FPT}=\mathrm{W[1]}\).
   - Section 3: logarithmic-parameter converse reductions.
   - Section 4: miniaturization consequence and further examples.
+
+- Tomohiro Koana, Soh Kumabe, and Jesper Nederlof, [*Subexponential-Time Algorithms for $k$-Set Cover and Hamiltonicity via Containers*](https://arxiv.org/abs/2612.05927), arXiv:2612.05927.
+  - Theorem 1.1: bounded-set-size Set Cover by universe size.
+  - Theorem 1.2 / Section 5.3: deterministic directed Hamiltonian Cycle.
+  - Theorem 2.2 / Appendix A: linear-incidence Boolean CSP profile.
+
+- Ajaykrishnan E S, Daniel Lokshtanov, Saket Saurabh, and Jie Xue, [*After ETH: Directed Hamiltonicity in Subexponential Time*](https://arxiv.org/abs/2612.06420), arXiv:2612.06420v1.
+  - Theorems 1.1–1.4: Hamiltonicity sparsification, modular-counting encoding, and one-sided randomized algorithm.
 
 このページは論文の主張の整理であり，証明全体の独立検証ではない。

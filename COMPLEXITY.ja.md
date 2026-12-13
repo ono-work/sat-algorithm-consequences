@@ -164,6 +164,20 @@ $$
 
 と評価されています。
 
+#### Set Coverで見えるrankの境界
+
+ここで Theorem 1.1 の Set Cover は，入力集合の大きさに上限を置かない**一般の Set Cover**です。最近の2本のアルゴリズム論文と並べると，最大集合サイズに関してかなり具体的な境界が見えます。
+
+- Kundu–Panolan–Saurabh–Zehavi [2612.10660](https://arxiv.org/abs/2612.10660)：最大集合サイズが固定定数 $d$ なら，Quantitative $d$-SAT Assumption の下で，universe size $n$ に関しても
+  $
+  2^{O_d\!\left(n(\log\log n)^4/\sqrt{\log n}\right)}|I|^{O_d(1)}
+  $
+  の決定的アルゴリズムを得る。
+- Koana–Kumabe–Nederlof [2612.05927](https://arxiv.org/abs/2612.05927)：最大集合サイズを $s$ とすると，$s=o(\sqrt{\log n})$ まで許しても $2^{o(n)}$ 時間で minimum Set Cover を求められる。
+- Koana–Kumabe [2612.10657](https://arxiv.org/abs/2612.10657)：最大集合サイズを制限しない一般 Set Cover で，universe size $n$ に関する effective $2^{o(n)}\mathrm{poly}$ が存在することは，ちょうど $\mathrm{FPT}=\mathrm{W[1]}$ と同値。
+
+したがって，現在のSAT高速化だけで劣指数化できる領域は fixed rank からさらに少し成長するrankまで広がっていますが，**unrestricted rankまで一気に進むことはW[1]の崩壊そのものに相当する**，という見通しになります。10660は最大集合サイズが $\lfloor\log_2(k+1)\rfloor$ 程度まで増える Set Packing をopen problemとして明示しており，rankが増大する領域のどこで次の壁が現れるかはまだ開いています。
+
 #### miniaturizationとの対応
 
 Section 4 はさらに，パラメータ $p$ の問題のminiaturizationを

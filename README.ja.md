@@ -48,6 +48,10 @@ $$
 
 ## 現在の内容
 
+12月13日の更新では，Hamiltonicity と fixed-rank packing / covering の新しい *After ETH* 結果を本表へ反映しました．Koana–Kumabe–Nederlof [2612.05927](https://arxiv.org/abs/2612.05927) の directed Hamiltonian Cycle に対する決定的 $2^{O(n(\log\log n)^2/\sqrt{\log n})}$ 時間・多項式領域上界を [exact本表](EXACT.ja.md)へ追加し，標準帰着により無向cycleとdirected/undirected Hamiltonian Pathも同じ項目で扱います．Ajaykrishnan–Lokshtanov–Saurabh–Xue [2612.06420](https://arxiv.org/abs/2612.06420) の片側誤り乱択 $2^{O_\delta(n/\log^{1/2-\delta}n)}$ 経路も，minimum-cost Hamiltonian cycleを保存する疎化とmodular-counting符号化を含む独立経路として記録しました．旧Hamiltonian Cycle候補は削除しました．
+
+同時に Kundu–Panolan–Saurabh–Zehavi [2612.10660](https://arxiv.org/abs/2612.10660) の $d$-Set Packing，$d$-Set Cover，Max $k$-Coverage を [FPT本表](FPT.ja.md)へ追加しました．固定 $d$ の下で決定的 $2^{O_d(k(\log\log k)^4/\sqrt{\log k})}|I|^{O_d(1)}$ で，同じ形はuniverse sizeを尺度にしても成り立ちます．[計算量理論第4.1節](COMPLEXITY.ja.md#w1-exact-subexp)には，fixed $d$ → 最大集合サイズ $o(\sqrt{\log n})$ → unrestricted Set Cover という三段階を追記し，最後の $2^{o(n)}$ が $\mathrm{FPT}=\mathrm{W[1]}$ と同値になる境界を明確にしました．現在の本表は **FPT 29項目・exact 20項目の計49項目**，候補・障害は **10項目**です．
+
 12月12日の更新では、[FPT本表](FPT.ja.md)で固定幅 A/B のどちらを使うかと、合成後の上界を明記しました。Cluster Editing、固定ランク Hitting Set、二つの葉・閉路の問題、一般 EDS と二部 Vertex Cover 後悔などを追加しました。一般 EDS と後悔は、幅3の符号化から従う上界を掲載しています。
 
 さらに12月10日の更新で，Koana–Kumabe の [*On Problems Exactly as Hard as FPT = W[1]*](https://arxiv.org/abs/2612.10657) を追加しました．[計算量理論の第4.1節](COMPLEXITY.ja.md)を，「Connected Vertex Cover に劣指数時間があれば FPT = W[1]」という片方向の障壁から，**Set Cover（universe size），Unweighted Steiner Tree（terminal数），Connected Vertex Cover（解サイズ），Directed $k$-Path（$k$）の各 $2^{o(p)}\mathrm{poly}$ と $\mathrm{FPT}=\mathrm{W[1]}$ がすべて同値**というTheorem 1.1を中心に書き換えました．Theorem 1.2のmultilinear monomial detection，Section 3の $O(h(k)\log n)$ 型の逆向き帰着，Section 4のminiaturizationとの同値も記録しています．これにより，現在の固定幅SAT高速化から得られる $\mathrm{FPT}=\mathrm{M[1]}$ と，さらに強い $\mathrm{FPT}=\mathrm{W[1]}$ の間の壁を，自然なアルゴリズム問題として具体的に表せるようになりました．
@@ -72,14 +76,14 @@ $$
 
 同日の先の更新では、[Vertex Coverの導出](docs/ja/vertex-cover-solution-size.md)と[個数制約の符号化の解説](METHODS.md)に、具体的なゲートの節、計算例、変数O(k)・節O(k²)の区別を追記しました。また、[最大次数を固定したEdge Dominating Set](docs/ja/bounded-degree-edge-dominating-set.md)と、[辺数を尺度とする厳密最適化](docs/ja/exact-edge-dominating-set.md)を追加しました。一般グラフで解サイズだけをパラメータにした場合は、[候補・障害](CANDIDATES.ja.md)に未導出の項目として別に記録しています。
 
-**FPT 26項目、厳密アルゴリズム19項目の計45項目**と、**11項目の候補・障害の記録**を英日で収録しています。10月28日の包含排除の更新で追加・更新した12項目と、先に確認したVC・EDSの3項目を合わせた **15項目** に、対象範囲を限定した **AI監査** の記録があります。一般EDSとEuclidean TSPの候補にも範囲限定のAI監査を記録し、残る30項目と候補9項目は **draft** です。11月7日の更新では、このうち5項目に出典の帰属に限定した確認を追加し、確認済み項目の件数は変えていません。解説の各節に対する確認は、その解説内で別に記録します。人間による確認の記録はありません。調査・導出・記述の大部分はCodexによるもので、AI監査は元のSAT定理の認定や人間による正しさの検証に代わるものではありません。計数と非重み付き最適化は別の版として記録し、明記した項目では最適解の復元も扱います。現在の最良アルゴリズムとの系統的比較は今後の調査項目です。Perfect Matchingの項目では、permanentの古典的な比較用上界だけを、その範囲を明記して収録しています。
+**FPT 29項目、厳密アルゴリズム20項目の計49項目**と、**10項目の候補・障害の記録**を英日で収録しています。10月28日の包含排除の更新で追加・更新した12項目と、先に確認したVC・EDSの3項目を合わせた **15項目** に、対象範囲を限定した **AI監査** の記録があります。一般EDSとEuclidean TSPの候補にも範囲限定のAI監査を記録し、残る34項目と候補9項目は **draft** です。11月7日の更新では、このうち5項目に出典の帰属に限定した確認を追加し、確認済み項目の件数は変えていません。解説の各節に対する確認は、その解説内で別に記録します。人間による確認の記録はありません。調査・導出・記述の大部分はCodexによるもので、AI監査は元のSAT定理の認定や人間による正しさの検証に代わるものではありません。計数と非重み付き最適化は別の版として記録し、明記した項目では最適解の復元も扱います。現在の最良アルゴリズムとの系統的比較は今後の調査項目です。Perfect Matchingの項目では、permanentの古典的な比較用上界だけを、その範囲を明記して収録しています。
 
 | 区分 | 代表的な対象 | 主な尺度 |
 | --- | --- | --- |
 | [FPT](FPT.ja.md) | 線形カーネル、小さいmodulator、目標値による縮小を使う判定・計数・最適化、vertex cover numberをパラメータにしたClique | 意味を各項目で指定するパラメータ $k$ |
 | [厳密アルゴリズム](EXACT.ja.md) | 頂点・辺の選択、支配、固定禁止パターンへの削除、固定領域CSPなどの計数・最適化、任意幅CNFの計数 | 各項目で指定する $n$、$m$、$n+m$ |
 | [計算量理論](COMPLEXITY.ja.md) | クラスの一致、M[1]完全問題、XP・XNLPと時間・領域の同時上界、SH・#SH下界とパラメータ依存性、古典的クラスへの帰結の限界、回路下界 | クラス・パラメータ・帰着の種類・計算モデルを明記 |
-| [候補・障害](CANDIDATES.ja.md) | 解サイズをパラメータにした一般Edge Dominating Set、行列の次元に関する密なpermanent、Hamiltonian Cycle、Chromatic Number、二進重み問題，Euclidean TSPなどの未完成の導出 | 問題名だけで一括せず、目標とする尺度を明記 |
+| [候補・障害](CANDIDATES.ja.md) | 解サイズをパラメータにした直接経路の一般Edge Dominating Set、行列の次元に関する密なpermanent、Chromatic Number、二進重み問題，Euclidean TSPなどの未完成の導出 | 問題名だけで一括せず、目標とする尺度を明記 |
 
 FPT・厳密アルゴリズムの両方で、定性的な帰結が出典に明記されている項目には `source-corollary` を付けます。その場合も、定量的な上界は本カタログで導出することがあります。帰結自体を本カタログで導出した項目には `catalog-deduction` を付けます。いずれも新規性の主張を意味しません。
 

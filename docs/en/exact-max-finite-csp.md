@@ -2,7 +2,7 @@
 
 # Exact Finite-Domain Bounded-Arity Max-CSP
 
-Data date: 2026-12-12
+Data date: 2026-12-13
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 
@@ -32,9 +32,9 @@ Data date: 2026-12-12
 
 Conditional on `sat26-sparse`:
 
-$$
+$
 2^{O((n+m)/\sqrt{\log(n+m)})}L^{O(1)}
-$$
+$
 
 Alternatively, conditional on `sat26-reported-formal`:
 

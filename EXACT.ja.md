@@ -2,7 +2,7 @@
 
 # 条件付き厳密指数時間アルゴリズム帰結カタログ
 
-データ更新日：2026-12-12
+データ更新日：2026-12-13
 
 > **条件付きカタログ。確認状態は各項目に明記しています。** 未確認の項目は草稿であり、AIによる監査と人による確認は区別して記録します。計算量は指定したSATの仮定に依存します。スキーマ検証と生成物の一致確認は機械的なチェックであり、数学的な証明検証や元の結果の正しさの認定ではありません。
 
@@ -40,6 +40,7 @@ $$
 | [固定有限禁止パターンへの頂点削除の厳密最適化](docs/ja/exact-minimum-finite-obstruction-vertex-deletion.md) | 最適化 | $n$ | $A(n)$ | `ai-audited` |
 | [Tournament Feedback Vertex Setの厳密計数](docs/ja/exact-count-tournament-feedback-vertex-sets.md) | 計数 | $n$ | $A(n)$ | `ai-audited` |
 | [Tournament Feedback Vertex Setの厳密最適化](docs/ja/exact-minimum-tournament-feedback-vertex-set.md) | 最適化 | $n$ | $A(n)$ | `ai-audited` |
+| [Hamiltonian Cycle / Hamiltonian Path](docs/ja/exact-hamiltonian-cycle-path.md) | 判定 | $n$ | $2^{O\!\left(n(\log\log n)^2/\sqrt{\log n}\right)}$ | `draft` |
 
 **既知結果との比較：** 以下に列挙した項目を除き、体系的な比較は未実施です。記録済みの評価：
 

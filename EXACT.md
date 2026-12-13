@@ -2,7 +2,7 @@
 
 # Conditional exact exponential-time consequence catalog
 
-Data date: 2026-12-12
+Data date: 2026-12-13
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 
@@ -40,6 +40,7 @@ $$
 | [Minimum Vertex Deletion for a Fixed Finite Forbidden Family](docs/en/exact-minimum-finite-obstruction-vertex-deletion.md) | Optimization | $n$ | $A(n)$ | `ai-audited` |
 | [Counting Feedback Vertex Sets in Tournaments](docs/en/exact-count-tournament-feedback-vertex-sets.md) | Counting | $n$ | $A(n)$ | `ai-audited` |
 | [Minimum Feedback Vertex Set in Tournaments](docs/en/exact-minimum-tournament-feedback-vertex-set.md) | Optimization | $n$ | $A(n)$ | `ai-audited` |
+| [Hamiltonian Cycle and Hamiltonian Path](docs/en/exact-hamiltonian-cycle-path.md) | Decision | $n$ | $2^{O\!\left(n(\log\log n)^2/\sqrt{\log n}\right)}$ | `draft` |
 
 **Comparison status:** entries not listed below have not been systematically compared with known algorithms. Recorded assessments:
 

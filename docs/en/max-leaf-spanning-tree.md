@@ -2,7 +2,7 @@
 
 # Maximum Leaf Spanning Tree
 
-Data date: 2026-12-12
+Data date: 2026-12-13
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 
@@ -31,11 +31,11 @@ Data date: 2026-12-12
 
 Conditional on `sat26-general`:
 
-$$
+$
 2^{O\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}L^{O(1)}
-$$
+$
 
-One-sided randomized (no false positives). Here $L$ is the original input length, $\lambda(k)=\log_2(k+2)$, and $\eta(k)=\log_2\log_2(k+4)$.
+One-sided randomized (no false positives). Here $L$ is the original input length. When used, $\lambda(x)=\log_2(x+2)$ and $\eta(x)=\log_2\log_2(x+4)$.
 
 ## Preprocessing
 

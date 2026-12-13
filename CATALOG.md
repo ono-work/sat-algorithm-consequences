@@ -2,7 +2,7 @@
 
 # Conditional algorithm consequence catalog
 
-Data date: 2026-12-12
+Data date: 2026-12-13
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 
@@ -43,16 +43,19 @@ A and B in the SAT-premise column mean the fixed-width general-density and spars
 | [Maximum Clique with Small Vertex Cover](docs/en/clique-vertex-cover.md) | Optimization | Vertex cover number k of the input graph | None | $A(k)$ | A / deterministic | `ai-audited` |
 | [Counting Cliques of a Specified Size with Small Vertex Cover](docs/en/count-cliques-vertex-cover.md) | Counting | Vertex cover number k; the requested clique size ℓ is part of the input | None | $A(k)$ | A / deterministic | `ai-audited` |
 | [Fixed-Rank Hitting Set with Bounded Occurrence Ratio](docs/en/bounded-ratio-occurrence-hitting-set.md) | Decision | Solution budget k | d, R | $A(k)$ | A / deterministic | `ai-audited` |
-| [Fixed-rank Hitting Set](docs/en/hitting-set-fixed-rank-budget.md) | Decision | Solution budget k | d | $2^{O_d\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | A / deterministic | `draft` |
-| [Split Vertex Deletion](docs/en/split-vertex-deletion.md) | Decision | Vertex-deletion budget k | None | $2^{O\!\left(k\eta(k)/\sqrt{\lambda(k)}\right)}$ | A / deterministic | `draft` |
-| [Tournament Feedback Vertex Set](docs/en/tournament-fvs-budget-fpt.md) | Decision | Vertex-deletion budget k | None | $2^{O\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | A / deterministic | `draft` |
-| [Cluster Editing](docs/en/cluster-editing-budget-fpt.md) | Decision | Edge-edit budget k | None | $2^{O\!\left(k\eta(k)^{1/9}/\lambda(k)^{1/18}\right)}$ | A / deterministic | `draft` |
-| [Fixed-q Coloring / List Coloring above Bounded Treedepth](docs/en/list-coloring-bounded-treedepth-deletion.md) | Decision | Minimum deletion size k to treedepth ≤ h | q, h | $2^{O_{q,h}\!\left(k\eta(k)/\sqrt{\lambda(k)}\right)}$ | A / deterministic | `draft` |
-| [Maximum Leaf Spanning Tree](docs/en/max-leaf-spanning-tree.md) | Decision | Required number of leaves k | None | $2^{O\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | A / one-sided randomized | `draft` |
-| [Feedback Vertex Set](docs/en/feedback-vertex-set-budget.md) | Decision | Vertex-deletion budget k | None | $2^{O\!\left(k\eta(k)^{3/19}/\lambda(k)^{1/38}\right)}$ | A / one-sided randomized | `draft` |
-| [Max d-SAT Above Half](docs/en/max-d-sat-above-half.md) | Decision | Surplus k over the rounded-up half of the clause count | d | $2^{O_d\!\left(k/\sqrt{\lambda(k)}\right)}$ | B / deterministic | `draft` |
-| [Edge Dominating Set / Minimum Maximal Matching](docs/en/general-edge-dominating-set-fpt.md) | Decision | Edge budget k | None | $2^{O\!\left(k\eta(k)^{2/3}/\lambda(k)^{1/6}\right)}$ | B / deterministic | `draft` |
-| [Min–Max Regret Vertex Cover (bipartite, all intervals [0,1])](docs/en/bipartite-unit-interval-vc-regret.md) | Decision | Regret threshold k | None | $2^{O\!\left(k\eta(k)^{2/3}/\lambda(k)^{1/6}\right)}$ | B / deterministic | `draft` |
+| [Fixed-rank Hitting Set](docs/en/hitting-set-fixed-rank-budget.md) | Decision | Solution budget k | d | $2^{O_d\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | sat26-general / deterministic | `draft` |
+| [Split Vertex Deletion](docs/en/split-vertex-deletion.md) | Decision | Vertex-deletion budget k | None | $2^{O\!\left(k\eta(k)/\sqrt{\lambda(k)}\right)}$ | sat26-general / deterministic | `draft` |
+| [Tournament Feedback Vertex Set](docs/en/tournament-fvs-budget-fpt.md) | Decision | Vertex-deletion budget k | None | $2^{O\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | sat26-general / deterministic | `draft` |
+| [Cluster Editing](docs/en/cluster-editing-budget-fpt.md) | Decision | Edge-edit budget k | None | $2^{O\!\left(k\eta(k)^{1/9}/\lambda(k)^{1/18}\right)}$ | sat26-general / deterministic | `draft` |
+| [Fixed-q Coloring / List Coloring above Bounded Treedepth](docs/en/list-coloring-bounded-treedepth-deletion.md) | Decision | Minimum deletion size k to treedepth ≤ h | q, h | $2^{O_{q,h}\!\left(k\eta(k)/\sqrt{\lambda(k)}\right)}$ | sat26-general / deterministic | `draft` |
+| [Maximum Leaf Spanning Tree](docs/en/max-leaf-spanning-tree.md) | Decision | Required number of leaves k | None | $2^{O\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | sat26-general / one-sided randomized | `draft` |
+| [Feedback Vertex Set](docs/en/feedback-vertex-set-budget.md) | Decision | Vertex-deletion budget k | None | $2^{O\!\left(k\eta(k)^{3/19}/\lambda(k)^{1/38}\right)}$ | sat26-general / one-sided randomized | `draft` |
+| [Max d-SAT Above Half](docs/en/max-d-sat-above-half.md) | Decision | Surplus k over the rounded-up half of the clause count | d | $2^{O_d\!\left(k/\sqrt{\lambda(k)}\right)}$ | sat26-sparse / deterministic | `draft` |
+| [Edge Dominating Set / Minimum Maximal Matching](docs/en/general-edge-dominating-set-fpt.md) | Decision | Edge budget k | None | $2^{O\!\left(k\eta(k)^{2/3}/\lambda(k)^{1/6}\right)}$ | sat26-sparse / deterministic | `draft` |
+| [Min–Max Regret Vertex Cover (bipartite, all intervals [0,1])](docs/en/bipartite-unit-interval-vc-regret.md) | Decision | Regret threshold k | None | $2^{O\!\left(k\eta(k)^{2/3}/\lambda(k)^{1/6}\right)}$ | sat26-sparse / deterministic | `draft` |
+| [d-Set Packing](docs/en/d-set-packing-fixed-rank-budget.md) | Search | Target packing size k | maximum set size d ≥ 2 | $2^{O_d\!\left(k\eta(k)^4/\sqrt{\lambda(k)}\right)}$ | sat26-general / deterministic | `draft` |
+| [d-Set Cover](docs/en/d-set-cover-fixed-rank-budget.md) | Search | Cover budget k | maximum set size d ≥ 1 | $2^{O_d\!\left(k\eta(k)^4/\sqrt{\lambda(k)}\right)}$ | sat26-general / deterministic | `draft` |
+| [Max k-Coverage on fixed-rank set systems](docs/en/max-k-coverage-fixed-rank.md) | Optimization | Number k of selected sets | maximum set size d ≥ 1 | $2^{O_d\!\left(k\eta(k)^4/\sqrt{\lambda(k)}\right)}$ | sat26-general / deterministic | `draft` |
 
 ## Exact exponential-time algorithms
 
@@ -79,6 +82,7 @@ A and B in the SAT-premise column mean the fixed-width general-density and spars
 | [Minimum Vertex Deletion for a Fixed Finite Forbidden Family](docs/en/exact-minimum-finite-obstruction-vertex-deletion.md) | Optimization | $n$ | $A(n)$ | `ai-audited` |
 | [Counting Feedback Vertex Sets in Tournaments](docs/en/exact-count-tournament-feedback-vertex-sets.md) | Counting | $n$ | $A(n)$ | `ai-audited` |
 | [Minimum Feedback Vertex Set in Tournaments](docs/en/exact-minimum-tournament-feedback-vertex-set.md) | Optimization | $n$ | $A(n)$ | `ai-audited` |
+| [Hamiltonian Cycle and Hamiltonian Path](docs/en/exact-hamiltonian-cycle-path.md) | Decision | $n$ | $2^{O\!\left(n(\log\log n)^2/\sqrt{\log n}\right)}$ | `draft` |
 
 **Comparison status:** entries not listed below have not been systematically compared with known algorithms. Recorded assessments:
 

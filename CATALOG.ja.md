@@ -2,7 +2,7 @@
 
 # 条件付きアルゴリズム帰結カタログ
 
-データ更新日：2026-12-12
+データ更新日：2026-12-13
 
 > **条件付きカタログ。確認状態は各項目に明記しています。** 未確認の項目は草稿であり、AIによる監査と人による確認は区別して記録します。計算量は指定したSATの仮定に依存します。スキーマ検証と生成物の一致確認は機械的なチェックであり、数学的な証明検証や元の結果の正しさの認定ではありません。
 
@@ -43,16 +43,19 @@ SAT仮定欄のAは固定幅・一般密度、Bは固定幅・疎なCNFの正確
 | [Vertex Coverが小さいグラフのMaximum Clique](docs/ja/clique-vertex-cover.md) | 最適化 | 入力グラフのvertex cover number k | なし | $A(k)$ | A / 決定的 | `ai-audited` |
 | [Vertex Coverが小さいグラフの指定サイズClique計数](docs/ja/count-cliques-vertex-cover.md) | 計数 | vertex cover number k。求めるクリークサイズℓは入力の一部 | なし | $A(k)$ | A / 決定的 | `ai-audited` |
 | [出現回数の比が有界な固定ランクHitting Set](docs/ja/bounded-ratio-occurrence-hitting-set.md) | 判定 | 選ぶ要素数の上限 k | d, R | $A(k)$ | A / 決定的 | `ai-audited` |
-| [固定ランク Hitting Set](docs/ja/hitting-set-fixed-rank-budget.md) | 判定 | 解サイズの上限 k | d | $2^{O_d\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | A / 決定的 | `draft` |
-| [Split Vertex Deletion](docs/ja/split-vertex-deletion.md) | 判定 | 頂点削除予算 k | なし | $2^{O\!\left(k\eta(k)/\sqrt{\lambda(k)}\right)}$ | A / 決定的 | `draft` |
-| [Tournament Feedback Vertex Set](docs/ja/tournament-fvs-budget-fpt.md) | 判定 | 頂点削除予算 k | なし | $2^{O\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | A / 決定的 | `draft` |
-| [Cluster Editing](docs/ja/cluster-editing-budget-fpt.md) | 判定 | 辺の編集予算 k | なし | $2^{O\!\left(k\eta(k)^{1/9}/\lambda(k)^{1/18}\right)}$ | A / 決定的 | `draft` |
-| [固定 q の彩色・リスト彩色（有界 treedepth までの距離）](docs/ja/list-coloring-bounded-treedepth-deletion.md) | 判定 | treedepth を h 以下にする最小頂点削除数 k | q, h | $2^{O_{q,h}\!\left(k\eta(k)/\sqrt{\lambda(k)}\right)}$ | A / 決定的 | `draft` |
-| [Maximum Leaf Spanning Tree](docs/ja/max-leaf-spanning-tree.md) | 判定 | 必要な葉の数 k | なし | $2^{O\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | A / 片側誤り乱択 | `draft` |
-| [Feedback Vertex Set](docs/ja/feedback-vertex-set-budget.md) | 判定 | 頂点削除予算 k | なし | $2^{O\!\left(k\eta(k)^{3/19}/\lambda(k)^{1/38}\right)}$ | A / 片側誤り乱択 | `draft` |
-| [Max d-SAT Above Half](docs/ja/max-d-sat-above-half.md) | 判定 | 節数の半分を切り上げた値からの超過 k | d | $2^{O_d\!\left(k/\sqrt{\lambda(k)}\right)}$ | B / 決定的 | `draft` |
-| [Edge Dominating Set／Minimum Maximal Matching](docs/ja/general-edge-dominating-set-fpt.md) | 判定 | 辺数の上限 k | なし | $2^{O\!\left(k\eta(k)^{2/3}/\lambda(k)^{1/6}\right)}$ | B / 決定的 | `draft` |
-| [最小最大後悔 Vertex Cover（二部・全区間 [0,1]）](docs/ja/bipartite-unit-interval-vc-regret.md) | 判定 | 後悔値の上限 k | なし | $2^{O\!\left(k\eta(k)^{2/3}/\lambda(k)^{1/6}\right)}$ | B / 決定的 | `draft` |
+| [固定ランク Hitting Set](docs/ja/hitting-set-fixed-rank-budget.md) | 判定 | 解サイズの上限 k | d | $2^{O_d\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | sat26-general / 決定的 | `draft` |
+| [Split Vertex Deletion](docs/ja/split-vertex-deletion.md) | 判定 | 頂点削除予算 k | なし | $2^{O\!\left(k\eta(k)/\sqrt{\lambda(k)}\right)}$ | sat26-general / 決定的 | `draft` |
+| [Tournament Feedback Vertex Set](docs/ja/tournament-fvs-budget-fpt.md) | 判定 | 頂点削除予算 k | なし | $2^{O\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | sat26-general / 決定的 | `draft` |
+| [Cluster Editing](docs/ja/cluster-editing-budget-fpt.md) | 判定 | 辺の編集予算 k | なし | $2^{O\!\left(k\eta(k)^{1/9}/\lambda(k)^{1/18}\right)}$ | sat26-general / 決定的 | `draft` |
+| [固定 q の彩色・リスト彩色（有界 treedepth までの距離）](docs/ja/list-coloring-bounded-treedepth-deletion.md) | 判定 | treedepth を h 以下にする最小頂点削除数 k | q, h | $2^{O_{q,h}\!\left(k\eta(k)/\sqrt{\lambda(k)}\right)}$ | sat26-general / 決定的 | `draft` |
+| [Maximum Leaf Spanning Tree](docs/ja/max-leaf-spanning-tree.md) | 判定 | 必要な葉の数 k | なし | $2^{O\!\left(k\eta(k)^2/\sqrt{\lambda(k)}\right)}$ | sat26-general / 片側誤り乱択 | `draft` |
+| [Feedback Vertex Set](docs/ja/feedback-vertex-set-budget.md) | 判定 | 頂点削除予算 k | なし | $2^{O\!\left(k\eta(k)^{3/19}/\lambda(k)^{1/38}\right)}$ | sat26-general / 片側誤り乱択 | `draft` |
+| [Max d-SAT Above Half](docs/ja/max-d-sat-above-half.md) | 判定 | 節数の半分を切り上げた値からの超過 k | d | $2^{O_d\!\left(k/\sqrt{\lambda(k)}\right)}$ | sat26-sparse / 決定的 | `draft` |
+| [Edge Dominating Set／Minimum Maximal Matching](docs/ja/general-edge-dominating-set-fpt.md) | 判定 | 辺数の上限 k | なし | $2^{O\!\left(k\eta(k)^{2/3}/\lambda(k)^{1/6}\right)}$ | sat26-sparse / 決定的 | `draft` |
+| [最小最大後悔 Vertex Cover（二部・全区間 [0,1]）](docs/ja/bipartite-unit-interval-vc-regret.md) | 判定 | 後悔値の上限 k | なし | $2^{O\!\left(k\eta(k)^{2/3}/\lambda(k)^{1/6}\right)}$ | sat26-sparse / 決定的 | `draft` |
+| [d-Set Packing](docs/ja/d-set-packing-fixed-rank-budget.md) | 探索 | packingサイズの目標 k | maximum set size d ≥ 2 | $2^{O_d\!\left(k\eta(k)^4/\sqrt{\lambda(k)}\right)}$ | sat26-general / 決定的 | `draft` |
+| [d-Set Cover](docs/ja/d-set-cover-fixed-rank-budget.md) | 探索 | coverサイズの上限 k | maximum set size d ≥ 1 | $2^{O_d\!\left(k\eta(k)^4/\sqrt{\lambda(k)}\right)}$ | sat26-general / 決定的 | `draft` |
+| [固定rank集合系のMax k-Coverage](docs/ja/max-k-coverage-fixed-rank.md) | 最適化 | 選択する集合数 k | maximum set size d ≥ 1 | $2^{O_d\!\left(k\eta(k)^4/\sqrt{\lambda(k)}\right)}$ | sat26-general / 決定的 | `draft` |
 
 ## 厳密指数時間アルゴリズム
 
@@ -79,6 +82,7 @@ SAT仮定欄のAは固定幅・一般密度、Bは固定幅・疎なCNFの正確
 | [固定有限禁止パターンへの頂点削除の厳密最適化](docs/ja/exact-minimum-finite-obstruction-vertex-deletion.md) | 最適化 | $n$ | $A(n)$ | `ai-audited` |
 | [Tournament Feedback Vertex Setの厳密計数](docs/ja/exact-count-tournament-feedback-vertex-sets.md) | 計数 | $n$ | $A(n)$ | `ai-audited` |
 | [Tournament Feedback Vertex Setの厳密最適化](docs/ja/exact-minimum-tournament-feedback-vertex-set.md) | 最適化 | $n$ | $A(n)$ | `ai-audited` |
+| [Hamiltonian Cycle / Hamiltonian Path](docs/ja/exact-hamiltonian-cycle-path.md) | 判定 | $n$ | $2^{O\!\left(n(\log\log n)^2/\sqrt{\log n}\right)}$ | `draft` |
 
 **既知結果との比較：** 以下に列挙した項目を除き、体系的な比較は未実施です。記録済みの評価：
 

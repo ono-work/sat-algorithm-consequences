@@ -2,7 +2,7 @@
 
 # Assumptions and source versions
 
-Data date: 2026-12-12
+Data date: 2026-12-13
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 
@@ -66,6 +66,24 @@ $$
 
 - **`sat26-scope`** — [OpenAI, scope of the Lean formalization, lean/docs/378.md](https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/lean/docs/378.md). Version: Git commit 42907c9e999cc00d6abe7a50bfc1023250edd1b9. Locator: Scope section.
 
+## csp26-linear-incidence
+
+Condition on the Boolean-CSP consequence used by Koana–Kumabe–Nederlof: N Boolean variables, every constraint scope of size at most N^{9/10}, total scope incidence O(N), and polynomial-time evaluable constraint predicates. The stated algorithm is deterministic, runs in 2^{O(N/sqrt(log N))} time up to polynomial representation/evaluation cost, and uses polynomial space. Their Appendix A derives this from the recent tensor-contraction result; this catalog records the consequence as a separate profile rather than silently identifying it with fixed-width SAT.
+
+**Assumed time bound**
+
+$$
+2^{O(N/\sqrt{\log N})}L_{\mathrm{CSP}}^{O(1)}
+$$
+
+**Assumed space bound**
+
+$$
+N^{O(1)}
+$$
+
+- **`koana-kumabe-nederlof2026`** — [Tomohiro Koana, Soh Kumabe, and Jesper Nederlof, Subexponential-Time Algorithms for k-Set Cover and Hamiltonicity via Containers](https://arxiv.org/abs/2612.05927). Version: arXiv:2612.05927v1 [cs.DS], submitted 3 December 2026; theorem numbering checked against the v1 PDF. Locator: Theorem 2.2 and Appendix A.
+
 # Source register
 
 ## after-eth-fpt2026
@@ -75,12 +93,19 @@ $$
 - Version: arXiv:2612.03668v1 [cs.DS], submitted 2 December 2026
 - Locator: Abstract; Table 1; Sections 5–11 and Appendix D for the systematic FPT transfers; the abstract names Vertex Cover, fixed-d Hitting Set, Cluster Editing, Max Leaf Spanning Tree, the Feedback Vertex Set companion work, and the Connected Vertex Cover / Min-Weight 3-SAT barriers.
 
+## after-eth-hamiltonicity2026
+
+[Ajaykrishnan E S, Daniel Lokshtanov, Saket Saurabh, and Jie Xue, After ETH: Directed Hamiltonicity in Subexponential Time](https://arxiv.org/abs/2612.06420)
+
+- Version: arXiv:2612.06420v1 [cs.DS], submitted 3 December 2026
+- Locator: Theorem 1.1 (one-sided randomized Hamiltonian Cycle/Path on directed and undirected graphs); Theorem 1.2 (deterministic sparsification preserving a minimum-cost Hamiltonian cycle); Theorem 1.3 and Theorem 1.4 (bounded-width modular-counting encoding with O(n log^epsilon n) variables).
+
 ## after-eth-packing2026
 
 [Madhumita Kundu, Fahad Panolan, Saket Saurabh, and Meirav Zehavi, After ETH: Canonical Sparsification for Set Packing and Covering](https://arxiv.org/abs/2612.10660)
 
 - Version: arXiv:2612.10660v1 [cs.DS], submitted 7 December 2026
-- Locator: Abstract; Theorem 5.4 and Section 5.2 for Edge Dominating Set / Minimum Maximal Matching. Under the Quantitative d-SAT Assumption, the stated deterministic edge-budget-k bound is 2^{O(k (log log k)^4 / sqrt(log k))}|G|^{O(1)}.
+- Locator: Theorem 1.1 (canonical sparsification for fixed-rank Set Packing); Theorems 1.2–1.3 and Sections 3–4 (deterministic d-Set Packing, d-Set Cover, and Max k-Coverage under the Quantitative d-SAT Assumption, including universe-size variants and weighted approximation/fixed-range exact optimization); Theorem 5.4 and Section 5.2 (Edge Dominating Set / Minimum Maximal Matching).
 
 ## bannach-demaine-gomez-hecher2026
 
@@ -180,6 +205,13 @@ $$
 - Version: Journal of the ACM 72(6), Article 42, pp. 42:1–42:48, November 2025; DOI 10.1145/3766548. SHA-256 identifies the 48-page published PDF retrieved from the Max Planck repository.
 - Locator: Theorem 1.1 and fixed-d / derandomization discussion, pp. 42:2–3; Section 2, problem and distance conventions, pp. 42:6–7; Section 6, Gap-ETH definition and Corollary 6.1, p. 42:29; Section 6.1, Theorem 6.2 and integer-grid construction, pp. 42:29–31; Observation 6.3, p. 42:30; assignment decoding and the bound of 90 epsilon |P| violated clauses, p. 42:31. The SH/rSH precision lower bound is a catalog deduction combining this reduction with MHG26 and Papadimitriou1994, not a theorem attributed to this source.
 - SHA-256: `9ea41ef55b8bd860ad1e082c12cd20a70385bcc293c82d01664621acbf6f58da`
+
+## koana-kumabe-nederlof2026
+
+[Tomohiro Koana, Soh Kumabe, and Jesper Nederlof, Subexponential-Time Algorithms for k-Set Cover and Hamiltonicity via Containers](https://arxiv.org/abs/2612.05927)
+
+- Version: arXiv:2612.05927v1 [cs.DS], submitted 3 December 2026; theorem numbering checked against the v1 PDF
+- Locator: Theorem 1.1 (k-Set Cover); Theorem 1.2 and Section 5.3 (deterministic directed Hamiltonian Cycle in 2^{O(n (log log n)^2 / sqrt(log n))} time and polynomial space); Theorem 2.2 and Appendix A (linear-incidence Boolean CSP consequence of the recent tensor-contraction algorithms).
 
 ## koana-kumabe2026
 

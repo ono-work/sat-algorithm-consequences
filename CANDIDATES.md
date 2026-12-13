@@ -2,7 +2,7 @@
 
 # Candidates and unresolved transfers
 
-Data date: 2026-12-12
+Data date: 2026-12-13
 
 > **Conditional catalog; see each entry's review status.** Unreviewed entries are drafts; an AI audit is recorded separately from a human review. The bounds depend on the named SAT assumptions. Schema validation and reproducible rendering are mechanical checks, not mathematical proof verification or a certification of the underlying result.
 
@@ -124,24 +124,6 @@ Claim status: `not-obtained-by-this-route`; review: `draft`
 
 - **`sat26-paper`** — [OpenAI, The Exponential Time Hypothesis is False](https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf). Version: 17 October 2026; revised 25 October 2026; Git commit 42907c9e999cc00d6abe7a50bfc1023250edd1b9. Locator: Corollary 1.3.
 - **`servedio-wan2005`** — [Rocco A. Servedio and Andrew Wan, Computing sparse permanents faster](https://www.cs.columbia.edu/~atw12/papers/perm.pdf). Version: Author manuscript dated 18 June 2005. Locator: Section 2, page 3.
-
-## Hamiltonian Cycle, especially sparse graphs
-
-ID: `exact-hamiltonian-cycle-vertex-measure`
-
-Track: `exact`
-
-Claim status: `candidate`; review: `draft`
-
-**Size measure.** Number n of vertices; separately record m edges
-
-**Obstacle for this route.** Local degree-two constraints count 2-factors, which need not be connected. The earlier Cut&Count idea requires an algebraic counting routine beyond the current SAT profiles, including weight and coefficient bit complexity.
-
-**Next step.** Audit the manuscript’s general algebra routine as a separate profile. In particular, a polynomial ring of degree O(m²) cannot simply be assumed to satisfy the linear truncation bound of the tensor theorem. Track randomness and isolate the connectivity step.
-
-**Sources.**
-
-- **`sat26-paper`** — [OpenAI, The Exponential Time Hypothesis is False](https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf). Version: 17 October 2026; revised 25 October 2026; Git commit 42907c9e999cc00d6abe7a50bfc1023250edd1b9. Locator: Proposition 3.4 and Appendix D, Theorem D.1; no completed application is asserted.
 
 ## Chromatic Number
 

@@ -2,7 +2,7 @@
 
 # 候補と未導出の項目
 
-データ更新日：2026-12-12
+データ更新日：2026-12-13
 
 > **条件付きカタログ。確認状態は各項目に明記しています。** 未確認の項目は草稿であり、AIによる監査と人による確認は区別して記録します。計算量は指定したSATの仮定に依存します。スキーマ検証と生成物の一致確認は機械的なチェックであり、数学的な証明検証や元の結果の正しさの認定ではありません。
 
@@ -124,24 +124,6 @@ ID: `exact-dense-permanent-vertex-measure`
 
 - **`sat26-paper`** — [OpenAI, The Exponential Time Hypothesis is False](https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf). 版：17 October 2026; revised 25 October 2026; Git commit 42907c9e999cc00d6abe7a50bfc1023250edd1b9. 参照箇所：Corollary 1.3.
 - **`servedio-wan2005`** — [Rocco A. Servedio and Andrew Wan, Computing sparse permanents faster](https://www.cs.columbia.edu/~atw12/papers/perm.pdf). 版：Author manuscript dated 18 June 2005. 参照箇所：Section 2, page 3.
-
-## Hamiltonian Cycle、特に疎なグラフ
-
-ID: `exact-hamiltonian-cycle-vertex-measure`
-
-区分：`exact`
-
-主張の状態：`candidate`; 確認：`draft`
-
-**サイズ尺度。** 頂点数n。辺数mも別に記録する
-
-**この方法での障害。** 局所的な次数2の制約が数えるのは2-factorであり、連結とは限らない。以前のCut&Count案には、現在のSAT仮定以外の代数的計数ルーチンと、重み・係数のビット計算量の確認が必要。
-
-**次に確認すること。** 原稿の一般の代数的計数ルーチンを独立の仮定として点検する。特に次数O(m²)の多項式環が、テンソル定理の線形の打切り条件を満たすと仮定しない。乱択性と連結性の処理を追う。
-
-**出典。**
-
-- **`sat26-paper`** — [OpenAI, The Exponential Time Hypothesis is False](https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf). 版：17 October 2026; revised 25 October 2026; Git commit 42907c9e999cc00d6abe7a50bfc1023250edd1b9. 参照箇所：Proposition 3.4 and Appendix D, Theorem D.1; no completed application is asserted.
 
 ## Chromatic Number
 

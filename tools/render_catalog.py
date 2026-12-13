@@ -250,7 +250,6 @@ def validate(data: Any) -> dict[str, Any]:
             fail(f"{path}.depends_on", f"{kind} entries require {', '.join(sorted(missing))}")
         if custom is not None:
             string(custom, f"{path}.bound_factor_tex")
-            exact(entry["track"], "fpt", f"{path}.track")
             one_of(field(entry, "algorithm_mode", path), {"deterministic", "one-sided-randomized"}, f"{path}.algorithm_mode")
         if custom is None or "encoding" in entry:
             encoding = mapping(field(entry, "encoding", path), f"{path}.encoding")
@@ -495,8 +494,11 @@ def render_entry(data: dict[str, Any], entry: dict[str, Any], lang: str) -> str:
     if "bound_factor_tex" in entry:
         mode = choose(lang, "One-sided randomized (no false positives).", "片側誤りの乱択（偽陽性なし）。") if entry[
             "algorithm_mode"] == "one-sided-randomized" else choose(lang, "Deterministic.", "決定的。")
-        lines += [mode + choose(lang, r" Here $L$ is the original input length, $\lambda(k)=\log_2(k+2)$, and $\eta(k)=\log_2\log_2(k+4)$.",
-                                r" $L$ は元の入力長、$\lambda(k)=\log_2(k+2)$、$\eta(k)=\log_2\log_2(k+4)$ です。"), ""]
+        notation = ""
+        if "\\lambda(" in entry["bound_factor_tex"] or "\\eta(" in entry["bound_factor_tex"]:
+            notation = choose(lang, r" When used, $\lambda(x)=\log_2(x+2)$ and $\eta(x)=\log_2\log_2(x+4)$.",
+                              r" 必要な場合は $\lambda(x)=\log_2(x+2)$、$\eta(x)=\log_2\log_2(x+4)$ とします。")
+        lines += [mode + choose(lang, r" Here $L$ is the original input length.", r" $L$ は元の入力長です。") + notation, ""]
     else:
         lines += [choose(lang, "Alternatively, conditional on `sat26-reported-formal`:", "別途、`sat26-reported-formal` を仮定した場合："), "",
                   "$$", time_bound("formal", entry["measure_tex"]), "$$", "",

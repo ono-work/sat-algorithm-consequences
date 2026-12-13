@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "assumptions": [
     {
       "id": "sat26-general",
@@ -33,6 +33,17 @@
       "description": {
         "en": "Separately assume the bound described by the published formalization scope for a deterministic machine on canonical encodings, where L_CNF is the bit length of that encoding. This exponent has an additional log log factor. No independent Lean replay has been performed for this starter catalog.",
         "ja": "正規符号化に対する決定的機械について、公開された形式化の範囲説明に記された上界を別の仮定として扱う。L_CNF はその符号長。この指数には log log 因子が一つ多い。初版作成時にはLeanの独立再実行は行っていない。"
+      }
+    },
+    {
+      "id": "csp26-linear-incidence",
+      "source_id": "koana-kumabe-nederlof2026",
+      "locator": "Theorem 2.2 and Appendix A",
+      "time_tex": "2^{O(N/\\sqrt{\\log N})}L_{\\mathrm{CSP}}^{O(1)}",
+      "space_tex": "N^{O(1)}",
+      "description": {
+        "en": "Condition on the Boolean-CSP consequence used by Koana–Kumabe–Nederlof: N Boolean variables, every constraint scope of size at most N^{9/10}, total scope incidence O(N), and polynomial-time evaluable constraint predicates. The stated algorithm is deterministic, runs in 2^{O(N/sqrt(log N))} time up to polynomial representation/evaluation cost, and uses polynomial space. Their Appendix A derives this from the recent tensor-contraction result; this catalog records the consequence as a separate profile rather than silently identifying it with fixed-width SAT.",
+        "ja": "Koana–Kumabe–Nederlof が用いる Boolean CSP の帰結を別プロファイルとして仮定する。Boolean変数数を N とし，各制約のscopeは高々 N^{9/10}，scopeサイズの総和は O(N)，各制約述語は多項式時間で評価できるとする。出典は決定的 2^{O(N/√log N)} 時間・多項式領域を述べ，Appendix Aで最近のtensor-contraction結果から導いている。本カタログでは固定幅SATと同一視せず別の依存先として記録する。"
       }
     }
   ],
@@ -250,13 +261,25 @@
       "title": "Madhumita Kundu, Fahad Panolan, Saket Saurabh, and Meirav Zehavi, After ETH: Canonical Sparsification for Set Packing and Covering",
       "url": "https://arxiv.org/abs/2612.10660",
       "version": "arXiv:2612.10660v1 [cs.DS], submitted 7 December 2026",
-      "locator": "Abstract; Theorem 5.4 and Section 5.2 for Edge Dominating Set / Minimum Maximal Matching. Under the Quantitative d-SAT Assumption, the stated deterministic edge-budget-k bound is 2^{O(k (log log k)^4 / sqrt(log k))}|G|^{O(1)}."
+      "locator": "Theorem 1.1 (canonical sparsification for fixed-rank Set Packing); Theorems 1.2–1.3 and Sections 3–4 (deterministic d-Set Packing, d-Set Cover, and Max k-Coverage under the Quantitative d-SAT Assumption, including universe-size variants and weighted approximation/fixed-range exact optimization); Theorem 5.4 and Section 5.2 (Edge Dominating Set / Minimum Maximal Matching)."
     },
     "koana-kumabe2026": {
       "title": "Tomohiro Koana and Soh Kumabe, On Problems Exactly as Hard as FPT = W[1]",
       "url": "https://arxiv.org/abs/2612.10657",
       "version": "arXiv:2612.10657v1 [cs.CC], submitted 7 December 2026",
       "locator": "Theorem 1.1 (equivalence of FPT = W[1] with subexponential Set Cover by universe size, Unweighted Steiner Tree by terminal count, Connected Vertex Cover by solution size, and Directed k-Path by k); Theorem 1.2 (multilinear monomial detection under FPT = W[1]); Section 3 (converse reductions with logarithmic parameter blowup); Section 4 (miniaturization equivalence and further examples)."
+    },
+    "koana-kumabe-nederlof2026": {
+      "title": "Tomohiro Koana, Soh Kumabe, and Jesper Nederlof, Subexponential-Time Algorithms for k-Set Cover and Hamiltonicity via Containers",
+      "url": "https://arxiv.org/abs/2612.05927",
+      "version": "arXiv:2612.05927v1 [cs.DS], submitted 3 December 2026; theorem numbering checked against the v1 PDF",
+      "locator": "Theorem 1.1 (k-Set Cover); Theorem 1.2 and Section 5.3 (deterministic directed Hamiltonian Cycle in 2^{O(n (log log n)^2 / sqrt(log n))} time and polynomial space); Theorem 2.2 and Appendix A (linear-incidence Boolean CSP consequence of the recent tensor-contraction algorithms)."
+    },
+    "after-eth-hamiltonicity2026": {
+      "title": "Ajaykrishnan E S, Daniel Lokshtanov, Saket Saurabh, and Jie Xue, After ETH: Directed Hamiltonicity in Subexponential Time",
+      "url": "https://arxiv.org/abs/2612.06420",
+      "version": "arXiv:2612.06420v1 [cs.DS], submitted 3 December 2026",
+      "locator": "Theorem 1.1 (one-sided randomized Hamiltonian Cycle/Path on directed and undirected graphs); Theorem 1.2 (deterministic sparsification preserving a minimum-cost Hamiltonian cycle); Theorem 1.3 and Theorem 1.4 (bounded-width modular-counting encoding with O(n log^epsilon n) variables)."
     }
   },
   "entries": [
@@ -3192,6 +3215,240 @@
           "二進重み付き版や現在の最良上界との比較は主張しない。固定幅3と元の頂点数という尺度を保つ。"
         ]
       }
+    },
+    {
+      "id": "exact-hamiltonian-cycle-path",
+      "origin": "source-corollary",
+      "claim_status": "derivation-available",
+      "review_status": "draft",
+      "review_history": [],
+      "variant": "decision",
+      "fixed_constants": [],
+      "depends_on": [
+        "csp26-linear-incidence"
+      ],
+      "bound_kind": "general",
+      "algorithm_mode": "deterministic",
+      "bound_factor_tex": "2^{O\\!\\left(n(\\log\\log n)^2/\\sqrt{\\log n}\\right)}",
+      "comparison_status": "not-systematically-surveyed",
+      "source_refs": [
+        {
+          "source_id": "koana-kumabe-nederlof2026",
+          "locator": "Theorem 1.2 and Section 5.3: deterministic directed Hamiltonian Cycle in 2^{O(n (log log n)^2 / sqrt(log n))} time and polynomial space."
+        },
+        {
+          "source_id": "after-eth-hamiltonicity2026",
+          "locator": "Theorem 1.1 gives an independent one-sided-randomized route for directed/undirected Hamiltonian Cycle and Path; Theorems 1.2–1.4 give the sparsification and modular-counting encoding and explicitly state the standard reductions between the variants."
+        }
+      ],
+      "track": "exact",
+      "measure_tex": "n",
+      "en": {
+        "name": "Hamiltonian Cycle and Hamiltonian Path",
+        "parameter": "Number n of vertices",
+        "restrictions": "Directed or undirected graphs; decision version. No sparsity restriction on the input graph.",
+        "preprocessing": "Use the container-based sparsification and CSP reduction of Koana–Kumabe–Nederlof for directed Hamiltonian Cycle. Standard size-preserving reductions handle undirected cycles and add one vertex for paths.",
+        "derivation": [
+          "Koana–Kumabe–Nederlof Theorem 1.2 deterministically decides directed Hamiltonian Cycle on an n-vertex graph in time $2^{O(n(\\log\\log n)^2/\\sqrt{\\log n})}$ and polynomial space. Their Section 5 first enumerates a subexponential family of sparse spanning subgraphs and then solves each through a linear-incidence Boolean-CSP instance.",
+          "For undirected Hamiltonian Cycle, replace each undirected edge by both orientations. For Hamiltonian Path, add one new vertex adjacent in both directions to every original vertex and ask for a Hamiltonian cycle; combine with the orientation reduction for undirected paths. Ajaykrishnan et al. explicitly record these standard reductions. They change n by at most one, so the displayed asymptotic bound is preserved.",
+          "Ajaykrishnan–Lokshtanov–Saurabh–Xue provide an independent route from fixed-width exact counting: deterministically enumerate $2^{O(n/\\log n)}$ low-outdegree spanning subgraphs, then use a randomized bounded-width CNF encoding whose satisfying-assignment count modulo a small prime detects Hamiltonicity. This gives a one-sided-randomized $2^{O_\\delta(n/\\log^{1/2-\\delta}n)}$ algorithm for every fixed $\\delta\\in(0,1/2)$."
+        ],
+        "caveats": [
+          "The displayed stronger deterministic bound uses the separate `csp26-linear-incidence` profile, not merely the direct fixed-width-SAT profile. The weaker randomized route of arXiv:2612.06420 instead applies the fixed-width counting algorithms directly.",
+          "The result is for decision. It does not by itself give exact weighted TSP optimization. Although the sparsification theorem of arXiv:2612.06420 preserves a minimum-cost Hamiltonian cycle in one output subgraph, the subsequent modular-counting step only detects existence.",
+          "The catalog has not independently reverified the two papers' proofs; this entry records their stated conditional consequences and the standard reductions between variants."
+        ]
+      },
+      "ja": {
+        "name": "Hamiltonian Cycle / Hamiltonian Path",
+        "parameter": "頂点数 n",
+        "restrictions": "有向・無向グラフの判定版。入力グラフの疎性は仮定しない。",
+        "preprocessing": "Koana–Kumabe–Nederlof の container による疎化とCSP帰着を directed Hamiltonian Cycle に適用する。無向cycleは各辺を両向きarcに置換し，pathは新頂点を1個加える標準帰着で扱う。",
+        "derivation": [
+          "Koana–Kumabe–Nederlof Theorem 1.2 は，n頂点の directed Hamiltonian Cycle を決定的 $2^{O(n(\\log\\log n)^2/\\sqrt{\\log n})}$ 時間・多項式領域で判定する。Section 5では，まずsubexponential個の疎なspanning subgraphへ落とし，各々をtotal incidenceが線形のBoolean CSPへ帰着する。",
+          "無向Hamiltonian Cycleは各無向辺を両向きarcに置換する。Hamiltonian Pathは，全頂点との間に両向きarcを持つ新頂点を1個加えてHamiltonian Cycleへ帰着し，無向pathではさらにorientation置換を行う。Ajaykrishnanらもこれらの標準帰着を明記している。頂点数は高々1しか増えないため表示の漸近上界は保たれる。",
+          "Ajaykrishnan–Lokshtanov–Saurabh–Xue は固定幅の正確な計数を使う独立経路を与える。決定的に $2^{O(n/\\log n)}$ 個の低出次数spanning subgraphを列挙し，その後，small primeを法とする充足割当て数でHamiltonicityを検出する乱択bounded-width CNFを用いる。任意の固定 $\\delta\\in(0,1/2)$ に対し，片側誤り乱択 $2^{O_\\delta(n/\\log^{1/2-\\delta}n)}$ 時間を得る。"
+        ],
+        "caveats": [
+          "表示したより強い決定的上界は，固定幅SATそのものではなく別に記録した `csp26-linear-incidence` プロファイルを使う。arXiv:2612.06420 のやや弱い乱択経路は固定幅の正確な計数アルゴリズムを直接使う。",
+          "判定版の結果であり，一般の重み付きTSPの厳密最適化を直ちに与えない。arXiv:2612.06420 の疎化定理は出力の一つに最小費用Hamiltonian cycleを保存するが，後段のmodular countingは存在判定を行う。",
+          "本カタログは両論文の証明全体を独立に再検証していない。ここでは出典に明記された条件付き帰結と，問題版の間の標準帰着を記録する。"
+        ]
+      }
+    },
+    {
+      "id": "d-set-packing-fixed-rank-budget",
+      "origin": "source-corollary",
+      "claim_status": "derivation-available",
+      "review_status": "draft",
+      "review_history": [],
+      "variant": "search",
+      "fixed_constants": [
+        "maximum set size d ≥ 2"
+      ],
+      "depends_on": [
+        "sat26-general"
+      ],
+      "bound_kind": "general",
+      "algorithm_mode": "deterministic",
+      "bound_factor_tex": "2^{O_d\\!\\left(k\\eta(k)^4/\\sqrt{\\lambda(k)}\\right)}",
+      "comparison_status": "not-systematically-surveyed",
+      "source_refs": [
+        {
+          "source_id": "after-eth-packing2026",
+          "locator": "Theorem 1.1, Theorems 1.2–1.3, and Sections 2–3: canonical sparsification followed by short-address SAT encoding."
+        }
+      ],
+      "track": "fpt",
+      "measure_tex": "k",
+      "en": {
+        "name": "d-Set Packing",
+        "parameter": "Target packing size k",
+        "restrictions": "Every input set has size at most a fixed constant d ≥ 2.",
+        "preprocessing": "For fixed d and a sparsification parameter, enumerate subfamilies of O_{d,ρ}(k) candidate sets so that some subfamily contains a canonical k-packing whenever one exists.",
+        "derivation": [
+          "The canonical sparsification theorem enumerates subfamilies in $2^{\\rho k}|I|^{O_d(1)}$ time and preserves existence of a k-packing.",
+          "The short-address encoding describes the selected sets with few Boolean variables and applies the Quantitative d-SAT profile.",
+          "Theorem 1.3 yields deterministic time $2^{O_d(k\\eta(k)^4/\\sqrt{\\lambda(k)})}|I|^{O_d(1)}$; the same form holds with universe size n in place of k."
+        ],
+        "caveats": [
+          "The maximum set size d is fixed. The paper explicitly leaves growing rank, such as d≈log k, as an open direction.",
+          "For binary rational set weights the paper gives a (1−ε)-approximation for fixed ε; exact weighted optimization in the same form is stated for integer weights in a fixed range.",
+          "The source result is conditional on the quantitative SAT assumption and has not been independently proof-checked here."
+        ]
+      },
+      "ja": {
+        "name": "d-Set Packing",
+        "parameter": "packingサイズの目標 k",
+        "restrictions": "各入力集合の大きさは固定定数 d ≥ 2 以下。",
+        "preprocessing": "固定dとsparsification parameterに対し，解があればcanonical k-packingを丸ごと含むものが存在するよう，O_{d,ρ}(k)個の候補集合からなるsubfamilyを列挙する。",
+        "derivation": [
+          "canonical sparsification theoremは $2^{\\rho k}|I|^{O_d(1)}$ 時間でsubfamilyを列挙し，k-packingの存在を保存する。",
+          "short-address encodingで選択集合を少数Boolean変数で表し，Quantitative d-SAT型の上界を適用する。",
+          "Theorem 1.3から決定的 $2^{O_d(k\\eta(k)^4/\\sqrt{\\lambda(k)})}|I|^{O_d(1)}$ 時間を得る。同じ形の上界はkの代わりにuniverse size nでも成り立つ。"
+        ],
+        "caveats": [
+          "最大集合サイズdは固定する。論文はdがlog k程度まで増える場合を明示的なopen problemとして残している。",
+          "binary rationalのset weightには固定εの(1−ε)-近似を与え，同じ形のexact weighted optimizationは固定範囲の整数重みに対して述べられている。",
+          "出典の条件付き結果を記録したもので，本カタログで証明全体を独立検証したものではない。"
+        ]
+      }
+    },
+    {
+      "id": "d-set-cover-fixed-rank-budget",
+      "origin": "source-corollary",
+      "claim_status": "derivation-available",
+      "review_status": "draft",
+      "review_history": [],
+      "variant": "search",
+      "fixed_constants": [
+        "maximum set size d ≥ 1"
+      ],
+      "depends_on": [
+        "sat26-general"
+      ],
+      "bound_kind": "general",
+      "algorithm_mode": "deterministic",
+      "bound_factor_tex": "2^{O_d\\!\\left(k\\eta(k)^4/\\sqrt{\\lambda(k)}\\right)}",
+      "comparison_status": "not-systematically-surveyed",
+      "source_refs": [
+        {
+          "source_id": "after-eth-packing2026",
+          "locator": "Theorem 1.3, Theorem 4.2, and Corollary 4.7: reduce covering to packing in the downward closure; exact budgeted cover and minimum-cardinality cover."
+        }
+      ],
+      "track": "fpt",
+      "measure_tex": "k",
+      "en": {
+        "name": "d-Set Cover",
+        "parameter": "Cover budget k",
+        "restrictions": "Every input set has size at most a fixed constant d.",
+        "preprocessing": "Pass to the downward closure of each input set, assign each covered element to one chosen set, and apply the packing sparsifier/short-address encoding to the resulting disjoint pieces.",
+        "derivation": [
+          "The maximum number of elements coverable by at most k input sets equals the maximum union size of a packing of at most k pieces from the downward closure.",
+          "Theorem 4.2 therefore finds a cover of size at most k if one exists, with the same $2^{O_d(k\\eta(k)^4/\\sqrt{\\lambda(k)})}$ dependence.",
+          "Corollary 4.7 also obtains the same form with universe size n, and finds a minimum cover in time governed by the optimum cardinality k*."
+        ],
+        "caveats": [
+          "This is fixed-rank Set Cover. It does not contradict the Koana–Kumabe equivalence for unrestricted Set Cover parameterized by universe size, where set size is unbounded.",
+          "d is fixed independently of k and the input. Allowing d to grow is outside the stated guarantee.",
+          "The source result is conditional on the quantitative SAT assumption and has not been independently proof-checked here."
+        ]
+      },
+      "ja": {
+        "name": "d-Set Cover",
+        "parameter": "coverサイズの上限 k",
+        "restrictions": "各入力集合の大きさは固定定数 d 以下。",
+        "preprocessing": "各入力集合のdownward closureへ移り，covered elementを選択集合へ割り当てて互いに素なpieceとして表し，packing sparsifierとshort-address encodingを適用する。",
+        "derivation": [
+          "高々k個の入力集合でcoverできる最大要素数は，downward closureから高々k個のpieceをpackingしたときの最大union sizeと一致する。",
+          "Theorem 4.2により，cover size ≤ kが存在すれば同じ $2^{O_d(k\\eta(k)^4/\\sqrt{\\lambda(k)})}$ 依存で見つけられる。",
+          "Corollary 4.7はuniverse size nを尺度にしても同じ形の上界を与え，さらに最適coverサイズk*に依存する時間でminimum coverを求める。"
+        ],
+        "caveats": [
+          "これはfixed-rank Set Coverである。集合サイズを制限しない一般Set Coverをuniverse sizeで測るKoana–Kumabeの同値定理とは矛盾しない。",
+          "dはkや入力から独立な固定定数である。dが増大する場合はこの保証の対象外。",
+          "出典の条件付き結果を記録したもので，本カタログで証明全体を独立検証したものではない。"
+        ]
+      }
+    },
+    {
+      "id": "max-k-coverage-fixed-rank",
+      "origin": "source-corollary",
+      "claim_status": "derivation-available",
+      "review_status": "draft",
+      "review_history": [],
+      "variant": "optimization",
+      "fixed_constants": [
+        "maximum set size d ≥ 1"
+      ],
+      "depends_on": [
+        "sat26-general"
+      ],
+      "bound_kind": "general",
+      "algorithm_mode": "deterministic",
+      "bound_factor_tex": "2^{O_d\\!\\left(k\\eta(k)^4/\\sqrt{\\lambda(k)}\\right)}",
+      "comparison_status": "not-systematically-surveyed",
+      "source_refs": [
+        {
+          "source_id": "after-eth-packing2026",
+          "locator": "Theorem 1.3, Theorem 4.2, Corollary 4.6, and Corollary 4.7: exact unweighted Max k-Coverage; weighted approximation and fixed-range integer exact variants."
+        }
+      ],
+      "track": "fpt",
+      "measure_tex": "k",
+      "en": {
+        "name": "Max k-Coverage on fixed-rank set systems",
+        "parameter": "Number k of selected sets",
+        "restrictions": "Every input set has size at most a fixed constant d; the displayed entry is the unweighted exact optimization problem.",
+        "preprocessing": "Use the downward-closure packing representation and canonical sparsification, preserving an optimum union of at most k selected sets.",
+        "derivation": [
+          "Theorem 4.2 maximizes the number of covered elements using at most k sets.",
+          "Under the Quantitative d-SAT assumption, Theorem 1.3 gives deterministic $2^{O_d(k\\eta(k)^4/\\sqrt{\\lambda(k)})}|I|^{O_d(1)}$ time.",
+          "Corollary 4.7 gives the same form with universe size n in place of k. Element-weighted variants are exact for fixed-range integer weights and admit a (1−ε)-approximation for nonnegative binary rational weights."
+        ],
+        "caveats": [
+          "The exact entry here is the unweighted objective. General binary-rational element weights are only approximated in the cited theorem.",
+          "d is a fixed constant.",
+          "The source result is conditional on the quantitative SAT assumption and has not been independently proof-checked here."
+        ]
+      },
+      "ja": {
+        "name": "固定rank集合系のMax k-Coverage",
+        "parameter": "選択する集合数 k",
+        "restrictions": "各入力集合の大きさは固定定数d以下。表示する項目は非重み付きの厳密最適化。",
+        "preprocessing": "downward closureによるpacking表現とcanonical sparsificationを使い，高々k個の選択集合が達成する最適unionを保存する。",
+        "derivation": [
+          "Theorem 4.2は高々k集合でcoverする要素数を厳密最大化する。",
+          "Quantitative d-SAT assumptionの下でTheorem 1.3から決定的 $2^{O_d(k\\eta(k)^4/\\sqrt{\\lambda(k)})}|I|^{O_d(1)}$ 時間を得る。",
+          "Corollary 4.7によりuniverse size nを尺度としても同じ形が成り立つ。element-weighted版は固定範囲の整数重みならexact，一般の非負binary rational weightには(1−ε)-近似を与える。"
+        ],
+        "caveats": [
+          "ここでexact項目として載せるのは非重み付き目的関数である。一般のbinary rational element weightは引用定理では近似のみ。",
+          "dは固定定数である。",
+          "出典の条件付き結果を記録したもので，本カタログで証明全体を独立検証したものではない。"
+        ]
+      }
     }
   ],
   "candidates": [
@@ -3362,30 +3619,6 @@
         "parameter": "非零要素数mではなく、行列の次数n",
         "obstacle": "辺変数の符号化はB(m)を与える。$m=\\Theta(n^2)$ では保証は $2^{O(n^2/\\sqrt{\\log n})}$ となり、古典的な行列次数による指数時間の比較用上界を改善しない。",
         "next_step": "行列の全incidenceにコストを払わずに、密な線形因子を扱う表現を調べる。より強い代数的定理を使うなら独立の仮定として記録する。"
-      }
-    },
-    {
-      "id": "exact-hamiltonian-cycle-vertex-measure",
-      "track": "exact",
-      "claim_status": "candidate",
-      "review_status": "draft",
-      "source_refs": [
-        {
-          "source_id": "sat26-paper",
-          "locator": "Proposition 3.4 and Appendix D, Theorem D.1; no completed application is asserted"
-        }
-      ],
-      "en": {
-        "name": "Hamiltonian Cycle, especially sparse graphs",
-        "parameter": "Number n of vertices; separately record m edges",
-        "obstacle": "Local degree-two constraints count 2-factors, which need not be connected. The earlier Cut&Count idea requires an algebraic counting routine beyond the current SAT profiles, including weight and coefficient bit complexity.",
-        "next_step": "Audit the manuscript’s general algebra routine as a separate profile. In particular, a polynomial ring of degree O(m²) cannot simply be assumed to satisfy the linear truncation bound of the tensor theorem. Track randomness and isolate the connectivity step."
-      },
-      "ja": {
-        "name": "Hamiltonian Cycle、特に疎なグラフ",
-        "parameter": "頂点数n。辺数mも別に記録する",
-        "obstacle": "局所的な次数2の制約が数えるのは2-factorであり、連結とは限らない。以前のCut&Count案には、現在のSAT仮定以外の代数的計数ルーチンと、重み・係数のビット計算量の確認が必要。",
-        "next_step": "原稿の一般の代数的計数ルーチンを独立の仮定として点検する。特に次数O(m²)の多項式環が、テンソル定理の線形の打切り条件を満たすと仮定しない。乱択性と連結性の処理を追う。"
       }
     },
     {

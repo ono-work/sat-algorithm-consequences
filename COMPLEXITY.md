@@ -154,6 +154,19 @@ $$
 K\le 20r^2\log n.
 $$
 
+#### The rank boundary visible in Set Cover
+
+The Set Cover statement in Theorem 1.1 is for **unrestricted Set Cover**, with no bound on input-set size. Placing it next to two recent algorithmic papers exposes a concrete rank boundary.
+
+- Kundu–Panolan–Saurabh–Zehavi [2612.10660](https://arxiv.org/abs/2612.10660): for fixed maximum set size $d$, the Quantitative $d$-SAT Assumption yields a deterministic universe-size bound
+  $
+  2^{O_d\!\left(n(\log\log n)^4/\sqrt{\log n}\right)}|I|^{O_d(1)}.
+  $
+- Koana–Kumabe–Nederlof [2612.05927](https://arxiv.org/abs/2612.05927): if the maximum set size is $s=o(\sqrt{\log n})$, minimum Set Cover is still solvable in $2^{o(n)}$ time.
+- Koana–Kumabe [2612.10657](https://arxiv.org/abs/2612.10657): for unrestricted Set Cover, an effective $2^{o(n)}\mathrm{poly}$ algorithm parameterized by universe size is equivalent to $\mathrm{FPT}=\mathrm{W[1]}$.
+
+Thus the range already affected by the current SAT speedups extends beyond fixed rank, but pushing all the way to unrestricted rank would itself cross the W[1] boundary. The 2612.10660 paper explicitly leaves growing rank—e.g. Set Packing with maximum set size about $\log k$—as an open direction.
+
 #### Miniaturization
 
 Section 4 applies the miniaturization theorem. For a problem with parameter $p$, unary padding $M$, and miniaturized parameter

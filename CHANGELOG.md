@@ -1,5 +1,23 @@
 # Changelog / 更新履歴
 
+## 2026-12-13 — Hamiltonicity and fixed-rank packing/covering / Hamiltonicityとfixed-rank packing・covering
+
+- Added Koana–Kumabe–Nederlof, *Subexponential-Time Algorithms for k-Set Cover and Hamiltonicity via Containers* (arXiv:2612.05927), and a separate linear-incidence Boolean-CSP profile corresponding to their Theorem 2.2 / Appendix A.
+- Promoted Hamiltonian Cycle / Hamiltonian Path from the candidate list to the exact main table. The displayed deterministic bound is $2^{O(n(\log\log n)^2/\sqrt{\log n})}$ with polynomial space; standard reductions extend directed Hamiltonian Cycle to the undirected and path variants.
+- Added Ajaykrishnan–Lokshtanov–Saurabh–Xue, *After ETH: Directed Hamiltonicity in Subexponential Time* (arXiv:2612.06420v1), as an independent one-sided-randomized route. Recorded its $2^{O_\delta(n/\log^{1/2-\delta}n)}$ bound, minimum-cost-preserving sparsification, and modular-counting CNF encoding. This does not by itself establish exact binary-weight TSP optimization.
+- Expanded the use of Kundu–Panolan–Saurabh–Zehavi, *After ETH: Canonical Sparsification for Set Packing and Covering* (arXiv:2612.10660v1), beyond Edge Dominating Set. Added source-reported main-table entries for fixed-$d$ Set Packing, fixed-$d$ Set Cover, and Max $k$-Coverage with deterministic $2^{O_d(k(\log\log k)^4/\sqrt{\log k})}|I|^{O_d(1)}$ time, plus the source's universe-size variants.
+- Extended Complexity Section 4.1 with a rank boundary for Set Cover: fixed rank is subexponential under the quantitative SAT premise; arXiv:2612.05927 reaches maximum set size $o(\sqrt{\log n})$; unrestricted universe-size subexponential Set Cover is equivalent to FPT = W[1] by arXiv:2612.10657.
+- Generalized the renderer so source-reported custom quantitative profiles can appear in the exact track and can depend on a named profile other than the direct A/B fixed-width SAT assumptions.
+- Generated counts are now 49 main entries (29 FPT, 20 exact) and 10 candidate/obstacle notes. The newly added source entries are draft and are not recorded as human-reviewed.
+
+- Koana–Kumabe–Nederlof の *Subexponential-Time Algorithms for k-Set Cover and Hamiltonicity via Containers*（arXiv:2612.05927）と，Theorem 2.2 / Appendix A に対応するlinear-incidence Boolean CSPプロファイルを追加しました．
+- Hamiltonian Cycle / Hamiltonian Path を候補からexact本表へ移しました．表示する決定的上界は $2^{O(n(\log\log n)^2/\sqrt{\log n})}$・多項式領域で，標準帰着によりdirected Hamiltonian Cycleから無向版とpath版へ広げます．
+- Ajaykrishnan–Lokshtanov–Saurabh–Xue の *After ETH: Directed Hamiltonicity in Subexponential Time*（arXiv:2612.06420v1）を独立経路として追加し，片側誤り乱択 $2^{O_\delta(n/\log^{1/2-\delta}n)}$，minimum-cost保存疎化，modular-counting CNFを記録しました．これは一般binary-weight TSPの厳密最適化を直ちに与えるものではありません．
+- Kundu–Panolan–Saurabh–Zehavi の arXiv:2612.10660v1 をEDSだけでなく fixed-$d$ Set Packing / Set Cover / Max $k$-Coverageへ拡張し，決定的 $2^{O_d(k(\log\log k)^4/\sqrt{\log k})}|I|^{O_d(1)}$ とuniverse-size版を本表へ追加しました．
+- 計算量解説第4.1節にSet Coverのrank境界を追加しました．fixed rankは現在のSAT高速化で劣指数化でき，2612.05927は最大集合サイズ $o(\sqrt{\log n})$ まで進みますが，制限なしのSet Coverをuniverse sizeで劣指数化することは2612.10657により FPT = W[1] と同値です．
+- source-reportedな独自の定量プロファイルをexact本表にも載せ，A/B以外の名前付き依存プロファイルを扱えるようrendererを一般化しました．
+- 現在は本表49項目（FPT 29，exact 20），候補・障害10項目です．今回追加した出典項目はdraftで，人間による確認済みとはしていません．
+
 ## 2026-12-12 — Fixed-width A/B FPT bounds / 固定幅A/BのFPT上界
 
 - The FPT table now displays the fixed-width A/B premise, the resulting factor and the algorithm mode. Composed entries specify their actual dependencies.

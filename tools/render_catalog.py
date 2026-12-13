@@ -245,9 +245,10 @@ def validate(data: Any) -> dict[str, Any]:
             if dep not in assumption_ids:
                 fail(f"{path}.depends_on", f"unknown assumption {dep!r}")
         custom = entry.get("bound_factor_tex")
-        missing = ({f"sat26-{kind}"} if custom is not None else REQUIRED_DEPENDENCIES[kind]) - set(deps)
-        if missing:
-            fail(f"{path}.depends_on", f"{kind} entries require {', '.join(sorted(missing))}")
+        if custom is None:
+            missing = REQUIRED_DEPENDENCIES[kind] - set(deps)
+            if missing:
+                fail(f"{path}.depends_on", f"{kind} entries require {', '.join(sorted(missing))}")
         if custom is not None:
             string(custom, f"{path}.bound_factor_tex")
             one_of(field(entry, "algorithm_mode", path), {"deterministic", "one-sided-randomized"}, f"{path}.algorithm_mode")
@@ -383,7 +384,11 @@ def index_table(entries: list[dict[str, Any]], track: str, lang: str) -> list[st
         bound = entry.get("bound_factor_tex", f"{factor}({entry['measure_tex']})")
         mode = choose(lang, "one-sided randomized", "片側誤り乱択") if entry.get(
             "algorithm_mode") == "one-sided-randomized" else choose(lang, "deterministic", "決定的")
-        scope = [f"{factor} / {mode}"] if track == "fpt" else []
+        if track == "fpt":
+            premise = ", ".join(entry["depends_on"]) if "bound_factor_tex" in entry else factor
+            scope = [f"{premise} / {mode}"]
+        else:
+            scope = []
         rows.append([f"[{local['name']}](docs/{lang}/{entry['id']}.md)", *middle,
                      inline_math(bound), *scope, f"`{entry['review_status']}`"])
     return table(headers, rows)
@@ -488,9 +493,13 @@ def render_entry(data: dict[str, Any], entry: dict[str, Any], lang: str) -> str:
     for assumption_id in entry["depends_on"]:
         lines += [f"- [`{assumption_id}`](../../{filename('ASSUMPTIONS', lang)}#{assumption_id})"]
     paper_id = "sat26-sparse" if entry["bound_kind"] == "sparse" else "sat26-general"
-    lines += ["", choose(lang, f"Conditional on `{paper_id}`:", f"`{paper_id}` を仮定した場合："), "",
-              "$$", entry["bound_factor_tex"] + r"L^{O(1)}" if "bound_factor_tex" in entry
-              else time_bound(entry["bound_kind"], entry["measure_tex"]), "$$", ""]
+    if "bound_factor_tex" in entry:
+        premise_label = ", ".join(f"`{dep}`" for dep in entry["depends_on"])
+        lines += ["", choose(lang, f"Conditional on {premise_label}:", f"{premise_label} を仮定した場合："), "",
+                  "$", entry["bound_factor_tex"] + r"L^{O(1)}", "$", ""]
+    else:
+        lines += ["", choose(lang, f"Conditional on `{paper_id}`:", f"`{paper_id}` を仮定した場合："), "",
+                  "$", time_bound(entry["bound_kind"], entry["measure_tex"]), "$", ""]
     if "bound_factor_tex" in entry:
         mode = choose(lang, "One-sided randomized (no false positives).", "片側誤りの乱択（偽陽性なし）。") if entry[
             "algorithm_mode"] == "one-sided-randomized" else choose(lang, "Deterministic.", "決定的。")
